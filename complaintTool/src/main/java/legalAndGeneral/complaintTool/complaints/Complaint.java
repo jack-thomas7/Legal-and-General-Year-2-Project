@@ -1,0 +1,32 @@
+package legalAndGeneral.complaintTool.complaints;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+@Data
+@AllArgsConstructor
+public class Complaint {
+    private Long id;
+    private String complainantName;
+    private String policyHolder;
+    private String policyNumber;
+    private Long complaintReference;
+    private String handlerName;
+    private String dateLogged;
+    private String complainantAddress;
+    private String telephoneNumber;
+    private String methodLogged;
+    private Boolean distress;
+    private Boolean inconvenience;
+    private Boolean financialLoss;
+    private Boolean dissatisfaction;
+    private String comments;
+    private Boolean isOpen;
+
+    public Complaint(){
+        this(0L, "", "", "",0000L, "admin", LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")), "", "", "", false, false, false, false, "", true);
+    }
+}
