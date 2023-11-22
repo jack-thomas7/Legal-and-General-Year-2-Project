@@ -10,76 +10,75 @@
 <h1>Complaint Details</h1>
 <br>
 
+<h2 th:text="${complaint.complainantName}"></h2>
+<hr>
 <table class="table table-bordered">
     <tr>
-        <td>Open Status?</td>
+        <th>Open Status?</th>
         <td th:text="${complaint.isOpen}"></td>
     </tr>
     <tr>
-        <td>Regulatory?</td>
+        <th>Regulatory?</th>
         <td th:text="${complaint.isRegulatory}"></td>
     </tr>
     <tr>
-        <td>ID</td>
+        <th>ID</th>
         <td th:text="${complaint.id}"></td>
     </tr>
     <tr>
-        <td>Complainant</td>
-        <td th:text="${complaint.complainantName}"></td>
-    </tr>
-    <tr>
-        <td>Policy Holder</td>
+        <th>Policy Holder</th>
         <td th:text="${complaint.policyHolder}"></td>
     </tr>
     <tr>
-        <td>Policy Number</td>
+        <th>Policy Number</th>
         <td th:text="${complaint.policyNumber}"></td>
     </tr>
     <tr>
-        <td>Reference Number</td>
+        <th>Reference Number</th>
         <td th:text="${complaint.complaintReference}"></td>
     </tr>
     <tr>
-        <td>Handler</td>
+        <th>Handler</th>
         <td th:text="${complaint.handlerName}"></td>
     </tr>
     <tr>
-        <td>Date Logged</td>
+        <th>Date Logged</th>
         <td th:text="${complaint.dateLogged}"></td>
     </tr>
     <tr>
-        <td>5-Day Acknowledgment Due Date</td>
+        <th>5-Day Acknowledgment Due Date</th>
         <td th:text="${complaint.fiveDayDue}"></td>
     </tr>
     <tr>
-        <td>4-Week Acknowledgment Due Date</td>
+        <th>4-Week Acknowledgment Due Date</th>
         <td th:text="${complaint.fourWeekDue}"></td>
     </tr>
     <tr>
-        <td>8-Week Acknowledgment Due Date</td>
+        <th>8-Week Acknowledgment Due Date</th>
         <td th:text="${complaint.eightWeekDue}"></td>
     </tr>
     <tr>
-        <td>Complainant Address</td>
-        <<td th:text="${complaint.complainantAddress}"></td>
+        <th>Complainant Address</th>
+        <td th:text="${complaint.complainantAddress}"></td>
     </tr>
     <tr>
-        <td>Telephone Number</td>
+        <th>Telephone Number</th>
         <td th:text="${complaint.telephoneNumber}"></td>
     </tr>
     <tr>
-        <td>Method Logged</td>
+        <th>Method Logged</th>
         <td th:text="${complaint.methodLogged}"></td>
     </tr>
     <tr>
-        <td>FCA Comments</td>
+        <th>FCA Comments</th>
         <td th:text="${complaint.FCA_Comment}"></td>
     </tr>
     <tr>
-        <td>Additional Comments</td>
+        <th>Additional Comments</th>
         <td th:text="${complaint.comments}"></td>
     </tr>
 </table>
+<a class="btn btn-primary" href="/complaints">Back</a>
 
 </body>
 </html>

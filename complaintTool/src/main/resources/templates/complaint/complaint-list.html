@@ -14,12 +14,14 @@
     <thead>
     <td>ID</td>
     <td>Complainant Name</td>
+    <td>Regulatory?</td>
     <td>Open Status</td>
     </thead>
     <tbody>
     <tr th:each="complaint : ${complaints}">
         <td th:text="${complaint.id}"></td>
         <td><a th:href="@{/complaints/{id} (id=${complaint.id})}" th:text="${complaint.complainantName}"/></td>
+        <td th:text="${complaint.isRegulatory}"></td>
         <td th:text="${complaint.isOpen}"></td>
     </tbody>
 </table>
