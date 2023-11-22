@@ -1,13 +1,15 @@
 package legalAndGeneral.complaintTool.complaints;
 
+import org.springframework.stereotype.Service;
+
 import java.util.ArrayList;
 import java.util.List;
 
-public class ComplaintCreator {
+@Service
+public class ComplaintCreatorListImpl implements ComplaintService{
     private List<Complaint> complaints;
-    private static ComplaintCreator singleton;
 
-    private ComplaintCreator(){
+    ComplaintCreatorListImpl(){
         complaints = new ArrayList<>();
         complaints.addAll( List.of(
                 new Complaint(1L, "Matthew Murdock", "''", "16665-ABP-001", 2342L, "Franklin Nelson",
@@ -25,13 +27,6 @@ public class ComplaintCreator {
                         "Costume Shop, Hell's Kitchen NYC", "07986475936", "Webchat", true, true, false, false, true,
                         "I am being prosecuted for someone else's crimes!", "They all think I'm still bad.", true)
         ));
-    }
-
-    public static ComplaintCreator getInstance(){
-        if (singleton == null){
-            singleton = new ComplaintCreator();
-        }
-        return singleton;
     }
 
     public List<Complaint> getComplaints(){
