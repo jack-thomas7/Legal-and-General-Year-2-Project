@@ -9,6 +9,7 @@ import java.util.List;
 public class ComplaintCreatorListImpl implements ComplaintService{
     private List<Complaint> complaints;
 
+    // Sample data used to create complaint objects that allow us to test the functionality of the site before the database is set up.
     ComplaintCreatorListImpl(){
         complaints = new ArrayList<>();
         complaints.addAll( List.of(
@@ -33,11 +34,13 @@ public class ComplaintCreatorListImpl implements ComplaintService{
         return complaints;
     }
 
+    // Gets a complaint based on its ID.
     public Complaint getComplaint(Long id){
         return complaints.stream().filter(complaint ->
                 complaint.getId().equals(id)).findFirst().orElse(null);
     }
 
+    // Code gives new complaints the highest ID number as well as sets isRegulatory variable depending on which boxes the user ticks on the form.
     public void submitComplaint(Complaint complaint){
         Long maxId =
                 complaints.stream().mapToLong(Complaint::getId).max().orElse(0L);
