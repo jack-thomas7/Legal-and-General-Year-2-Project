@@ -11,6 +11,11 @@ import java.util.List;
 
 @RestController
 public class ComplaintController {
+    private ComplaintService complaintService;
+
+    public ComplaintController(ComplaintService aComplaintService){
+        this.complaintService = aComplaintService;
+    }
     // The home page where the form to submit a complaint is displayed.
     @GetMapping("/home")
     public ModelAndView submitComplaint(){
@@ -23,8 +28,7 @@ public class ComplaintController {
     public ModelAndView viewComplaint(){
         ModelAndView modelAndView = new ModelAndView("/complaint/complaint-list");
 
-        ComplaintCreator complaintCreator = ComplaintCreator.getInstance();
-        List<Complaint> complaints = complaintCreator.getComplaints();
+        List<Complaint> complaints = complaintService.getComplaints();
         modelAndView.addObject("complaints", complaints);
 
         return modelAndView;
@@ -34,8 +38,7 @@ public class ComplaintController {
     public ModelAndView submitComplaint(Complaint complaint){
         System.out.println(complaint);
 
-        ComplaintCreator complaintCreator = ComplaintCreator.getInstance();
-        complaintCreator.submitComplaint(complaint);
+        complaintService.submitComplaint(complaint);
 
         ModelAndView modelAndView = new ModelAndView("redirect:complaints");
         return modelAndView;
@@ -44,8 +47,7 @@ public class ComplaintController {
     @GetMapping("/complaints/{id}")
     public ModelAndView getComplaint(@PathVariable Long id){
         ModelAndView modelAndView = new ModelAndView("/complaint/complaint-details");
-        ComplaintCreator complaintCreator = ComplaintCreator.getInstance();
-        Complaint complaint = complaintCreator.getComplaint(id);
+        Complaint complaint = complaintService.getComplaint(id);
         modelAndView.addObject("complaint", complaint);
         return modelAndView;
     }
