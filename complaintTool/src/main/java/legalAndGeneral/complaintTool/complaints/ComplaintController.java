@@ -1,10 +1,10 @@
 package legalAndGeneral.complaintTool.complaints;
 
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.List;
@@ -21,7 +21,8 @@ public class ComplaintController {
     @GetMapping("/home")
     public ModelAndView submitComplaint(){
         ModelAndView modelAndView = new ModelAndView("/complaint/home-page");
-        modelAndView.addObject("complaint", new Complaint());
+        Complaint emptyComplaint = new Complaint();
+        modelAndView.addObject("complaint", emptyComplaint);
         return modelAndView;
     }
 
@@ -38,13 +39,21 @@ public class ComplaintController {
 
     // Where form data is submitted and complaint object created. Will need updating when database is established.
     @PostMapping("/complaint")
-    public ModelAndView submitComplaint(Complaint complaint){
-        System.out.println(complaint);
-
-        complaintService.submitComplaint(complaint);
-
-        ModelAndView modelAndView = new ModelAndView("redirect:complaints"); // Redirects user to the list of complaints.
-        return modelAndView;
+    public ModelAndView submitComplaint(@Valid @ModelAttribute("complaint") Complaint complaint, BindingResult bindingResult, Model model){
+        if (bindingResult.hasErrors()){
+            ModelAndView modelAndView = new ModelAndView("complaint/home-page",model.asMap());
+            return modelAndView;
+        }else{
+            Complaint newComplaint = new Complaint(complaint.getId(), complaint.getComplainantName(), complaint.getPolicyHolder(),
+                    complaint.getPolicyNumber(), complaint.getComplaintReference(), complaint.getHandlerName(), complaint.getDateLogged(),
+                    complaint.getFiveDayDue(), complaint.getFourWeekDue(), complaint.getEightWeekDue(), complaint.getComplainantAddress(),
+                    complaint.getTelephoneNumber(), complaint.getMethodLogged(), complaint.getDistress(), complaint.getInconvenience(),
+                    complaint.getFinancialLoss(), complaint.getDissatisfaction(), complaint.getIsRegulatory(), complaint.getFCA_Comment(),
+                    complaint.getComments(), complaint.getIsOpen());
+            complaintService.submitComplaint(newComplaint);
+            ModelAndView modelAndView = new ModelAndView("redirect:complaints"); // Redirects user to the list of complaints.
+            return modelAndView;
+        }
     }
 
     // Displays the details of a specific complaint based on the ID in the URL.

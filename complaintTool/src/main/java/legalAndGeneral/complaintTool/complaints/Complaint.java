@@ -1,5 +1,7 @@
 package legalAndGeneral.complaintTool.complaints;
 
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Pattern;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
@@ -10,7 +12,7 @@ import java.time.format.DateTimeFormatter;
 @AllArgsConstructor
 public class Complaint {
     private Long id;
-    private String complainantName;
+    @NotEmpty(message = "Please input the complainant's name!") private String complainantName;
     private String policyHolder;
     private String policyNumber;
     private Long complaintReference;
