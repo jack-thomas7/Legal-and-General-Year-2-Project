@@ -44,19 +44,23 @@
 
             <label class="form-label" th:for="policyNumber">Policy Number:</label>
             <input class="form-control" th:field="*{policyNumber}" placeholder="Complaint Policy Number" type="text">
+            <div class="alert alert-warning" th:errors="*{policyNumber}"th:if="${#fields.hasErrors('policyNumber')}">Policy Number Error</div>
             <br>
 
             <!--Should default to user (assessor) who is logging the complaint.-->
             <label class="form-label" th:for="*{handlerName}">Handler Name:</label>
             <input class="form-control" th:field="*{handlerName}" placeholder="Complaint Handler Name" type="text">
+            <div class="alert alert-warning" th:errors="*{handlerName}"th:if="${#fields.hasErrors('handlerName')}">Handler Name Error</div>
             <br>
 
             <label class="form-label" th:for="complainantAddress">Complainant Address:</label>
             <input class="form-control" th:field="*{complainantAddress}" placeholder="Complainant Address" type="text">
+            <div class="alert alert-warning" th:errors="*{complainantAddress}"th:if="${#fields.hasErrors('complainantAddress')}">Complainant Address Error</div>
             <br>
 
             <label class="form-label" th:for="telephoneNumber">Telephone Number:</label>
             <input class="form-control" th:field="*{telephoneNumber}" placeholder="Telephone Number" type="text">
+            <div class="alert alert-warning" th:errors="*{telephoneNumber}"th:if="${#fields.hasErrors('telephoneNumber')}">Telephone Number Error</div>
             <br>
 
             <a class="btn btn-primary" onclick="return section1()">Next</a>
@@ -69,7 +73,7 @@
 
             <label class="form-label" th:for="*{methodLogged}">Method Logged:</label>
             <select class="form-control" th:field="*{methodLogged}" placeholder="Method Logged">
-                <option value="null">- Select Method -</option>
+                <option value="" disabled="disabled">- Select Method -</option>
                 <option value="telephone">Telephone</option>
                 <option value="webchat">Webchat</option>
                 <option value="email">Email</option>
@@ -121,6 +125,7 @@
 
             <label class="form-label" th:for="*{comments}">Further Comments:</label>
             <textarea class="form-control" th:field="*{comments}" placeholder="Please input any additional comments you have here..."></textarea>
+            <div class="alert alert-warning" th:errors="*{comments}"th:if="${#fields.hasErrors('comments')}">Comments Error</div>
             <br>
 
             <a class="btn btn-primary" onclick="return section2()">Back</a>

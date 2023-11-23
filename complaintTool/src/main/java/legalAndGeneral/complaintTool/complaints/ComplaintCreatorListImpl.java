@@ -48,8 +48,14 @@ public class ComplaintCreatorListImpl implements ComplaintService{
         complaint.setId(maxId);
         complaints.add(complaint);
 
+        // Marks a complaint as regulatory if non-regulatory box is left un-ticked.
         if (complaint.getDissatisfaction() == false){
             complaint.setIsRegulatory(true);
+        }
+
+        // Sets policy holder name to the same as complainant name if it is left blank.
+        if (complaint.getPolicyHolder() == ""){
+            complaint.setPolicyHolder(complaint.getComplainantName());
         }
     }
 }
