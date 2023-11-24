@@ -25,7 +25,7 @@
 </div>
 <br>
 
-<form th:action="@{/complaint}" th:method="post" th:object="${complaint}">
+<form name ="complaintForm" onsubmit="return FCA_Validator()" th:action="@{/complaint}" th:method="post" th:object="${complaint}">
 
     <!--Section 1 of the form.-->
     <div class="mb-3">
@@ -73,12 +73,13 @@
 
             <label class="form-label" th:for="*{methodLogged}">Method Logged:</label>
             <select class="form-control" th:field="*{methodLogged}" placeholder="Method Logged">
-                <option value="" disabled="disabled">- Select Method -</option>
-                <option value="telephone">Telephone</option>
-                <option value="webchat">Webchat</option>
-                <option value="email">Email</option>
-                <option value="letter">Letter</option>
+                <option value="">- Select Method -</option>
+                <option value="Telephone">Telephone</option>
+                <option value="Webchat">Webchat</option>
+                <option value="Email">Email</option>
+                <option value="Letter">Letter</option>
             </select>
+            <div class="alert alert-warning" th:errors="*{telephoneNumber}"th:if="${#fields.hasErrors('telephoneNumber')}">Telephone Number Error</div>
             <br>
 
             <th class="form-label">FCA Reason:</th>
@@ -87,15 +88,15 @@
 
                 <tr>
                     <td><label class="form-label" th:for="*{distress}">Distress</label>
-                        <input th:field="*{distress}" type="checkbox" value="Distress"></td>
+                        <input name="distress" th:field="*{distress}" type="checkbox" value="Distress"></td>
                 </tr>
                 <tr>
                     <td><label class="form-label" th:for="*{inconvenience}">Inconvenience</label>
-                        <input th:field="*{inconvenience}" type="checkbox" value="Inconvenience"></td>
+                        <input name="inconvenience" th:field="*{inconvenience}" type="checkbox" value="Inconvenience"></td>
                 </tr>
                 <tr>
                     <td><label class="form-label" th:for="*{financialLoss}">Financial Loss</label>
-                        <input th:field="*{financialLoss}" type="checkbox" value="Financial Loss"></td>
+                        <input name="financialLoss" th:field="*{financialLoss}" type="checkbox" value="Financial Loss"></td>
                 </tr>
 
                 <br>
@@ -104,7 +105,7 @@
 
                 <tr>
                     <td><label class="form-label" th:for="*{dissatisfaction}">Dissatisfaction</label>
-                        <input th:field="*{dissatisfaction}" type="checkbox" value="Dissatisfaction"></td>
+                        <input name="dissatisfaction" th:field="*{dissatisfaction}" type="checkbox" value="Dissatisfaction"></td>
                 </tr>
 
                 <tr><th>FCA Comment:</th></tr>

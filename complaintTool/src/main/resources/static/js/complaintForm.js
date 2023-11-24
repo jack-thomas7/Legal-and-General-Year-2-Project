@@ -1,31 +1,42 @@
 function section1() {
-    var x = document.getElementById("personDetails"); // First section of the form.
-    var y = document.getElementById("complaintDetails"); // Second section of the form.
+    var personDetails = document.getElementById("personDetails"); // First section of the form.
+    var complaintDetails = document.getElementById("complaintDetails"); // Second section of the form.
     var bar = document.getElementById("progressBar");
     // If the first section is visible when the button is clicked, it gets hidden and the second section becomes visible and vice versa.
-    if (x.style.display === "none") {
-        x.style.display = "inline";
-        y.style.display = "none";
+    if (personDetails.style.display === "none") {
+        personDetails.style.display = "inline";
+        complaintDetails.style.display = "none";
         bar.style.width = "1%"
     } else {
-        x.style.display = "none";
-        y.style.display = "inline";
+        personDetails.style.display = "none";
+        complaintDetails.style.display = "inline";
         bar.style.width = "33%"; // Progress bar progresses to 1/3rd full when on the second section of the form.
     }
 }
 
 function section2() {
-    var y = document.getElementById("complaintDetails"); // Second section of the form.
-    var z = document.getElementById("extraDetails"); // Third section of the form.
+    var complaintDetails = document.getElementById("complaintDetails"); // Second section of the form.
+    var extraDetails = document.getElementById("extraDetails"); // Third section of the form.
     var bar = document.getElementById("progressBar");
     // If the second section is visible when the button is clicked, it gets hidden and the third section becomes visible and vice versa.
-    if (y.style.display === "none") {
-        y.style.display = "inline";
-        z.style.display = "none";
+    if (complaintDetails.style.display === "none") {
+        complaintDetails.style.display = "inline";
+        extraDetails.style.display = "none";
         bar.style.width = "33%"
     } else {
-        y.style.display = "none";
-        z.style.display = "inline";
+        complaintDetails.style.display = "none";
+        extraDetails.style.display = "inline";
         bar.style.width = "66%"; // Progress bar progresses to 2/3rd full when on the third section of the form.
+    }
+}
+
+function FCA_Validator() {
+    if (document.complaintForm.distress.checked || document.complaintForm.inconvenience.checked || document.complaintForm.financialLoss.checked && document.complaintForm.dissatisfaction.checked){
+        alert("Please select only one Regulatory or Non-Regulatory FCA reason!");
+        return false;
+    }
+    else if (document.complaintForm.distress.checked == false && document.complaintForm.inconvenience.checked  == false && document.complaintForm.financialLoss.checked  == false && document.complaintForm.dissatisfaction.checked  == false){
+        alert("Please select an FCA reason!");
+        return false;
     }
 }
