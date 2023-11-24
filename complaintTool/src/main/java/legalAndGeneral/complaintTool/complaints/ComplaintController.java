@@ -44,8 +44,8 @@ public class ComplaintController {
             ModelAndView modelAndView = new ModelAndView("complaint/home-page",model.asMap());
             return modelAndView;
         }else{
-            Complaint newComplaint = new Complaint(complaint.getId(), complaint.getComplainantName(), complaint.getPolicyHolder(),
-                    complaint.getPolicyNumber(), complaint.getComplaintReference(), complaint.getHandlerName(), complaint.getDateLogged(),
+            Complaint newComplaint = new Complaint(complaint.getComplaintReference(), complaint.getComplainantName(), complaint.getPolicyHolder(),
+                    complaint.getPolicyNumber(), complaint.getHandlerName(), complaint.getDateLogged(),
                     complaint.getFiveDayDue(), complaint.getFourWeekDue(), complaint.getEightWeekDue(), complaint.getComplainantAddress(),
                     complaint.getTelephoneNumber(), complaint.getMethodLogged(), complaint.getDistress(), complaint.getInconvenience(),
                     complaint.getFinancialLoss(), complaint.getDissatisfaction(), complaint.getIsRegulatory(), complaint.getFCA_Comment(),
@@ -56,11 +56,11 @@ public class ComplaintController {
         }
     }
 
-    // Displays the details of a specific complaint based on the ID in the URL.
-    @GetMapping("/complaints/{id}")
-    public ModelAndView getComplaint(@PathVariable Long id){
+    // Displays the details of a specific complaint based on the reference number in the URL.
+    @GetMapping("/complaints/{reference}")
+    public ModelAndView getComplaint(@PathVariable Long reference){
         ModelAndView modelAndView = new ModelAndView("/complaint/complaint-details");
-        Complaint complaint = complaintService.getComplaint(id);
+        Complaint complaint = complaintService.getComplaint(reference);
         modelAndView.addObject("complaint", complaint);
         return modelAndView;
     }

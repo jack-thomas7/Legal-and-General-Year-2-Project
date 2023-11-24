@@ -13,15 +13,15 @@
 <!--Table shows a summary of the complaints.-->
 <table class="table table-bordered">
     <thead>
-    <td>ID</td>
+    <td>Reference Number</td>
     <td>Complainant Name</td>
     <td>Regulatory?</td>
     <td>Open Status</td>
     </thead>
     <tbody>
     <tr th:each="complaint : ${complaints}">
-        <td th:text="${complaint.id}"></td>
-        <td><a th:href="@{/complaints/{id} (id=${complaint.id})}" th:text="${complaint.complainantName}"/></td>
+        <td th:text="${complaint.complaintReference}"></td>
+        <td><a th:href="@{/complaints/{reference} (reference=${complaint.complaintReference})}" th:text="${complaint.complainantName}"/></td>
         <td th:text="${complaint.isRegulatory}"></td>
         <td th:text="${complaint.isOpen}"></td>
     </tbody>

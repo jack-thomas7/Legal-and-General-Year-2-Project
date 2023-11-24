@@ -14,6 +14,10 @@
 <hr>
 <table class="table table-bordered">
     <tr>
+        <th>Reference Number</th>
+        <td th:text="${complaint.complaintReference}"></td>
+    </tr>
+    <tr>
         <th>Open Status?</th>
         <td th:text="${complaint.isOpen}"></td>
     </tr>
@@ -22,20 +26,12 @@
         <td th:text="${complaint.isRegulatory}"></td>
     </tr>
     <tr>
-        <th>ID</th>
-        <td th:text="${complaint.id}"></td>
-    </tr>
-    <tr>
         <th>Policy Holder</th>
         <td th:text="${complaint.policyHolder}"></td>
     </tr>
     <tr>
         <th>Policy Number</th>
         <td th:text="${complaint.policyNumber}"></td>
-    </tr>
-    <tr>
-        <th>Reference Number</th>
-        <td th:text="${complaint.complaintReference}"></td>
     </tr>
     <tr>
         <th>Handler</th>

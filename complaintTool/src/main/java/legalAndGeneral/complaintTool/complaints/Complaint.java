@@ -1,6 +1,5 @@
 package legalAndGeneral.complaintTool.complaints;
 
-import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -13,12 +12,11 @@ import java.time.format.DateTimeFormatter;
 @Data
 @AllArgsConstructor
 public class Complaint {
-    private Long id;
+    private Long complaintReference;
     @NotEmpty(message = "Please input the complainant's name!") private String complainantName;
     private String policyHolder;
     // Validated to follow format (5 digits)-(3 letters)-(3 digits) e.g. 12345-ABC-123
     @Pattern(regexp = "([0-9]{5})-([A-Z]{3})-([0-9]{3})", message = "Please input the complaint's policy number (Format: 12345-ABC-123)!") private String policyNumber;
-    private Long complaintReference;
     @NotEmpty(message = "Please input the complaint's handler name!") private String handlerName;
     private String dateLogged;
     private String fiveDayDue;
@@ -38,6 +36,10 @@ public class Complaint {
     private Boolean isOpen;
 
     public Complaint(){
-        this(0L, "", "", "",0000L, "admin", LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")), " ", " ", " ","", "", "", false, false, false, false, false, "", "", true);
+        this(0L, "", "", "", "admin", LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")), addDays(5), addDays(28), addDays(56),"", "", "", false, false, false, false, false, "", "", true);
+    }
+
+    static public String addDays(Integer days) {
+        return LocalDateTime.now().plusDays(days).format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
     }
 }
