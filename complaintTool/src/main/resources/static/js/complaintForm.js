@@ -30,13 +30,25 @@ function section2() {
     }
 }
 
-function FCA_Validator() {
-    if (document.complaintForm.distress.checked || document.complaintForm.inconvenience.checked || document.complaintForm.financialLoss.checked && document.complaintForm.dissatisfaction.checked){
-        alert("Please select only one Regulatory or Non-Regulatory FCA reason!");
+// Ensures that the user only selects one of the FCA Reasons by un-ticking the other boxes when one is ticked.
+function FCA_Boxes(reason){
+    var FCA_Reasons = document.getElementsByClassName("FCA_Reasons");
+    for (var i = 0; i < FCA_Reasons.length; i++){
+        FCA_Reasons[i].checked = false;
+    }
+    reason.checked = true;
+}
+
+function complaintValidator() {
+    // Ensures that the user selects an FCA Reason.
+    if (document.complaintForm.distress.checked == false && document.complaintForm.inconvenience.checked  == false && document.complaintForm.financialLoss.checked  == false && document.complaintForm.dissatisfaction.checked  == false){
+        alert("Please select an FCA reason!");
         return false;
     }
-    else if (document.complaintForm.distress.checked == false && document.complaintForm.inconvenience.checked  == false && document.complaintForm.financialLoss.checked  == false && document.complaintForm.dissatisfaction.checked  == false){
-        alert("Please select an FCA reason!");
+
+    // Ensures that the user selects the method the complaint was logged.
+    if (document.complaintForm.methodLogged.selectedIndex == 0){
+        alert("Please select the method that the complaint was logged!");
         return false;
     }
 }

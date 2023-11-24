@@ -31,7 +31,7 @@ public class Complaint {
     private Boolean financialLoss;
     private Boolean dissatisfaction;
     private Boolean isRegulatory;
-    @Size(max = 250, message = "Please enter no more than 250 characters!") private String FCA_Comment;
+    @Size(min = 10, max = 250, message = "Invalid FCA Comment: Please enter at  least 10 characters & no more than 250 characters!") private String FCA_Comment;
     @Size(max = 250, message = "Please enter no more than 250 characters!") private String comments;
     private Boolean isOpen;
 
