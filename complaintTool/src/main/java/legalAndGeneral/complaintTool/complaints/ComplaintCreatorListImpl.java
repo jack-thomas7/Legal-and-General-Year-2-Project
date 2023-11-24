@@ -58,5 +58,10 @@ public class ComplaintCreatorListImpl implements ComplaintService{
         if (complaint.getPolicyHolder() == ""){
             complaint.setPolicyHolder(complaint.getComplainantName());
         }
+
+        // Sets additional comment variable to "N/A" if none was given.
+        if (complaint.getComments() == ""){
+            complaint.setComments("N/A");
+        }
     }
 }
