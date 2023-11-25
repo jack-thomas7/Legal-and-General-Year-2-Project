@@ -11,7 +11,7 @@ public class ComplaintCreatorListImpl implements ComplaintService{
     private List<Complaint> complaints;
 
     // Sample data used to create complaint objects that allow us to test the functionality of the site before the database is set up.
-    ComplaintCreatorListImpl(){
+    public ComplaintCreatorListImpl(){
         complaints = new ArrayList<>();
         complaints.addAll( List.of(
                 new Complaint(1L, "Matthew Murdock", "''", "16665-ABP-001", "Franklin Nelson",
