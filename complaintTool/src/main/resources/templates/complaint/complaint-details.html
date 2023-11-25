@@ -80,5 +80,20 @@
 </table>
 <a class="btn btn-primary" href="/complaints">Back</a>
 
+<!-- Update button - data will only be provided with T2 or higher role-->
+<td><form th:action="@{/complaints/__${complaint.id}__/update}">
+    <button class="btn btn-primary" th:name="${updateButton}">up</button>
+</form></td>
+
+<!--Delete button - data will only be provided if user has admin role-->
+<td><form method = "POST", th:action="@{/complaints/__${complaint.id}__/delete}">
+
+    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+
+    <input type="hidden" name="deleteTEST" value="deletTEST"/>
+
+    <button class="btn btn-primary" value="deletTEST"></button>
+</form></td>
+
 </body>
 </html>

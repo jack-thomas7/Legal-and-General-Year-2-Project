@@ -29,9 +29,9 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(request -> request
                         .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
-//                        .requestMatchers("/complaints").hasRole("AssessorT1")
-//                                .requestMatchers("/complaints").hasRole("TestUser")
-                        .requestMatchers("/complaints").hasAnyRole("AssessorT2", "AssessorT1", "Admin")
+                        .requestMatchers("/complaints").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
+                        .requestMatchers("/complaints/{id}").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
+                        .requestMatchers("/complaints/{id}/update").hasAnyRole("Admin", "AssessorT2")
                         .anyRequest().hasRole("Admin")
 )//.csrf().disable()
                 .formLogin(form -> form.loginPage("/login")

@@ -23,40 +23,36 @@ public class ComplaintController {
 
 
     // Temp code just pastes the basic complaint details to a table (up till END comment)
-    @GetMapping("/complaints")
-    public ModelAndView getComplaints() {
-
-        System.out.println("got to getComplaints()");
-
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-
-        System.out.println(auth.getAuthorities());
-
-        if (auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Admin"))) {
-            ModelAndView modelAndView = new ModelAndView("tempAdminComplaintsTest/ComplaintsAdmin");
-            List<Complaint> complaints = complaintService.getComplaints();
-            modelAndView.addObject("complaints", complaints);
-            System.out.println("Admin");
-            return modelAndView;
-        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT2"))){
-            //ModelAndView modelAndView = new ModelAndView("tempAdminComplaintsTest/complaintsT2");
-            ModelAndView modelAndView = new ModelAndView("tempAdminComplaintsTest/complaintList");
-            List<Complaint> complaints = complaintService.getComplaints();
-            modelAndView.addObject("complaints", complaints);
-            modelAndView.addObject("tempTest", "hello YOU SICK MOTHERFUCKER");
-            System.out.println("T2");
-            return modelAndView;
-        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT1"))){
-            ModelAndView modelAndView = new ModelAndView("tempAdminComplaintsTest/complaintList");
-            List<Complaint> complaints = complaintService.getComplaints();
-            modelAndView.addObject("complaints", complaints);
-            System.out.println("T1");
-            return modelAndView;
-        }
-        System.out.println("403 Redirect");
-        ModelAndView modelAndView = new ModelAndView("redirect:/403");
-        return modelAndView;
-    }
+//    @GetMapping("/complaints")
+//    public ModelAndView getComplaints() {
+//
+//        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+//
+//        if (auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Admin"))) {
+//            ModelAndView modelAndView = new ModelAndView("tempAdminComplaintsTest/ComplaintsAdmin");
+//            List<Complaint> complaints = complaintService.getComplaints();
+//            modelAndView.addObject("complaints", complaints);
+//            System.out.println("Admin");
+//            return modelAndView;
+//        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT2"))){
+//            //ModelAndView modelAndView = new ModelAndView("tempAdminComplaintsTest/complaintsT2");
+//            ModelAndView modelAndView = new ModelAndView("tempAdminComplaintsTest/complaintList");
+//            List<Complaint> complaints = complaintService.getComplaints();
+//            modelAndView.addObject("complaints", complaints);
+//            modelAndView.addObject("tempTest", "hello YOU SICK MOTHERFUCKER");
+//            System.out.println("T2");
+//            return modelAndView;
+//        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT1"))){
+//            ModelAndView modelAndView = new ModelAndView("tempAdminComplaintsTest/complaintList");
+//            List<Complaint> complaints = complaintService.getComplaints();
+//            modelAndView.addObject("complaints", complaints);
+//            System.out.println("T1");
+//            return modelAndView;
+//        }
+//        System.out.println("403 Redirect");
+//        ModelAndView modelAndView = new ModelAndView("redirect:/403");
+//        return modelAndView;
+//    }
     //==================================================================================================
     //The home page where the form to submit a complaint is displayed.
     @GetMapping("/home")
@@ -66,16 +62,16 @@ public class ComplaintController {
         return modelAndView;
     }
 
-//    // Displays table showing all complaints.
-//    @GetMapping("/complaints")
-//    public ModelAndView viewComplaint(){
-//        ModelAndView modelAndView = new ModelAndView("/complaint/complaint-list");
-//
-//        List<Complaint> complaints = complaintService.getComplaints();
-//        modelAndView.addObject("complaints", complaints);
-//
-//        return modelAndView;
-//    }
+    // Displays table showing all complaints.
+    @GetMapping("/complaints")
+    public ModelAndView viewComplaint(){
+        ModelAndView modelAndView = new ModelAndView("/complaint/complaint-list");
+
+        List<Complaint> complaints = complaintService.getComplaints();
+        modelAndView.addObject("complaints", complaints);
+
+        return modelAndView;
+    }
 //
 //    // Where form data is submitted and complaint object created. Will need updating when database is established.
 //    @PostMapping("/complaint")
@@ -88,14 +84,43 @@ public class ComplaintController {
 //        return modelAndView;
 //    }
 //
-//    // Displays the details of a specific complaint based on the ID in the URL.
-//    @GetMapping("/complaints/{id}")
-//    public ModelAndView getComplaint(@PathVariable Long id){
+    // Displays the details of a specific complaint based on the ID in the URL.
+    @GetMapping("/complaints/{id}")
+    public ModelAndView getComplaint(@PathVariable Long id){
 //        ModelAndView modelAndView = new ModelAndView("/complaint/complaint-details");
 //        Complaint complaint = complaintService.getComplaint(id);
 //        modelAndView.addObject("complaint", complaint);
 //        return modelAndView;
-//    }
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+
+        ModelAndView modelAndView = new ModelAndView("complaint/complaint-details");
+        Complaint complaint = complaintService.getComplaint(id);
+        modelAndView.addObject("complaint", complaint);
+
+        if (auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Admin"))) {
+
+            modelAndView.addObject("updateButton", "Update");
+            modelAndView.addObject("deleteButton", "Delete");
+            System.out.println("Admin");
+            return modelAndView;
+
+        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT2"))){
+
+            modelAndView.addObject("updateButton", "Update");
+            System.out.println("T2");
+            return modelAndView;
+
+        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT1"))){
+
+            System.out.println("T1");
+            return modelAndView;
+
+        }
+        // This should theoretically never be reached as the security should prevent it.
+        System.out.println("403 Redirect");
+        ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/403");
+        return modelAndViewRedirect;
+    }
 
     //==================================================================================================
     @PostMapping("/complaints/update/{id}")
@@ -107,18 +132,18 @@ public class ComplaintController {
         ModelAndView modelAndView = new ModelAndView("redirect:/complaintAdmin");
         return modelAndView;
     }
-    @GetMapping("/complaints/update/{id}")
+    @GetMapping("/complaints/{id}/update")
     public ModelAndView updateComplaint(@PathVariable("id") Long id){
         ModelAndView modelAndView = new ModelAndView("tempAdminComplaintsTest/complaintUpdateForm");
         Complaint complaint = complaintService.getComplaint(id);
         modelAndView.addObject("complaint", complaint);
         return modelAndView;
     }
-    @PostMapping("/complaints/delete/{id}")
+    @PostMapping("/complaints/{id}/delete")
     public ModelAndView deleteComplaint(@PathVariable("id") Long id){
         complaintService.deleteComplaint(id);
 
-        ModelAndView modelAndView = new ModelAndView("tempAdminComplaintsTest/complaintsAdmin");
+        ModelAndView modelAndView = new ModelAndView("complaints/complaint-list");
         List<Complaint> complaints = complaintService.getComplaints();
         modelAndView.addObject("complaints", complaints);
 
