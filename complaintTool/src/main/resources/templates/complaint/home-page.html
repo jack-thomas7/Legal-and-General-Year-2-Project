@@ -54,9 +54,24 @@
             <div class="alert alert-warning" th:errors="*{handlerName}"th:if="${#fields.hasErrors('handlerName')}">Handler Name Error</div>
             <br>
 
-            <label class="form-label" th:for="complainantAddress">Complainant Address:</label>
-            <input class="form-control" th:field="*{complainantAddress}" placeholder="Complainant Address" type="text">
-            <div class="alert alert-warning" th:errors="*{complainantAddress}"th:if="${#fields.hasErrors('complainantAddress')}">Complainant Address Error</div>
+            <label class="form-label" th:for="street">Street Name:</label>
+            <input class="form-control" th:field="*{street}" placeholder="Street Name" type="text">
+            <div class="alert alert-warning" th:errors="*{street}"th:if="${#fields.hasErrors('street')}">Street Name Error</div>
+            <br>
+
+            <label class="form-label" th:for="houseNumber">House Number:</label>
+            <input class="form-control" th:field="*{houseNumber}" placeholder="House Number" type="number">
+            <div class="alert alert-warning" th:errors="*{houseNumber}"th:if="${#fields.hasErrors('houseNumber')}">House Number Error</div>
+            <br>
+
+            <label class="form-label" th:for="city">City:</label>
+            <input class="form-control" th:field="*{city}" placeholder="City" type="text">
+            <div class="alert alert-warning" th:errors="*{city}"th:if="${#fields.hasErrors('city')}">City Error</div>
+            <br>
+
+            <label class="form-label" th:for="postcode">Postcode:</label>
+            <input class="form-control" th:field="*{postcode}" placeholder="Postcode" type="text">
+            <div class="alert alert-warning" th:errors="*{postcode}"th:if="${#fields.hasErrors('postcode')}">Postcode Error</div>
             <br>
 
             <label class="form-label" th:for="telephoneNumber">Telephone Number:</label>

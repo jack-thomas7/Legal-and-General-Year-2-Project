@@ -2,19 +2,14 @@ package legalAndGeneral.complaintTool.complaint;
 
 import legalAndGeneral.complaintTool.complaints.Complaint;
 import legalAndGeneral.complaintTool.complaints.ComplaintCreatorListImpl;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import java.text.SimpleDateFormat;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Date;
 
 import static legalAndGeneral.complaintTool.complaints.Complaint.addDays;
-import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class GenerateComplaintTest {
@@ -26,14 +21,15 @@ public class GenerateComplaintTest {
         ComplaintCreatorListImpl complaintCreator = new ComplaintCreatorListImpl();
 
         // When we submit a new complaint...
-        Complaint newComplaint = new Complaint(0L, "Melvin Potter", "Betsy Beatty", "34523-RGL-171", "Becky Blake",
-                "31/10/2023 20:03:47", "05/11/2023 20:03:47", "31/11/2023 20:03:47", "31/12/2023 20:03:47",
-                "Costume Shop, Hell's Kitchen NYC", "07986475936", "Webchat", true, true, false, false, true,
-                "I am being prosecuted for someone else's crimes!", "They all think I'm still bad.", true);
+        Complaint newComplaint = new Complaint(0L, "Matthew Murdock", "Matthew Murdock", "16665-ABP-001", "Franklin Nelson",
+                "12/04/2023 15:45:54", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "Brownstone",
+                "66", "Hell's Kitchen NYC", "DD18 BJM", "66 Brownstone, Hell's Kitchen NYC", "07456893457", "Telephone",
+                false, true, true, false, true,
+                "You'd think accessibility for the blind would be a bare minimum these days.", "Kingpin blew my house up.", true);
         complaintCreator.submitComplaint(newComplaint);
 
         // Then the reference number of the new complaint should be 4.
-        assertTrue(complaintCreator.getComplaint(4L ) == newComplaint);
+        assertEquals(complaintCreator.getComplaint(4L ), newComplaint);
     }
 
     @Test
@@ -42,16 +38,17 @@ public class GenerateComplaintTest {
         ComplaintCreatorListImpl complaintCreator = new ComplaintCreatorListImpl();
 
         // Given a new complaint has a regulatory FCA reason set as true (distress)...
-        Complaint newComplaint = new Complaint(0L, "Melvin Potter", "Betsy Beatty", "34523-RGL-171", "Becky Blake",
-                "31/10/2023 20:03:47", "05/11/2023 20:03:47", "31/11/2023 20:03:47", "31/12/2023 20:03:47",
-                "Costume Shop, Hell's Kitchen NYC", "07986475936", "Webchat", true, false, false, false, false,
-                "I am being prosecuted for someone else's crimes!", "They all think I'm still bad.", true);
+        Complaint newComplaint = new Complaint(1L, "Matthew Murdock", "Matthew Murdock", "16665-ABP-001", "Franklin Nelson",
+                "12/04/2023 15:45:54", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "Brownstone",
+                "66", "Hell's Kitchen NYC", "DD18 BJM", "66 Brownstone, Hell's Kitchen NYC", "07456893457", "Telephone",
+                true, false, false, false, false,
+                "You'd think accessibility for the blind would be a bare minimum these days.", "Kingpin blew my house up.", true);
 
         // When we submit the new complaint...
         complaintCreator.submitComplaint(newComplaint);
 
         // Then isRegulatory should be changed from false to true.
-        assertTrue(newComplaint.getIsRegulatory() == true);
+        assertEquals(newComplaint.getIsRegulatory(), true);
     }
 
     @Test
@@ -60,16 +57,17 @@ public class GenerateComplaintTest {
         ComplaintCreatorListImpl complaintCreator = new ComplaintCreatorListImpl();
 
         // Given a new complaint has a non-regulatory FCA reason set as true (dissatisfaction)...
-        Complaint newComplaint = new Complaint(0L, "Melvin Potter", "Betsy Beatty", "34523-RGL-171", "Becky Blake",
-                "31/10/2023 20:03:47", "05/11/2023 20:03:47", "31/11/2023 20:03:47", "31/12/2023 20:03:47",
-                "Costume Shop, Hell's Kitchen NYC", "07986475936", "Webchat", false, false, false, true, false,
-                "I am being prosecuted for someone else's crimes!", "They all think I'm still bad.", true);
+        Complaint newComplaint = new Complaint(0L, "Matthew Murdock", "Matthew Murdock", "16665-ABP-001", "Franklin Nelson",
+                "12/04/2023 15:45:54", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "Brownstone",
+                "66", "Hell's Kitchen NYC", "DD18 BJM", "66 Brownstone, Hell's Kitchen NYC", "07456893457", "Telephone",
+                false, false, false, true, false,
+                "You'd think accessibility for the blind would be a bare minimum these days.", "Kingpin blew my house up.", true);
 
         // When we submit the new complaint...
         complaintCreator.submitComplaint(newComplaint);
 
         // Then isRegulatory should remain false.
-        assertTrue(newComplaint.getIsRegulatory() == false);
+        assertEquals(newComplaint.getIsRegulatory(), false);
     }
 
     @Test
@@ -78,16 +76,17 @@ public class GenerateComplaintTest {
         ComplaintCreatorListImpl complaintCreator = new ComplaintCreatorListImpl();
 
         // Given a policy holder is not inputted...
-        Complaint newComplaint = new Complaint(0L, "Melvin Potter", "", "34523-RGL-171", "Becky Blake",
-                "31/10/2023 20:03:47", "05/11/2023 20:03:47", "31/11/2023 20:03:47", "31/12/2023 20:03:47",
-                "Costume Shop, Hell's Kitchen NYC", "07986475936", "Webchat", false, false, false, true, false,
-                "I am being prosecuted for someone else's crimes!", "They all think I'm still bad.", true);
+        Complaint newComplaint = new Complaint(0L, "Matthew Murdock", "", "16665-ABP-001", "Franklin Nelson",
+                "12/04/2023 15:45:54", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "Brownstone",
+                "66", "Hell's Kitchen NYC", "DD18 BJM", "66 Brownstone, Hell's Kitchen NYC", "07456893457", "Telephone",
+                false, true, true, false, true,
+                "You'd think accessibility for the blind would be a bare minimum these days.", "Kingpin blew my house up.", true);
 
         // When we submit the new complaint...
         complaintCreator.submitComplaint(newComplaint);
 
         // Then the policy holder should automatically be set to the complainant's name.
-        assertTrue(newComplaint.getPolicyHolder() == newComplaint.getComplainantName());
+        assertEquals(newComplaint.getPolicyHolder(), newComplaint.getComplainantName());
     }
 
     @Test
@@ -96,16 +95,17 @@ public class GenerateComplaintTest {
         ComplaintCreatorListImpl complaintCreator = new ComplaintCreatorListImpl();
 
         // Given a comment is not inputted...
-        Complaint newComplaint = new Complaint(0L, "Melvin Potter", "Betsy Beatty", "34523-RGL-171", "Becky Blake",
-                "31/10/2023 20:03:47", "05/11/2023 20:03:47", "31/11/2023 20:03:47", "31/12/2023 20:03:47",
-                "Costume Shop, Hell's Kitchen NYC", "07986475936", "Webchat", false, false, false, true, false,
-                "I am being prosecuted for someone else's crimes!", "", true);
+        Complaint newComplaint = new Complaint(0L, "Matthew Murdock", "Mathew Murdock", "16665-ABP-001", "Franklin Nelson",
+                "12/04/2023 15:45:54", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "Brownstone",
+                "66", "Hell's Kitchen NYC", "DD18 BJM", "66 Brownstone, Hell's Kitchen NYC", "07456893457", "Telephone",
+                false, true, false, false, true,
+                "You'd think accessibility for the blind would be a bare minimum these days.", "", true);
 
         // When we submit the new complaint...
         complaintCreator.submitComplaint(newComplaint);
 
         // Then comment should be set to "N/A".
-        assertTrue(newComplaint.getComments() == "N/A");
+        assertEquals(newComplaint.getComments(), "N/A");
     }
 
     @ParameterizedTest
@@ -120,5 +120,26 @@ public class GenerateComplaintTest {
 
         // Then the new date should equal the date x days from now...
         assertEquals(newDate, LocalDateTime.now().plusDays(days).format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")));
+    }
+
+    @Test
+    public void shouldCreateAddressCorrectly() throws Exception{
+
+        ComplaintCreatorListImpl complaintCreator = new ComplaintCreatorListImpl();
+
+        // Given a complaint has a street name "Red Road"...
+        // And a house number of "21"...
+        // And a city "London"...
+        Complaint newComplaint = new Complaint(4L, "Matthew Murdock", "Mathew Murdock", "16665-ABP-001", "Franklin Nelson",
+                "12/04/2023 15:45:54", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "Red Road",
+                "21", "London", "DD18 BJM", "", "07456893457", "Telephone",
+                false, true, false, false, true,
+                "You'd think accessibility for the blind would be a bare minimum these days.", "", true);
+
+        // When the complaint is submitted...
+        complaintCreator.submitComplaint(newComplaint);
+
+        // Then the complainant address should be stored as "21 Red Road, London".
+        assertEquals(newComplaint.getComplainantAddress(), "21 Red Road, London");
     }
 }

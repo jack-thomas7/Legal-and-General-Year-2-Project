@@ -22,7 +22,11 @@ public class Complaint {
     private String fiveDayDue;
     private String fourWeekDue;
     private String eightWeekDue;
-    @Size(min = 5, max = 40, message = "Please input the complainant's address (MAX 40 characters)!") private String complainantAddress;
+    @Size(min = 3, max = 20, message = "Please input the complainant's street name (MAX 20 characters)!") private String street;
+    @Size(min = 1, max = 5, message = "Please input the complainant's house number!") private String houseNumber;
+    @Size(min = 3, max = 30, message = "Please input the complainant's city (MAX 30 characters)!") private String city;
+    @Pattern(regexp = "^([A-Z]{2})([0-9]{2}) [0-9]([A-Z]{2})$", message = "Invalid postcode (Format: AB12 3CD)!") private String postcode;
+    private String complainantAddress;
     // Validated to follow format of eleven-digit number beginning with '07'.
     @Pattern(regexp = "^(07)[0-9]{9}$", message = "Please input the complainant's telephone number (11 digits starting with '07')!") private String telephoneNumber;
     private String methodLogged;
@@ -36,7 +40,7 @@ public class Complaint {
     private Boolean isOpen;
 
     public Complaint(){
-        this(0L, "", "", "", "admin", LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")), addDays(5), addDays(28), addDays(56),"", "", "", false, false, false, false, false, "", "", true);
+        this(0L, "", "", "", "admin", LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")), addDays(5), addDays(28), addDays(56),"", "", "", "", "", "", "", false, false, false, false, false, "", "", true);
     }
 
     static public String addDays(Integer days) {
