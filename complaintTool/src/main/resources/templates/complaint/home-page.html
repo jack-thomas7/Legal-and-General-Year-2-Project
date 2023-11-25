@@ -40,6 +40,7 @@
 
             <label class="form-label" th:for="*{policyHolder}">Policy Holder Name (if different):</label>
             <input class="form-control" th:field="*{policyHolder}" placeholder="Policy Holder Name" type="text">
+            <div class="alert alert-warning" th:errors="*{policyHolder}"th:if="${#fields.hasErrors('policyHolder')}">Policy Holder Error</div>
             <br>
 
             <label class="form-label" th:for="policyNumber">Policy Number:</label>

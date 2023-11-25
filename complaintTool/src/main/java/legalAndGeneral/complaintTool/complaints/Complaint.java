@@ -13,18 +13,18 @@ import java.time.format.DateTimeFormatter;
 @AllArgsConstructor
 public class Complaint {
     private Long complaintReference;
-    @NotEmpty(message = "Please input the complainant's name!") private String complainantName;
-    private String policyHolder;
+    @Size(min = 3, max = 25, message = "Please input the complainant's name (MAX 25 characters)!") private String complainantName;
+    @Size(max = 25, message = "Invalid policy holder name: Please enter no more than 25 characters!") private String policyHolder;
     // Validated to follow format (5 digits)-(3 letters)-(3 digits) e.g. 12345-ABC-123
     @Pattern(regexp = "([0-9]{5})-([A-Z]{3})-([0-9]{3})", message = "Please input the complaint's policy number (Format: 12345-ABC-123)!") private String policyNumber;
-    @NotEmpty(message = "Please input the complaint's handler name!") private String handlerName;
+    @Size(min = 3, max = 25, message = "Please input the complaint's handler name (MAX 25 characters)!") private String handlerName;
     private String dateLogged;
     private String fiveDayDue;
     private String fourWeekDue;
     private String eightWeekDue;
-    @NotEmpty(message = "Please input the complainant's address!") private String complainantAddress;
+    @Size(min = 5, max = 40, message = "Please input the complainant's address (MAX 40 characters)!") private String complainantAddress;
     // Validated to follow format of eleven-digit number beginning with '07'.
-    @Pattern(regexp = "^(07)[0-9]{9}$", message = "Please input the complainant's telephone number (starting with '07')!") private String telephoneNumber;
+    @Pattern(regexp = "^(07)[0-9]{9}$", message = "Please input the complainant's telephone number (11 digits starting with '07')!") private String telephoneNumber;
     private String methodLogged;
     private Boolean distress;
     private Boolean inconvenience;
