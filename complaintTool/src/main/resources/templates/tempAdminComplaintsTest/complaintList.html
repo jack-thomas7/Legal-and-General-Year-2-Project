@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Complaints List</title>
+</head>
+<body>
+
+<table>
+<thead>
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+</tr>
+</thead>
+<tbody>
+    <tr th:each="complaint : ${complaints}">
+        <td th:text="${complaint.id}"></td>
+        <td th:text="${complaint.complainantName}"></td>
+        <td th:text="${tempTest}"></td>
+    </tr>
+</tbody>
+</table>
+
+</body>
+</html>

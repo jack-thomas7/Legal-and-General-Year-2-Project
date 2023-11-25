@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Complaint Update Form</title>
+</head>
+<body>
+<!--Needs to be refactored to go back to one page that changes the modelAndView based on the user-->
+<h1>Complaint Update Form</h1>
+<h3 th:value="${complaint.id}"></h3>
+<h3 th:value="${complaint.complainantName}"></h3>
+
+<form th:method="post" th:object="${complaint}" th:action="@{/complaints/update/__${complaint.id}__}">
+
+    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+
+<input type="text" th:field="*{id}" th:value="${complaint.id}">
+    <input type="text" th:field="*{complainantName}" th:value="${complaint.complainantName}">
+    <button>Submit Changes</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Complaints List</title>
+</head>
+<body>
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Update</th>
+    <th>Delete</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="complaint : ${complaints}">
+    <td th:text="${complaint.id}"></td>
+    <td th:text="${complaint.complainantName}"></td>
+    <td><form th:action="@{/complaints/update/__${complaint.id}__}">
+      <button>Update Complaint</button>
+    </form></td>
+    <td><form method = "POST", th:action="@{/complaints/delete/__${complaint.id}__}">
+
+      <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+
+      <button>Delete Complaint</button>
+    </form></td>
+  </tr>
+  </tbody>
+</table>
+
+</body>
+</html>

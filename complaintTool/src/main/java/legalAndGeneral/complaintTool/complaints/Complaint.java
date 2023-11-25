@@ -16,6 +16,9 @@ public class Complaint {
     private Long complaintReference;
     private String handlerName;
     private String dateLogged;
+    private String fiveDayDue;
+    private String fourWeekDue;
+    private String eightWeekDue;
     private String complainantAddress;
     private String telephoneNumber;
     private String methodLogged;
@@ -23,10 +26,12 @@ public class Complaint {
     private Boolean inconvenience;
     private Boolean financialLoss;
     private Boolean dissatisfaction;
+    private Boolean isRegulatory;
+    private String FCA_Comment;
     private String comments;
     private Boolean isOpen;
 
     public Complaint(){
-        this(0L, "", "", "",0000L, "admin", LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")), "", "", "", false, false, false, false, "", true);
+        this(0L, "", "", "",0000L, "admin", LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")), " ", " ", " ","", "", "", false, false, false, false, false, "", "", true);
     }
 }
