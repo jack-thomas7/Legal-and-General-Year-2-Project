@@ -56,11 +56,8 @@ function occupyDetailTable(){
     let postcodeInput = document.getElementById("postcodeInput").value;
     let telephoneNumberInput = document.getElementById("telephoneNumberInput").value;
     let methodLoggedInput = document.getElementById("methodLoggedInput").value;
-    let distressInput = document.getElementById("distressInput").value;
-    let inconvenienceInput = document.getElementById("inconvenienceInput").value;
-    let financialLossInput = document.getElementById("financialLossInput").value;
-    let FCA_CommentInput = document.getElementById("financialLossInput").value;
-    let additionalCommentsInput = document.getElementById("financialLossInput").value;
+    let FCA_CommentInput = document.getElementById("FCA_CommentInput").value;
+    let additionalCommentsInput = document.getElementById("additionalCommentsInput").value;
 
     // Table data fields to be occupied.
     let confirmComplainantName = document.getElementById("confirmComplainantName");
@@ -92,19 +89,24 @@ function occupyDetailTable(){
     confirmComments.innerText = additionalCommentsInput;
 
     // Displays policy holder as "(Same as Complainant Name)" if the user gave no input.
-    if(confirmPolicyHolder == ""){
-        confirmPolicyHolder.innerText = "(Same as Complainant Name)"
+    if(policyHolderInput == ""){
+        confirmPolicyHolder.innerText = "(Same as Complainant Name)";
     }
 
     // Sets FCA Reason to display whatever box was ticked.
-    if (distressInput == true){
+    if (document.complaintForm.distress.checked){
         confirmFCAReason.innerText = "Distress";
-    }else if (inconvenienceInput == true){
+    }else if (document.complaintForm.inconvenience.checked){
         confirmFCAReason.innerText = "Inconvenience";
-    }else if (financialLossInput == true){
+    }else if (document.complaintForm.financialLoss.checked){
         confirmFCAReason.innerText = "Financial Loss";
     }else{
         confirmFCAReason.innerText = "Dissatisfaction";
+    }
+
+    // Sets Additional Comments to "None." if the user gives no input.
+    if(additionalCommentsInput == ""){
+        confirmComments.innerText = "None.";
     }
 }
 
