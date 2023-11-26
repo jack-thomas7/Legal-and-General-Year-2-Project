@@ -1,5 +1,6 @@
 package legalAndGeneral.complaintTool.complaints;
 
+import org.springframework.boot.Banner;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -87,31 +88,34 @@ public class ComplaintController {
     // Displays the details of a specific complaint based on the ID in the URL.
     @GetMapping("/complaints/{id}")
     public ModelAndView getComplaint(@PathVariable Long id){
-//        ModelAndView modelAndView = new ModelAndView("/complaint/complaint-details");
-//        Complaint complaint = complaintService.getComplaint(id);
-//        modelAndView.addObject("complaint", complaint);
-//        return modelAndView;
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 
         ModelAndView modelAndView = new ModelAndView("complaint/complaint-details");
         Complaint complaint = complaintService.getComplaint(id);
+        if (complaint == null) {
+            ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/complaints");
+            return modelAndViewRedirect;
+        }
         modelAndView.addObject("complaint", complaint);
 
         if (auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Admin"))) {
 
-            modelAndView.addObject("updateButton", "Update");
-            modelAndView.addObject("deleteButton", "Delete");
+            modelAndView.addObject("updateButton", "/js/complaintUpdateButton.js");
             System.out.println("Admin");
             return modelAndView;
 
         } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT2"))){
 
-            modelAndView.addObject("updateButton", "Update");
+            modelAndView.addObject("updateButton", "/js/complaintUpdateButton.js");
+            // This removes the delete button from the page.
+            modelAndView.addObject("deleteButton", "/js/complaintDeleteButton.js");
             System.out.println("T2");
             return modelAndView;
 
         } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT1"))){
 
+            // This removes the delete button from the page.
+            modelAndView.addObject("deleteButton", "/js/complaintDeleteButton.js");
             System.out.println("T1");
             return modelAndView;
 
@@ -122,8 +126,17 @@ public class ComplaintController {
         return modelAndViewRedirect;
     }
 
+    @PostMapping("/complaints/{id}/delete")
+    public ModelAndView deleteComplaint(@PathVariable("id") Long id){
+        complaintService.deleteComplaint(id);
+
+        ModelAndView modelAndView = new ModelAndView("redirect:/complaints");
+        return modelAndView;
+    }
+
+    // All of these Mappings below are temporary - anyone with merge conflicts involving these between the ==== lines should delete them.
     //==================================================================================================
-    @PostMapping("/complaints/update/{id}")
+    @PostMapping("/complaints/{id}/update")
     public ModelAndView updateComplaintPost(@PathVariable("id") Long id, Complaint acomplaint){
 
         complaintService.updateComplaint(id-1, acomplaint);
@@ -132,21 +145,14 @@ public class ComplaintController {
         ModelAndView modelAndView = new ModelAndView("redirect:/complaintAdmin");
         return modelAndView;
     }
+
+    // Non-functional anymore - needs to be updated to map the complaint to the form
     @GetMapping("/complaints/{id}/update")
     public ModelAndView updateComplaint(@PathVariable("id") Long id){
-        ModelAndView modelAndView = new ModelAndView("tempAdminComplaintsTest/complaintUpdateForm");
+        ModelAndView modelAndView = new ModelAndView("complaint/home");
         Complaint complaint = complaintService.getComplaint(id);
         modelAndView.addObject("complaint", complaint);
         return modelAndView;
     }
-    @PostMapping("/complaints/{id}/delete")
-    public ModelAndView deleteComplaint(@PathVariable("id") Long id){
-        complaintService.deleteComplaint(id);
-
-        ModelAndView modelAndView = new ModelAndView("complaints/complaint-list");
-        List<Complaint> complaints = complaintService.getComplaints();
-        modelAndView.addObject("complaints", complaints);
-
-        return modelAndView;
-    }
+    // =================================================================================================
 }

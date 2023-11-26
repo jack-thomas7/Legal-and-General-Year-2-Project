@@ -12,7 +12,7 @@
 <!--Table displays the customer's complaint details.-->
 <h2 th:text="${complaint.complainantName}"></h2>
 <hr>
-<table class="table table-bordered">
+<table id="details-table" class="table table-bordered">
     <tr>
         <th>Open Status?</th>
         <td th:text="${complaint.isOpen}"></td>
@@ -23,7 +23,7 @@
     </tr>
     <tr>
         <th>ID</th>
-        <td th:text="${complaint.id}"></td>
+        <td id="complaint-id" th:text="${complaint.id}"></td>
     </tr>
     <tr>
         <th>Policy Holder</th>
@@ -78,22 +78,18 @@
         <td th:text="${complaint.comments}"></td>
     </tr>
 </table>
-<a class="btn btn-primary" href="/complaints">Back</a>
-
-<!-- Update button - data will only be provided with T2 or higher role-->
-<td><form th:action="@{/complaints/__${complaint.id}__/update}">
-    <button class="btn btn-primary" th:name="${updateButton}">up</button>
-</form></td>
-
-<!--Delete button - data will only be provided if user has admin role-->
-<td><form method = "POST", th:action="@{/complaints/__${complaint.id}__/delete}">
+<!--Delete button - will be deleted using JS if the user is not an admin
+ This is done instead of creating the button using JS as with update button
+ because JS is not capable of creating the CSRF token needed for POST requests-->
+<form id="delete-button" th:method="POST", th:action="@{/complaints/__${complaint.id}__/delete}">
 
     <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
 
-    <input type="hidden" name="deleteTEST" value="deletTEST"/>
+    <input type="submit" class="btn btn-primary" value="Delete"></input>
+</form>
+<a class="btn btn-primary" href="/complaints">Back</a>
 
-    <button class="btn btn-primary" value="deletTEST"></button>
-</form></td>
-
+<script th:src="${updateButton}"></script>
+<script th:src="${deleteButton}"></script>
 </body>
 </html>

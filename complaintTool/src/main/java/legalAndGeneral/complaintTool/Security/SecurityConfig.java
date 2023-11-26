@@ -29,6 +29,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(request -> request
                         .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
+                        .requestMatchers("/js/**").permitAll()
                         .requestMatchers("/complaints").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
                         .requestMatchers("/complaints/{id}").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
                         .requestMatchers("/complaints/{id}/update").hasAnyRole("Admin", "AssessorT2")
@@ -40,6 +41,7 @@ public class SecurityConfig {
                         .logoutSuccessUrl("/tempchange"))
                 .exceptionHandling()
                 .accessDeniedPage("/403");
+
         return http.build();
     }
     @Bean
