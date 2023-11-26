@@ -11,6 +11,9 @@
         #extraDetails {
             display: none;
         }
+        #confirmComplaint {
+            display: none;
+        }
         #progressBar{
             width: 1%;
             transition: width 500ms ease-out;
@@ -34,48 +37,48 @@
             <br>
 
             <label class="form-label" th:for="*{complainantName}">Complainant Name:</label>
-            <input class="form-control" th:field="*{complainantName}" placeholder="Complainant Name" type="text">
+            <input id="complainantNameInput" class="form-control" th:field="*{complainantName}" placeholder="Complainant Name" type="text">
             <div class="alert alert-warning" th:errors="*{complainantName}"th:if="${#fields.hasErrors('complainantName')}">Name Error</div>
             <br>
 
             <label class="form-label" th:for="*{policyHolder}">Policy Holder Name (if different):</label>
-            <input class="form-control" th:field="*{policyHolder}" placeholder="Policy Holder Name" type="text">
+            <input id="policyHolderInput" class="form-control" th:field="*{policyHolder}" placeholder="Policy Holder Name" type="text">
             <div class="alert alert-warning" th:errors="*{policyHolder}"th:if="${#fields.hasErrors('policyHolder')}">Policy Holder Error</div>
             <br>
 
             <label class="form-label" th:for="policyNumber">Policy Number:</label>
-            <input class="form-control" th:field="*{policyNumber}" placeholder="Complaint Policy Number" type="text">
+            <input id="policyNumberInput" class="form-control" th:field="*{policyNumber}" placeholder="Complaint Policy Number" type="text">
             <div class="alert alert-warning" th:errors="*{policyNumber}"th:if="${#fields.hasErrors('policyNumber')}">Policy Number Error</div>
             <br>
 
             <!--Should default to user (assessor) who is logging the complaint.-->
             <label class="form-label" th:for="*{handlerName}">Handler Name:</label>
-            <input class="form-control" th:field="*{handlerName}" placeholder="Complaint Handler Name" type="text">
+            <input id="handlerNameInput" class="form-control" th:field="*{handlerName}" placeholder="Complaint Handler Name" type="text">
             <div class="alert alert-warning" th:errors="*{handlerName}"th:if="${#fields.hasErrors('handlerName')}">Handler Name Error</div>
             <br>
 
             <label class="form-label" th:for="street">Street Name:</label>
-            <input class="form-control" th:field="*{street}" placeholder="Street Name" type="text">
+            <input id="streetInput" class="form-control" th:field="*{street}" placeholder="Street Name" type="text">
             <div class="alert alert-warning" th:errors="*{street}"th:if="${#fields.hasErrors('street')}">Street Name Error</div>
             <br>
 
             <label class="form-label" th:for="houseNumber">House Number:</label>
-            <input class="form-control" th:field="*{houseNumber}" placeholder="House Number" type="number">
+            <input id="houseNumberInput" class="form-control" th:field="*{houseNumber}" placeholder="House Number" type="number">
             <div class="alert alert-warning" th:errors="*{houseNumber}"th:if="${#fields.hasErrors('houseNumber')}">House Number Error</div>
             <br>
 
             <label class="form-label" th:for="city">City:</label>
-            <input class="form-control" th:field="*{city}" placeholder="City" type="text">
+            <input id="cityInput" class="form-control" th:field="*{city}" placeholder="City" type="text">
             <div class="alert alert-warning" th:errors="*{city}"th:if="${#fields.hasErrors('city')}">City Error</div>
             <br>
 
             <label class="form-label" th:for="postcode">Postcode:</label>
-            <input class="form-control" th:field="*{postcode}" placeholder="Postcode" type="text">
+            <input id="postcodeInput" class="form-control" th:field="*{postcode}" placeholder="Postcode" type="text">
             <div class="alert alert-warning" th:errors="*{postcode}"th:if="${#fields.hasErrors('postcode')}">Postcode Error</div>
             <br>
 
             <label class="form-label" th:for="telephoneNumber">Telephone Number:</label>
-            <input class="form-control" th:field="*{telephoneNumber}" placeholder="Telephone Number" type="text">
+            <input id="telephoneNumberInput" class="form-control" th:field="*{telephoneNumber}" placeholder="Telephone Number" type="text">
             <div class="alert alert-warning" th:errors="*{telephoneNumber}"th:if="${#fields.hasErrors('telephoneNumber')}">Telephone Number Error</div>
             <br>
 
@@ -88,7 +91,7 @@
             <br>
 
             <label class="form-label" th:for="*{methodLogged}">Method Logged:</label>
-            <select name="methodLogged" class="form-control" th:field="*{methodLogged}">
+            <select id="methodLoggedInput" name="methodLogged" class="form-control" th:field="*{methodLogged}">
                 <option value="- Select Method -">- Select Method -</option>
                 <option value="Telephone">Telephone</option>
                 <option value="Webchat">Webchat</option>
@@ -103,15 +106,15 @@
 
                 <tr>
                     <td><label class="form-label" th:for="*{distress}">Distress</label>
-                        <input class="FCA_Reasons" onchange="FCA_Boxes(this)" name="distress" th:field="*{distress}" type="checkbox" value="Distress"></td>
+                        <input id="distressInput" class="FCA_Reasons" onchange="FCA_Boxes(this)" name="distress" th:field="*{distress}" type="checkbox" value="Distress"></td>
                 </tr>
                 <tr>
                     <td><label class="form-label" th:for="*{inconvenience}">Inconvenience</label>
-                        <input class="FCA_Reasons" onchange="FCA_Boxes(this)" name="inconvenience" th:field="*{inconvenience}" type="checkbox" value="Inconvenience"></td>
+                        <input id="inconvenienceInput" class="FCA_Reasons" onchange="FCA_Boxes(this)" name="inconvenience" th:field="*{inconvenience}" type="checkbox" value="Inconvenience"></td>
                 </tr>
                 <tr>
                     <td><label class="form-label" th:for="*{financialLoss}">Financial Loss</label>
-                        <input class="FCA_Reasons" onchange="FCA_Boxes(this)" name="financialLoss" th:field="*{financialLoss}" type="checkbox" value="Financial Loss"></td>
+                        <input id="financialLossInput" class="FCA_Reasons" onchange="FCA_Boxes(this)" name="financialLoss" th:field="*{financialLoss}" type="checkbox" value="Financial Loss"></td>
                 </tr>
 
                 <br>
@@ -120,12 +123,12 @@
 
                 <tr>
                     <td><label class="form-label" th:for="*{dissatisfaction}">Dissatisfaction</label>
-                        <input class="FCA_Reasons" onchange="FCA_Boxes(this)" name="dissatisfaction" th:field="*{dissatisfaction}" type="checkbox" value="Dissatisfaction"></td>
+                        <input id="dissatisfactionInput" class="FCA_Reasons" onchange="FCA_Boxes(this)" name="dissatisfaction" th:field="*{dissatisfaction}" type="checkbox" value="Dissatisfaction"></td>
                 </tr>
 
                 <tr><th>FCA Comment:</th></tr>
                 <tr>
-                    <td><textarea class="form-control" th:field="*{FCA_Comment}" placeholder="Please give us details about the complaint here..."></textarea></td>
+                    <td><textarea id="FCA_CommentInput" class="form-control" th:field="*{FCA_Comment}" placeholder="Please give us details about the complaint here..."></textarea></td>
                     <br>
                 </tr>
             </table>
@@ -141,12 +144,76 @@
             <h1>Additional Information</h1>
             <br>
 
-            <label class="form-label" th:for="*{comments}">Further Comments:</label>
-            <textarea class="form-control" th:field="*{comments}" placeholder="Please input any additional comments you have here..."></textarea>
+            <label class="form-label" th:for="*{comments}">Additional Comments:</label>
+            <textarea id="additionalCommentsInput" class="form-control" th:field="*{comments}" placeholder="Please input any additional comments you have here..."></textarea>
             <div class="alert alert-warning" th:errors="*{comments}"th:if="${#fields.hasErrors('comments')}">Comments Error</div>
             <br>
 
             <a class="btn btn-primary" onclick="return section2()">Back</a>
+            <a class="btn btn-primary" onclick="return section3(), occupyDetailTable()">Next</a>
+        </div>
+
+        <!--Final section where the user confirms their inputs-->
+        <div id="confirmComplaint">
+            <h1>Confirm Details</h1>
+            <br>
+
+            <table class="table table-bordered">
+            <tr>
+                <th>Complainant Name</th>
+                <td id="confirmComplainantName"></td>
+            </tr>
+            <tr>
+                <th>Policy Holder</th>
+                <td id="confirmPolicyHolder"></td>
+            </tr>
+            <tr>
+                <th>Policy Number</th>
+                <td id="confirmPolicyNumber"></td>
+            </tr>
+            <tr>
+                <th>Handler</th>
+                <td id="confirmHandler"></td>
+            </tr>
+            <tr>
+                <th>Street</th>
+                <td id="confirmStreet"></td>
+            </tr>
+            <tr>
+                <th>House Number</th>
+                <td id="confirmHouseNumber"></td>
+            </tr>
+            <tr>
+                <th>City</th>
+                <td id="confirmCity"></td>
+            </tr>
+            <tr>
+                <th>Postcode</th>
+                <td id="confirmPostcode"></td>
+            </tr>
+            <tr>
+                <th>Telephone Number</th>
+                <td id="confirmTelephoneNumber"></td>
+            </tr>
+            <tr>
+                <th>Method Logged</th>
+                <td id="confirmMethodLogged"></td>
+            </tr>
+            <tr>
+                <th>FCA Reason</th>
+                <td id="confirmFCAReason"></td>
+            </tr>
+            <tr>
+                <th>FCA Comment</th>
+                <td id="confirmFCA_Comment"></td>
+            </tr>
+            <tr>
+                <th>Additional Comments</th>
+                <td id="confirmComments"></td>
+            </tr>
+            </table>
+
+            <a class="btn btn-primary" onclick="return section3()">Back</a>
             <button class="btn btn-primary">Submit</button>
         </div>
     </div>

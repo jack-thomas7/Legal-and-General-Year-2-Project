@@ -1,7 +1,10 @@
+let personDetails = document.getElementById("personDetails"); // First section of the form.
+let complaintDetails = document.getElementById("complaintDetails"); // Second section of the form.
+let extraDetails = document.getElementById("extraDetails"); // Third section of the form.
+let confirmComplaint = document.getElementById("confirmComplaint"); // Final section of the form.
+let bar = document.getElementById("progressBar");
+
 function section1() {
-    var personDetails = document.getElementById("personDetails"); // First section of the form.
-    var complaintDetails = document.getElementById("complaintDetails"); // Second section of the form.
-    var bar = document.getElementById("progressBar");
     // If the first section is visible when the button is clicked, it gets hidden and the second section becomes visible and vice versa.
     if (personDetails.style.display === "none") {
         personDetails.style.display = "inline";
@@ -10,30 +13,105 @@ function section1() {
     } else {
         personDetails.style.display = "none";
         complaintDetails.style.display = "inline";
-        bar.style.width = "33%"; // Progress bar progresses to 1/3rd full when on the second section of the form.
+        bar.style.width = "25%"; // Progress bar progresses to 1/4 full when on the second section of the form.
     }
 }
 
 function section2() {
-    var complaintDetails = document.getElementById("complaintDetails"); // Second section of the form.
-    var extraDetails = document.getElementById("extraDetails"); // Third section of the form.
-    var bar = document.getElementById("progressBar");
     // If the second section is visible when the button is clicked, it gets hidden and the third section becomes visible and vice versa.
     if (complaintDetails.style.display === "none") {
         complaintDetails.style.display = "inline";
         extraDetails.style.display = "none";
-        bar.style.width = "33%"
+        bar.style.width = "25%"
     } else {
         complaintDetails.style.display = "none";
         extraDetails.style.display = "inline";
-        bar.style.width = "66%"; // Progress bar progresses to 2/3rd full when on the third section of the form.
+        bar.style.width = "50%"; // Progress bar progresses to 1/2 full when on the third section of the form.
+    }
+}
+
+function section3() {
+    // If the third section is visible when the button is clicked, it gets hidden and the final section becomes visible and vice versa.
+    if (extraDetails.style.display === "none") {
+        extraDetails.style.display = "inline";
+        confirmComplaint.style.display = "none";
+        bar.style.width = "50%"
+    } else {
+        extraDetails.style.display = "none";
+        confirmComplaint.style.display = "inline";
+        bar.style.width = "75%"; // Progress bar progresses to 3/4 full when on the final section of the form.
+    }
+}
+
+// Fills the table on the "Confirm Details" section of the form.
+function occupyDetailTable(){
+    // Captures the current inputs.
+    let complainantNameInput = document.getElementById("complainantNameInput").value;
+    let policyHolderInput = document.getElementById("policyHolderInput").value;
+    let policyNumberInput = document.getElementById("policyNumberInput").value;
+    let handlerNameInput = document.getElementById("handlerNameInput").value;
+    let streetInput = document.getElementById("streetInput").value;
+    let houseNumberInput = document.getElementById("houseNumberInput").value;
+    let cityInput = document.getElementById("cityInput").value;
+    let postcodeInput = document.getElementById("postcodeInput").value;
+    let telephoneNumberInput = document.getElementById("telephoneNumberInput").value;
+    let methodLoggedInput = document.getElementById("methodLoggedInput").value;
+    let distressInput = document.getElementById("distressInput").value;
+    let inconvenienceInput = document.getElementById("inconvenienceInput").value;
+    let financialLossInput = document.getElementById("financialLossInput").value;
+    let FCA_CommentInput = document.getElementById("financialLossInput").value;
+    let additionalCommentsInput = document.getElementById("financialLossInput").value;
+
+    // Table data fields to be occupied.
+    let confirmComplainantName = document.getElementById("confirmComplainantName");
+    let confirmPolicyHolder = document.getElementById("confirmPolicyHolder");
+    let confirmPolicyNumber = document.getElementById("confirmPolicyNumber");
+    let confirmHandler = document.getElementById("confirmHandler");
+    let confirmStreet = document.getElementById("confirmStreet");
+    let confirmHouseNumber = document.getElementById("confirmHouseNumber");
+    let confirmCity = document.getElementById("confirmCity");
+    let confirmPostcode = document.getElementById("confirmPostcode");
+    let confirmTelephoneNumber = document.getElementById("confirmTelephoneNumber");
+    let confirmMethodLogged = document.getElementById("confirmMethodLogged");
+    let confirmFCAReason = document.getElementById("confirmFCAReason");
+    let confirmFCA_Comment = document.getElementById("confirmFCA_Comment");
+    let confirmComments = document.getElementById("confirmComments");
+
+    // Sets table data to the current inputs.
+    confirmComplainantName.innerText = complainantNameInput;
+    confirmPolicyHolder.innerText = policyHolderInput;
+    confirmPolicyNumber.innerText = policyNumberInput;
+    confirmHandler.innerText = handlerNameInput;
+    confirmStreet.innerText = streetInput;
+    confirmHouseNumber.innerText = houseNumberInput;
+    confirmCity.innerText = cityInput;
+    confirmPostcode.innerText = postcodeInput;
+    confirmTelephoneNumber.innerText = telephoneNumberInput;
+    confirmMethodLogged.innerText = methodLoggedInput;
+    confirmFCA_Comment.innerText = FCA_CommentInput;
+    confirmComments.innerText = additionalCommentsInput;
+
+    // Displays policy holder as "(Same as Complainant Name)" if the user gave no input.
+    if(confirmPolicyHolder == ""){
+        confirmPolicyHolder.innerText = "(Same as Complainant Name)"
+    }
+
+    // Sets FCA Reason to display whatever box was ticked.
+    if (distressInput == true){
+        confirmFCAReason.innerText = "Distress";
+    }else if (inconvenienceInput == true){
+        confirmFCAReason.innerText = "Inconvenience";
+    }else if (financialLossInput == true){
+        confirmFCAReason.innerText = "Financial Loss";
+    }else{
+        confirmFCAReason.innerText = "Dissatisfaction";
     }
 }
 
 // Ensures that the user only selects one of the FCA Reasons by un-ticking the other boxes when one is ticked.
 function FCA_Boxes(reason){
-    var FCA_Reasons = document.getElementsByClassName("FCA_Reasons");
-    for (var i = 0; i < FCA_Reasons.length; i++){
+    let FCA_Reasons = document.getElementsByClassName("FCA_Reasons");
+    for (let i = 0; i < FCA_Reasons.length; i++){
         FCA_Reasons[i].checked = false;
     }
     reason.checked = true;
