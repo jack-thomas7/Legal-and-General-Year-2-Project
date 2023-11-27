@@ -30,6 +30,8 @@
 
 <form name ="complaintForm" th:action="@{/complaint}" th:method="post" th:object="${complaint}">
 
+    <div id="errorAlert" class="alert alert-warning" th:if="${#fields.hasErrors()}">Submission Error</div>
+
     <!--Section 1 of the form.-->
     <div class="mb-3">
         <div id="personDetails">

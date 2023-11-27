@@ -4,6 +4,7 @@ let extraDetails = document.getElementById("extraDetails"); // Third section of 
 let confirmComplaint = document.getElementById("confirmComplaint"); // Final section of the form.
 let bar = document.getElementById("progressBar");
 let continueToPage = false; // Tracks whether the user should be allowed to continue to confirm their details.
+let errorAlert = document.getElementById("errorAlert"); // Error alert banner that appears whenever there is any form submission error.
 
 function section1() {
     // If the first section is visible when the button is clicked, it gets hidden and the second section becomes visible and vice versa.
@@ -15,6 +16,7 @@ function section1() {
         personDetails.style.display = "none";
         complaintDetails.style.display = "inline";
         bar.style.width = "25%"; // Progress bar progresses to 1/4 full when on the second section of the form.
+        errorAlert.style.display = "none";
     }
 }
 
@@ -103,9 +105,9 @@ function occupyDetailTable(){
         confirmInputs[i].style.color = "black"; // Resets text styling to ensure inputs are not marked as red (invalid).
         confirmInputs[i].style.textShadow = "0px 0px 0px"; // Resets text styling to ensure inputs are not shadowed (invalid).
         if(inputs[i] == ""){
-            confirmInputs[i].innerText = "{Input Required}";
-            confirmInputs[i].style.color = "red";
-            confirmInputs[i].style.textShadow = "0px 0px 2px black";
+            confirmInputs[i].innerText = "Input Required";
+            confirmInputs[i].style.color = "red"; // Styles text to make empty fields more visible against inputs.
+            confirmInputs[i].style.textShadow = "0px 0px 2px black"; // Styles text to make empty fields more visible against inputs.
         }
     }
 
