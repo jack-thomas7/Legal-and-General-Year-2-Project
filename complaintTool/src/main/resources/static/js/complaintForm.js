@@ -102,6 +102,8 @@ function occupyDetailTable(){
     for (let i = 0; i < inputs.length; i++) {
         if(inputs[i] == ""){
             confirmInputs[i].innerText = "{Input Required}";
+            confirmInputs[i].style.color = "red";
+            confirmInputs[i].style.textShadow = "0px 0px 2px black";
         }
     }
 
