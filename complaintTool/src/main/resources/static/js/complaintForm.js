@@ -100,6 +100,8 @@ function occupyDetailTable(){
 
     // Tells the user that their input is still required on the fields they have left empty.
     for (let i = 0; i < inputs.length; i++) {
+        confirmInputs[i].style.color = "black"; // Resets text styling to ensure inputs are not marked as red (invalid).
+        confirmInputs[i].style.textShadow = "0px 0px 0px"; // Resets text styling to ensure inputs are not shadowed (invalid).
         if(inputs[i] == ""){
             confirmInputs[i].innerText = "{Input Required}";
             confirmInputs[i].style.color = "red";
@@ -110,6 +112,8 @@ function occupyDetailTable(){
     // Displays policy holder as "(Same as Complainant Name)" if the user gave no input.
     if(policyHolderInput == "" && complainantNameInput != ""){
         confirmPolicyHolder.innerText = "(Same as Complainant Name)";
+        confirmPolicyHolder.style.color = "black"; // Resets text styling to ensure inputs are not marked as red (invalid).
+        confirmPolicyHolder.style.textShadow = "0px 0px 0px"; // Resets text styling to ensure inputs are not shadowed (invalid).
     }
 
     // Sets FCA Reason to display whatever box was ticked.
