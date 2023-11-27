@@ -3,6 +3,7 @@ let complaintDetails = document.getElementById("complaintDetails"); // Second se
 let extraDetails = document.getElementById("extraDetails"); // Third section of the form.
 let confirmComplaint = document.getElementById("confirmComplaint"); // Final section of the form.
 let bar = document.getElementById("progressBar");
+let continueToPage = false; // Tracks whether the user should be allowed to continue to confirm their details.
 
 function section1() {
     // If the first section is visible when the button is clicked, it gets hidden and the second section becomes visible and vice versa.
@@ -36,10 +37,11 @@ function section3() {
         extraDetails.style.display = "inline";
         confirmComplaint.style.display = "none";
         bar.style.width = "50%"
-    } else {
+    } else if (extraDetails.style.display === "inline" && continueToPage == true) {
         extraDetails.style.display = "none";
         confirmComplaint.style.display = "inline";
         bar.style.width = "75%"; // Progress bar progresses to 3/4 full when on the final section of the form.
+        occupyDetailTable();
     }
 }
 
@@ -58,6 +60,10 @@ function occupyDetailTable(){
     let methodLoggedInput = document.getElementById("methodLoggedInput").value;
     let FCA_CommentInput = document.getElementById("FCA_CommentInput").value;
     let additionalCommentsInput = document.getElementById("additionalCommentsInput").value;
+
+    // Creates list of inputs.
+    const inputs = [complainantNameInput, policyHolderInput, policyNumberInput, handlerNameInput, streetInput, houseNumberInput,
+                    cityInput, postcodeInput, telephoneNumberInput, FCA_CommentInput];
 
     // Table data fields to be occupied.
     let confirmComplainantName = document.getElementById("confirmComplainantName");
@@ -88,8 +94,19 @@ function occupyDetailTable(){
     confirmFCA_Comment.innerText = FCA_CommentInput;
     confirmComments.innerText = additionalCommentsInput;
 
+    // Creates list of the confirmation fields.
+    const confirmInputs = [confirmComplainantName, confirmPolicyHolder, confirmPolicyNumber, confirmHandler, confirmStreet, confirmHouseNumber,
+        confirmCity, confirmPostcode, confirmTelephoneNumber, confirmFCA_Comment];
+
+    // Tells the user that their input is still required on the fields they have left empty.
+    for (let i = 0; i < inputs.length; i++) {
+        if(inputs[i] == ""){
+            confirmInputs[i].innerText = "{Input Required}";
+        }
+    }
+
     // Displays policy holder as "(Same as Complainant Name)" if the user gave no input.
-    if(policyHolderInput == ""){
+    if(policyHolderInput == "" && complainantNameInput != ""){
         confirmPolicyHolder.innerText = "(Same as Complainant Name)";
     }
 
@@ -124,11 +141,15 @@ function complaintValidator() {
     if (document.complaintForm.distress.checked == false && document.complaintForm.inconvenience.checked  == false && document.complaintForm.financialLoss.checked  == false && document.complaintForm.dissatisfaction.checked  == false){
         alert("Please select an FCA reason!");
         return false;
+    }else{
+        continueToPage = true; // If validation of FCA Reasons and Method Logged is okay, the user can continue.
     }
 
     // Ensures that the user selects the method the complaint was logged.
     if (document.complaintForm.methodLogged.selectedIndex == 0){
         alert("Please select the method that the complaint was logged!");
         return false;
+    }else{
+        continueToPage = true; // If validation of FCA Reasons and Method Logged is okay, the user can continue.
     }
 }
