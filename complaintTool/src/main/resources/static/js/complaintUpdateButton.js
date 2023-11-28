@@ -1,3 +1,6 @@
+// This script should only run when the user goes to /complaints/{id} with update / admin permissions
+// and then the script will run and create a button to lead to the edit url for the complaint
+
 // Get the table
 detailsTable = document.getElementById("details-table");
 
@@ -10,6 +13,7 @@ updateButton = document.createElement("input");
 complaintID = document.getElementById("complaint-id");
 complaintIDNum = parseInt(complaintID.innerText);
 
+// Set the attributes for the button
 updateForm.setAttribute("action", "/complaints/" + complaintIDNum + "/update");
 updateButton.setAttribute("type", "submit");
 updateButton.setAttribute("class", "btn btn-primary");

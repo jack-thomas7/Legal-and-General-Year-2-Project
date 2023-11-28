@@ -1,6 +1,5 @@
 package legalAndGeneral.complaintTool.complaints;
 
-import org.springframework.boot.Banner;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,39 +21,6 @@ public class ComplaintController {
         this.complaintService = acomplaintService;
     }
 
-
-    // Temp code just pastes the basic complaint details to a table (up till END comment)
-//    @GetMapping("/complaints")
-//    public ModelAndView getComplaints() {
-//
-//        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-//
-//        if (auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Admin"))) {
-//            ModelAndView modelAndView = new ModelAndView("tempAdminComplaintsTest/ComplaintsAdmin");
-//            List<Complaint> complaints = complaintService.getComplaints();
-//            modelAndView.addObject("complaints", complaints);
-//            System.out.println("Admin");
-//            return modelAndView;
-//        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT2"))){
-//            //ModelAndView modelAndView = new ModelAndView("tempAdminComplaintsTest/complaintsT2");
-//            ModelAndView modelAndView = new ModelAndView("tempAdminComplaintsTest/complaintList");
-//            List<Complaint> complaints = complaintService.getComplaints();
-//            modelAndView.addObject("complaints", complaints);
-//            modelAndView.addObject("tempTest", "hello YOU SICK MOTHERFUCKER");
-//            System.out.println("T2");
-//            return modelAndView;
-//        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT1"))){
-//            ModelAndView modelAndView = new ModelAndView("tempAdminComplaintsTest/complaintList");
-//            List<Complaint> complaints = complaintService.getComplaints();
-//            modelAndView.addObject("complaints", complaints);
-//            System.out.println("T1");
-//            return modelAndView;
-//        }
-//        System.out.println("403 Redirect");
-//        ModelAndView modelAndView = new ModelAndView("redirect:/403");
-//        return modelAndView;
-//    }
-    //==================================================================================================
     //The home page where the form to submit a complaint is displayed.
     @GetMapping("/home")
     public ModelAndView submitComplaint(){
@@ -73,18 +39,18 @@ public class ComplaintController {
 
         return modelAndView;
     }
-//
-//    // Where form data is submitted and complaint object created. Will need updating when database is established.
-//    @PostMapping("/complaint")
-//    public ModelAndView submitComplaint(Complaint complaint){
-//        System.out.println(complaint);
-//
-//        complaintService.submitComplaint(complaint);
-//
-//        ModelAndView modelAndView = new ModelAndView("redirect:complaints"); // Redirects user to the list of complaints.
-//        return modelAndView;
-//    }
-//
+
+    // Where form data is submitted and complaint object created. Will need updating when database is established.
+    @PostMapping("/complaint")
+    public ModelAndView submitComplaint(Complaint complaint){
+        System.out.println(complaint);
+
+        complaintService.submitComplaint(complaint);
+
+        ModelAndView modelAndView = new ModelAndView("redirect:complaints"); // Redirects user to the list of complaints.
+        return modelAndView;
+    }
+
     // Displays the details of a specific complaint based on the ID in the URL.
     @GetMapping("/complaints/{id}")
     public ModelAndView getComplaint(@PathVariable Long id){
@@ -92,12 +58,15 @@ public class ComplaintController {
 
         ModelAndView modelAndView = new ModelAndView("complaint/complaint-details");
         Complaint complaint = complaintService.getComplaint(id);
+
+        // If the complaint doesn't exist, redirect to the complaints list.
         if (complaint == null) {
             ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/complaints");
             return modelAndViewRedirect;
         }
         modelAndView.addObject("complaint", complaint);
 
+        // This checks the user authorities and adds the relevant javascript to the page.
         if (auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Admin"))) {
 
             modelAndView.addObject("updateButton", "/js/complaintUpdateButton.js");
@@ -126,6 +95,8 @@ public class ComplaintController {
         return modelAndViewRedirect;
     }
 
+    // Post to remove from the complaint object
+    // Needs to be updated when the database is established
     @PostMapping("/complaints/{id}/delete")
     public ModelAndView deleteComplaint(@PathVariable("id") Long id){
         complaintService.deleteComplaint(id);
@@ -136,7 +107,7 @@ public class ComplaintController {
 
     // All of these Mappings below are temporary - anyone with merge conflicts involving these between the ==== lines should delete them.
     //==================================================================================================
-    @PostMapping("/complaints/{id}/update")
+    @PostMapping("/complaints/edit/{id}")
     public ModelAndView updateComplaintPost(@PathVariable("id") Long id, Complaint acomplaint){
 
         complaintService.updateComplaint(id-1, acomplaint);
@@ -147,7 +118,7 @@ public class ComplaintController {
     }
 
     // Non-functional anymore - needs to be updated to map the complaint to the form
-    @GetMapping("/complaints/{id}/update")
+    @GetMapping("/complaints/edit/{id}")
     public ModelAndView updateComplaint(@PathVariable("id") Long id){
         ModelAndView modelAndView = new ModelAndView("complaint/home");
         Complaint complaint = complaintService.getComplaint(id);

@@ -1,3 +1,17 @@
+// This script finds the existing delete button on the complaints/{id} page and removes itself and all of its children
+
+// Code copied and modified from https://stackoverflow.com/questions/3955229/remove-all-child-elements-of-a-dom-node-in-javascript
+
+// Simply gets the delete button, and deletes all of its children
+// The exact opposite of the update button because the delete button needs to be provided the CSRF tokens by thymeleaf
+// The update button is created by js because it doesn't need CSRF tokens
+deleteButton = document.getElementById("delete-button");
+console.log(deleteButton);
+while (deleteButton.firstChild) {
+    deleteButton.removeChild(deleteButton.lastChild);
+}
+
+
 // This code is useless unless I can figure out how to get CSRF tokens using js (think its impossible)
 // ==================================================================================================
 // // Get the table
@@ -33,10 +47,3 @@
 //
 //     <input type="submit" class="btn btn-primary" value="Delete"></input>
 // </form></td>
-
-// Code copied and modified from https://stackoverflow.com/questions/3955229/remove-all-child-elements-of-a-dom-node-in-javascript
-deleteButton = document.getElementById("delete-button");
-console.log(deleteButton);
-    while (deleteButton.firstChild) {
-        deleteButton.removeChild(deleteButton.lastChild);
-}
