@@ -81,7 +81,7 @@
 <!--Delete button - will be deleted using JS if the user is not an admin
  This is done instead of creating the button using JS as with update button
  because JS is not capable of creating the CSRF token needed for POST requests-->
-<form id="delete-button" th:method="POST", th:action="@{/complaints/__${complaint.id}__/delete}">
+<form id="delete-button" th:method="POST", th:action="@{/complaints/__${complaint.complaintReference}__/delete}">
 
     <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
 
