@@ -15,6 +15,7 @@ public class ComplaintController {
     private ComplaintService complaintService;
     private ComplaintProcessor complaintProcessor;
 
+    // Variable stores complaint object to be used across methods.
     private Complaint passedComplaint;
 
     public ComplaintController(ComplaintService aComplaintService, ComplaintProcessor aComplaintProcessor){
@@ -59,6 +60,7 @@ public class ComplaintController {
                     complaint.getComments(), complaint.getIsOpen());
             complaintProcessor.processComplaint(newComplaint);
 
+            // Stores new complaint so that its details can be displayed on the complaint-confirmation page.
             passedComplaint = newComplaint;
 
             // Redirects user to the success page, telling them their input worked.
@@ -80,7 +82,7 @@ public class ComplaintController {
     @GetMapping("/complaint/confirmation")
     public ModelAndView getComplaintConfirmation(){
         ModelAndView modelAndView = new ModelAndView("complaint/complaint-confirmation");
-        modelAndView.addObject("complaint", passedComplaint);
+        modelAndView.addObject("complaint", passedComplaint); // Occupies modelAndView with the complaint that was just submitted.
         return modelAndView;
     }
 }
