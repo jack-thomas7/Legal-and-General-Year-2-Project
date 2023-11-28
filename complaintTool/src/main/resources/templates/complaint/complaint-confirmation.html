@@ -13,7 +13,7 @@
 <body>
 
 <div class="container">
-    <h1>Complaint Submission Successful!</h1>
+    <h1>Submission Successful!</h1>
     <br>
 
     <div class="progress">
@@ -22,12 +22,19 @@
     <br>
 
     <div class="alert alert-success" role="alert">
-        <h3 class="alert-heading">Thank you for your complaint!</h3>
-        <p>Your reference number is: <span th:text="${complaint.complaintReference}"></span></p>
-        <p>Complainant Name: <span th:text="${complaint.complainantName}"></span></p>
-        <p>Date submitted: <span th:text="${complaint.dateLogged}"></span></p>
-        <h4>Your complaint:</h4>
+        <h3 class="alert-heading">The complaint's details have been saved!</h3>
+        <br>
+
+        <h6>Complaint reference number: <span style="font-weight: bold" th:text="${complaint.complaintReference}"></span></h6>
+        <h6>Date submitted: <span style="font-weight: bold" th:text="${complaint.dateLogged}"></span></h6>
+        <br>
+
+        <h4>Complaint details:</h4>
         <table class="table">
+            <tr>
+                <th>Complainant Name:</th>
+                <td th:text="${complaint.complainantName}"></td>
+            </tr>
             <tr>
                 <th>Policy Holder</th>
                 <td th:text="${complaint.policyHolder}"></td>
