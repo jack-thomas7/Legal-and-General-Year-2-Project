@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>L&G | Complaint Confirmation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <style>
+        #progressBar{
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Complaint Submission Successful!</h1>
+    <br>
+
+    <div class="progress">
+        <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar"></div>
+    </div>
+    <br>
+
+    <div class="alert alert-success" role="alert">
+        <h3 class="alert-heading">Thank you for your complaint!</h3>
+        <p>Your reference number is: <span th:text="${complaint.complaintReference}"></span></p>
+        <p>Complainant Name: <span th:text="${complaint.complainantName}"></span></p>
+        <p>Date submitted: <span th:text="${complaint.dateLogged}"></span></p>
+        <h4>Your complaint:</h4>
+        <table class="table">
+            <tr>
+                <th>Policy Holder</th>
+                <td th:text="${complaint.policyHolder}"></td>
+            </tr>
+            <tr>
+                <th>Policy Number</th>
+                <td th:text="${complaint.policyNumber}"></td>
+            </tr>
+            <tr>
+                <th>Handler</th>
+                <td th:text="${complaint.handlerName}"></td>
+            </tr>
+            <tr>
+                <th>Address</th>
+                <td th:text="${complaint.complainantAddress}"></td>
+            </tr>
+            <tr>
+                <th>Postcode</th>
+                <td th:text="${complaint.postcode}"></td>
+            </tr>
+            <tr>
+                <th>Telephone Number</th>
+                <td th:text="${complaint.telephoneNumber}"></td>
+            </tr>
+            <tr>
+                <th>Method Logged</th>
+                <td th:text="${complaint.methodLogged}"></td>
+            </tr>
+            <tr>
+                <th>FCA Comment</th>
+                <td th:text="${complaint.FCA_Comment}"></td>
+            </tr>
+            <tr>
+                <th>Additional Comments</th>
+                <td th:text="${complaint.comments}"></td>
+            </tr>
+        </table>
+    </div>
+
+    <a class="btn btn-primary" href="/home" role="button">New Complaint</a>
+    <a class="btn btn-primary" href="/complaints" role="button">All Complaints</a>
+</div>
+
+</body>
+</html>

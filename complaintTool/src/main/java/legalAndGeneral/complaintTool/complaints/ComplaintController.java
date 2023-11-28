@@ -1,6 +1,7 @@
 package legalAndGeneral.complaintTool.complaints;
 
 
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -12,9 +13,14 @@ import java.util.List;
 @RestController
 public class ComplaintController {
     private ComplaintService complaintService;
+    private ComplaintProcessor complaintProcessor;
 
-    public ComplaintController(ComplaintService aComplaintService){
+    private Complaint passedComplaint;
+
+    public ComplaintController(ComplaintService aComplaintService, ComplaintProcessor aComplaintProcessor){
+
         this.complaintService = aComplaintService;
+        this.complaintProcessor = aComplaintProcessor;
     }
 
     // The home page where the form to submit a complaint is displayed.
@@ -51,8 +57,13 @@ public class ComplaintController {
                     complaint.getTelephoneNumber(), complaint.getMethodLogged(), complaint.getDistress(), complaint.getInconvenience(),
                     complaint.getFinancialLoss(), complaint.getDissatisfaction(), complaint.getIsRegulatory(), complaint.getFCA_Comment(),
                     complaint.getComments(), complaint.getIsOpen());
-            complaintService.submitComplaint(newComplaint);
-            ModelAndView modelAndView = new ModelAndView("redirect:complaints"); // Redirects user to the list of complaints.
+            complaintProcessor.processComplaint(newComplaint);
+
+            passedComplaint = newComplaint;
+
+            // Redirects user to the success page, telling them their input worked.
+            ModelAndView modelAndView = new ModelAndView("redirect:complaint/confirmation");
+
             return modelAndView;
         }
     }
@@ -63,6 +74,13 @@ public class ComplaintController {
         ModelAndView modelAndView = new ModelAndView("/complaint/complaint-details");
         Complaint complaint = complaintService.getComplaint(reference);
         modelAndView.addObject("complaint", complaint);
+        return modelAndView;
+    }
+
+    @GetMapping("/complaint/confirmation")
+    public ModelAndView getComplaintConfirmation(){
+        ModelAndView modelAndView = new ModelAndView("complaint/complaint-confirmation");
+        modelAndView.addObject("complaint", passedComplaint);
         return modelAndView;
     }
 }
