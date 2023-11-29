@@ -67,4 +67,9 @@ public class ComplaintCreatorListImpl implements ComplaintService{
         // Combines the inputted street, house number and city into one address field.
         complaint.setComplainantAddress(complaint.getHouseNumber() + " " + complaint.getStreet() + ", " + complaint.getCity());
     }
+
+    public void deleteComplaint(Long id){
+        complaints.removeIf(complaint -> complaint.getComplaintReference().equals(id));
+    }
+
 }
