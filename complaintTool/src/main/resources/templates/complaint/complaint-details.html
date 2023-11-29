@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>L&G | Complaint Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+</head>
+<body class="container">
+
+<h1>Complaint Details</h1>
+<br>
+<!--Table displays the customer's complaint details.-->
+<h2 th:text="${complaint.complainantName}"></h2>
+<hr>
+<table class="table table-bordered">
+    <tr>
+        <th>Reference Number</th>
+        <td th:text="${complaint.complaintReference}"></td>
+    </tr>
+    <tr>
+        <th>Open Status?</th>
+        <td th:text="${complaint.isOpen}"></td>
+    </tr>
+    <tr>
+        <th>Regulatory?</th>
+        <td th:text="${complaint.isRegulatory}"></td>
+    </tr>
+    <tr>
+        <th>Policy Holder</th>
+        <td th:text="${complaint.policyHolder}"></td>
+    </tr>
+    <tr>
+        <th>Policy Number</th>
+        <td th:text="${complaint.policyNumber}"></td>
+    </tr>
+    <tr>
+        <th>Handler</th>
+        <td th:text="${complaint.handlerName}"></td>
+    </tr>
+    <tr>
+        <th>Date Logged</th>
+        <td th:text="${complaint.dateLogged}"></td>
+    </tr>
+    <tr>
+        <th>5-Day Acknowledgment Due Date</th>
+        <td th:text="${complaint.fiveDayDue}"></td>
+    </tr>
+    <tr>
+        <th>4-Week Acknowledgment Due Date</th>
+        <td th:text="${complaint.fourWeekDue}"></td>
+    </tr>
+    <tr>
+        <th>8-Week Acknowledgment Due Date</th>
+        <td th:text="${complaint.eightWeekDue}"></td>
+    </tr>
+    <tr>
+        <th>Complainant Address</th>
+        <td th:text="${complaint.complainantAddress}"></td>
+    </tr>
+    <tr>
+        <th>Postcode</th>
+        <td th:text="${complaint.postcode}"></td>
+    </tr>
+    <tr>
+        <th>Telephone Number</th>
+        <td th:text="${complaint.telephoneNumber}"></td>
+    </tr>
+    <tr>
+        <th>Method Logged</th>
+        <td th:text="${complaint.methodLogged}"></td>
+    </tr>
+    <tr>
+        <th>FCA Comments</th>
+        <td th:text="${complaint.FCA_Comment}"></td>
+    </tr>
+    <tr>
+        <th>Additional Comments</th>
+        <td th:text="${complaint.comments}"></td>
+    </tr>
+</table>
+<a class="btn btn-primary" href="/complaints">Back</a>
+<a class="btn btn-primary" th:href="@{'edit/' + ${complaint.complaintReference}}">edit</a>
+</body>
+</html>

@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.stream.Collectors;
 
+import legalAndGeneral.complaintTool.complaints.Complaint;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -13,12 +14,14 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import legalAndGeneral.complaintTool.searchApp.Person;
+import legalAndGeneral.complaintTool.complaints.Complaint;
+import legalAndGeneral.complaintTool.complaints.ComplaintCreatorListImpl;
 import legalAndGeneral.complaintTool.searchApp.searchForm;
 
 @Controller
 public class searchController {
 
-    private List<Person> personList = createSampleData();
+    private ComplaintCreatorListImpl complaintCreator = new ComplaintCreatorListImpl();
     @GetMapping("/search")
     public String showSearchForm(Model model) {
         model.addAttribute("searchForm", new searchForm());
@@ -32,18 +35,20 @@ public class searchController {
             return "search";
         }
 
-        List<Person> matchingPersons = personList.stream()
-                .filter(person ->
-                        (searchForm.getName() == null || person.getName().toLowerCase().contains(searchForm.getName().toLowerCase())) &&
-                                (searchForm.getComplaintNum() == null || person.getComplaintNum().toLowerCase().contains(searchForm.getComplaintNum().toLowerCase())) &&
-                                (searchForm.getPhoneNumber() == null || person.getPhoneNumber().toLowerCase().contains(searchForm.getPhoneNumber().toLowerCase())) &&
-                                (searchForm.getAddress() == null || person.getAddress().toLowerCase().contains(searchForm.getAddress().toLowerCase())) &&
-                                (searchForm.getEmail() == null || person.getEmail().toLowerCase().contains(searchForm.getEmail().toLowerCase())))
+        List<Complaint> matchingComplaints = complaintCreator.getComplaints().stream()
+                .filter(complaint ->
+                        (searchForm.getName() == null || complaint.getComplainantName().toLowerCase().contains(searchForm.getName().toLowerCase())) &&
+                                (searchForm.getComplaintReference() == null || complaint.getComplaintReference().toString().toLowerCase().contains(searchForm.getComplaintReference().toLowerCase())) &&
+                                (searchForm.getPhoneNumber() == null || complaint.getTelephoneNumber().toLowerCase().contains(searchForm.getPhoneNumber().toLowerCase())) &&
+                                (searchForm.getAddress() == null || complaint.getComplainantAddress().toLowerCase().contains(searchForm.getAddress().toLowerCase())))
                 .collect(Collectors.toList());
 
-        model.addAttribute("searchResults", matchingPersons);
+        model.addAttribute("searchResults", matchingComplaints);
         return "searchResults";
     }
+
+
+
 
 
     private List<Person> createSampleData() {

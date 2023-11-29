@@ -7,22 +7,25 @@
 <body>
 <h1>Search Results</h1>
 
-<table>
+<table border="1">
+    <thead>
     <tr>
         <th>Name</th>
-        <th>complaint Number</th>
+        <th>Complaint Number</th>
         <th>Phone Number</th>
         <th>Address</th>
-        <th>Email</th>
     </tr>
-    <tr th:each="person : ${searchResults}">
-        <td th:text="${person.name}"></td>
-        <td th:text="${person.complaintNum}"></td>
-        <td th:text="${person.phoneNumber}"></td>
-        <td th:text="${person.address}"></td>
-        <td th:text="${person.email}"></td>
+    </thead>
+    <tbody>
+    <tr th:each="Complaint : ${searchResults}">
+        <td><a th:href="@{'/complaints/' + ${Complaint.complaintReference}}" th:text="${Complaint.complainantName}"></a></td>
+        <td th:text="${Complaint.complaintReference}"></td>
+        <td th:text="${Complaint.telephoneNumber}"></td>
+        <td th:text="${Complaint.complainantAddress}"></td>
     </tr>
+    </tbody>
 </table>
+
 <a th:href="@{/search}">Back to Search</a>
 </body>
 </html>

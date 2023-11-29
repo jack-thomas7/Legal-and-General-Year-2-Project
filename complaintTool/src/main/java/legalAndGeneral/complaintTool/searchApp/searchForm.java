@@ -4,13 +4,11 @@ public class searchForm {
 
     private String name;
 
-    private String complaintNum;
+    private String complaintReference;
 
     private String phoneNumber;
 
     private String address;
-
-    private String email;
 
     // Getters and setters
 
@@ -22,12 +20,12 @@ public class searchForm {
         this.name = name;
     }
 
-    public String getComplaintNum() {
-        return complaintNum;
+    public String getComplaintReference() {
+        return complaintReference;
     }
 
-    public void setComplaintNum(String complaintNum) {
-        this.complaintNum = complaintNum;
+    public void setComplaintReference(String complaintNum) {
+        this.complaintReference = complaintReference;
     }
 
     public String getPhoneNumber() {
@@ -46,12 +44,5 @@ public class searchForm {
         this.address = address;
     }
 
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
 }
 
