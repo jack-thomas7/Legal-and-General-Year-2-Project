@@ -13,7 +13,7 @@ import java.time.format.DateTimeFormatter;
 @AllArgsConstructor
 public class Complaint {
     private Long complaintReference;
-     @Size(min = 3, max = 25, message = "Please input the complainant's name (MAX 25 characters)!") private String complainantName;
+    @Size(min = 3, max = 25, message = "Please input the complainant's name (MAX 25 characters)!") private String complainantName;
     @Size(max = 25, message = "Invalid policy holder name: Please enter no more than 25 characters!") private String policyHolder;
     // Validated to follow format (5 digits)-(3 letters)-(3 digits) e.g. 12345-ABC-123
     @Pattern(regexp = "([0-9]{5})-([A-Z]{3})-([0-9]{3})", message = "Please input the complaint's policy number (Format: 12345-ABC-123)!") private String policyNumber;

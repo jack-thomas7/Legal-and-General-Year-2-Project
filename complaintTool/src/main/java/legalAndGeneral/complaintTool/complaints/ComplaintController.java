@@ -1,6 +1,11 @@
 package legalAndGeneral.complaintTool.complaints;
 
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -9,12 +14,21 @@ import org.springframework.web.servlet.ModelAndView;
 
 import java.util.List;
 
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+
 @RestController
 public class ComplaintController {
     private ComplaintService complaintService;
+    private ComplaintProcessor complaintProcessor;
 
-    public ComplaintController(ComplaintService aComplaintService){
+    // Variable stores complaint object to be used across methods.
+    private Complaint passedComplaint;
+
+    public ComplaintController(ComplaintService aComplaintService, ComplaintProcessor aComplaintProcessor){
+
         this.complaintService = aComplaintService;
+        this.complaintProcessor = aComplaintProcessor;
     }
 
     // The home page where the form to submit a complaint is displayed.
@@ -37,6 +51,60 @@ public class ComplaintController {
         return modelAndView;
     }
 
+    // Displays the details of a specific complaint based on the reference number in the URL.
+    @GetMapping("/complaints/{reference}")
+    public ModelAndView getComplaint(@PathVariable Long reference){
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+
+        ModelAndView modelAndView = new ModelAndView("complaint/complaint-details");
+        Complaint complaint = complaintService.getComplaint(reference);
+
+        // If the complaint doesn't exist, redirect to the complaints list.
+        if (complaint == null) {
+            ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/complaints");
+            return modelAndViewRedirect;
+        }
+        modelAndView.addObject("complaint", complaint);
+
+        // This checks the user authorities and adds the relevant javascript to the page.
+        if (auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Admin"))) {
+
+            modelAndView.addObject("updateButton", "/js/complaintUpdateButton.js");
+            System.out.println("Admin");
+            return modelAndView;
+
+        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT2"))){
+
+            modelAndView.addObject("updateButton", "/js/complaintUpdateButton.js");
+            // This removes the delete button from the page.
+            modelAndView.addObject("deleteButton", "/js/complaintDeleteButton.js");
+            System.out.println("T2");
+            return modelAndView;
+
+        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT1"))){
+
+            // This removes the delete button from the page.
+            modelAndView.addObject("deleteButton", "/js/complaintDeleteButton.js");
+            System.out.println("T1");
+            return modelAndView;
+
+        }
+        // This should theoretically never be reached as the security should prevent it.
+        System.out.println("403 Redirect");
+        ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/403");
+        return modelAndViewRedirect;
+    }
+
+    // Post to remove from the complaint object
+    // Needs to be updated when the database is established
+    @PostMapping("/complaints/{id}/delete")
+    public ModelAndView deleteComplaint(@PathVariable("id") Long id){
+        complaintService.deleteComplaint(id);
+
+        ModelAndView modelAndView = new ModelAndView("redirect:/complaints");
+        return modelAndView;
+    }
+
     // Where form data is submitted and complaint object created. Will need updating when database is established.
     @PostMapping("/complaint")
     public ModelAndView submitComplaint(@Valid @ModelAttribute("complaint") Complaint complaint, BindingResult bindingResult, Model model){
@@ -51,8 +119,14 @@ public class ComplaintController {
                     complaint.getTelephoneNumber(), complaint.getMethodLogged(), complaint.getDistress(), complaint.getInconvenience(),
                     complaint.getFinancialLoss(), complaint.getDissatisfaction(), complaint.getIsRegulatory(), complaint.getFCA_Comment(),
                     complaint.getComments(), complaint.getIsOpen());
-            complaintService.submitComplaint(newComplaint);
-            ModelAndView modelAndView = new ModelAndView("redirect:complaints"); // Redirects user to the list of complaints.
+            complaintProcessor.processComplaint(newComplaint);
+
+            // Stores new complaint so that its details can be displayed on the complaint-confirmation page.
+            passedComplaint = newComplaint;
+
+            // Redirects user to the success page, telling them their input worked.
+            ModelAndView modelAndView = new ModelAndView("redirect:complaint/confirmation");
+
             return modelAndView;
         }
     }
