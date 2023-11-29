@@ -12,10 +12,10 @@
 <!--Table displays the customer's complaint details.-->
 <h2 th:text="${complaint.complainantName}"></h2>
 <hr>
-<table class="table table-bordered">
+<table id="details-table" class="table table-bordered">
     <tr>
         <th>Reference Number</th>
-        <td th:text="${complaint.complaintReference}"></td>
+        <td id="complaint-id" th:text="${complaint.complaintReference}"></td>
     </tr>
     <tr>
         <th>Open Status?</th>
@@ -70,7 +70,7 @@
         <td th:text="${complaint.methodLogged}"></td>
     </tr>
     <tr>
-        <th>FCA Comments</th>
+        <th>FCA Comment</th>
         <td th:text="${complaint.FCA_Comment}"></td>
     </tr>
     <tr>
@@ -78,7 +78,19 @@
         <td th:text="${complaint.comments}"></td>
     </tr>
 </table>
+<!--Delete button - will be deleted using JS if the user is not an admin
+ This is done instead of creating the button using JS as with update button
+ because JS is not capable of creating the CSRF token needed for POST requests-->
+<form id="delete-button" th:method="POST", th:action="@{/complaints/__${complaint.complaintReference}__/delete}">
+
+    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+
+    <input type="submit" class="btn btn-primary" value="Delete"></input>
+</form>
 <a class="btn btn-primary" href="/complaints">Back</a>
+
+<script th:src="${updateButton}"></script>
+<script th:src="${deleteButton}"></script>
 
 </body>
 </html>
