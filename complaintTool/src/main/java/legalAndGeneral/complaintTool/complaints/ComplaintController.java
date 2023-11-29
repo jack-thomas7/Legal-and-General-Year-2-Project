@@ -1,5 +1,6 @@
 package legalAndGeneral.complaintTool.complaints;
 
+import com.structurizr.annotation.UsedByPerson;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,6 +19,9 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
 @RestController
+@UsedByPerson(name = "Administrator", description = "Has unrestricted access to the entire site.",technology = "http(s)")
+@UsedByPerson(name = "Assessor | Tier 2", description = "Can use the form to submit a new complaint, can update and view existing complaints.",technology = "http(s)")
+@UsedByPerson(name = "Assessor | Tier 1", description = "Can use the form to submit a new complaint, can view existing complaints.",technology = "http(s)")
 public class ComplaintController {
     private ComplaintService complaintService;
     private ComplaintProcessor complaintProcessor;
