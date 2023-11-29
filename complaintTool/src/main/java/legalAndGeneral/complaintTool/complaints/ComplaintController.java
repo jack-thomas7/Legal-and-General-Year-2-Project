@@ -1,5 +1,9 @@
 package legalAndGeneral.complaintTool.complaints;
 
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
@@ -9,6 +13,9 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.List;
+
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 
 @RestController
 public class ComplaintController {
@@ -41,6 +48,60 @@ public class ComplaintController {
         List<Complaint> complaints = complaintService.getComplaints();
         modelAndView.addObject("complaints", complaints);
 
+        return modelAndView;
+    }
+
+    // Displays the details of a specific complaint based on the ID in the URL.
+    @GetMapping("/complaints/{id}")
+    public ModelAndView getComplaint(@PathVariable Long id){
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+
+        ModelAndView modelAndView = new ModelAndView("complaint/complaint-details");
+        Complaint complaint = complaintService.getComplaint(id);
+
+        // If the complaint doesn't exist, redirect to the complaints list.
+        if (complaint == null) {
+            ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/complaints");
+            return modelAndViewRedirect;
+        }
+        modelAndView.addObject("complaint", complaint);
+
+        // This checks the user authorities and adds the relevant javascript to the page.
+        if (auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Admin"))) {
+
+            modelAndView.addObject("updateButton", "/js/complaintUpdateButton.js");
+            System.out.println("Admin");
+            return modelAndView;
+
+        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT2"))){
+
+            modelAndView.addObject("updateButton", "/js/complaintUpdateButton.js");
+            // This removes the delete button from the page.
+            modelAndView.addObject("deleteButton", "/js/complaintDeleteButton.js");
+            System.out.println("T2");
+            return modelAndView;
+
+        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT1"))){
+
+            // This removes the delete button from the page.
+            modelAndView.addObject("deleteButton", "/js/complaintDeleteButton.js");
+            System.out.println("T1");
+            return modelAndView;
+
+        }
+        // This should theoretically never be reached as the security should prevent it.
+        System.out.println("403 Redirect");
+        ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/403");
+        return modelAndViewRedirect;
+    }
+
+    // Post to remove from the complaint object
+    // Needs to be updated when the database is established
+    @PostMapping("/complaints/{id}/delete")
+    public ModelAndView deleteComplaint(@PathVariable("id") Long id){
+        complaintService.deleteComplaint(id);
+
+        ModelAndView modelAndView = new ModelAndView("redirect:/complaints");
         return modelAndView;
     }
 
