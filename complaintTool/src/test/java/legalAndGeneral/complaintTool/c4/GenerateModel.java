@@ -16,6 +16,7 @@ public class GenerateModel {
     private final static String API_KEY = "c32224bc-e87e-4ea3-af88-0efc4977aa4e";
     private final static String API_SECRET = "49e4ae0c-5f9a-4cf9-a248-91c91ed1ffb5";
 
+    // Test generates the Structurizr diagram when ran.
     @Test
     public void generateModel() throws Exception {
         //set up workspace and model
@@ -26,10 +27,9 @@ public class GenerateModel {
 
         // create the basic model (the stuff we can't get from the code)
         SoftwareSystem complaintRepository = model.addSoftwareSystem("Complaint Repository","Online system where employees of Legal & General log complaints.");
-        Person admin = model.addPerson("Administrator", "The highest level of authority on the site.");
+        Person admin = model.addPerson("Administrator", "The highest level of authority on the site. Can submit, view, update and delete complaints.");
         Person assessorT1 = model.addPerson("Assessor | Tier 1", "Employee who can submit new complaints and view and update complaint information.");
         Person assessorT2 = model.addPerson("Assessor | Tier 2", "Employee who can submit new complaints and view complaint details.");
-
         admin.uses(complaintRepository, "Uses");
         assessorT1.uses(complaintRepository, "Uses");
         assessorT2.uses(complaintRepository, "Uses");
@@ -41,24 +41,32 @@ public class GenerateModel {
         assessorT1.uses(webApplication, "Uses", "HTTP");
         assessorT2.uses(webApplication, "Uses", "HTTP");
         webApplication.uses(relationalDatabase, "Reads from and writes to","JDBC, port 3306");
-        // and now automatically find all Spring @Controller, @Component,@Service and @Repository components
+
+        // and now automatically find all Spring @Controller, @Component, @Service and @Repository components
         ComponentFinder componentFinder = new ComponentFinder(
                 webApplication,"complaintTool",
                 new SpringComponentFinderStrategy(
                         new ReferencedTypesSupportingTypesStrategy()
                 ));
-
         componentFinder.findComponents();
 
+        // Scans for @UsedByPerson
         ComponentFinder componentFinderByAnnotation = new ComponentFinder(
             webApplication,"complaintTool",
             new StructurizrAnnotationsComponentFinderStrategy()
         );
-
         componentFinderByAnnotation.findComponents();
 
+        // Connects @Repository annotations to database
+        webApplication.getComponents().stream()
+                .filter(c ->
+                        c.getTechnology().equals(SpringComponentFinderStrategy.SPRING_REPOSITORY))
+                .forEach(c -> c.uses(relationalDatabase, "Reads from and writes to", "JDBC")
+                );
+
+        // Creates views
         ViewSet viewSet = workspace.getViews();
-        SystemContextView contextView =viewSet.createSystemContextView(complaintRepository, "context", "The SystemContext diagram for the Complaint Repository system.");
+        SystemContextView contextView =viewSet.createSystemContextView(complaintRepository, "context", "The System Context diagram for the Complaint Repository system.");
         contextView.addAllSoftwareSystems();
         contextView.addAllPeople();
         contextView.enableAutomaticLayout();
@@ -67,12 +75,13 @@ public class GenerateModel {
         containerView.addAllSoftwareSystems();
         containerView.addAllContainers();
         containerView.enableAutomaticLayout();
-        ComponentView componentView =viewSet.createComponentView(webApplication, "components", "TheComponents diagram for the Complaint Repository application.");
+        ComponentView componentView =viewSet.createComponentView(webApplication, "components", "The Components diagram for the Complaint Repository application.");
         componentView.addAllComponents();
         componentView.addAllPeople();
         componentView.add(relationalDatabase);
         componentView.enableAutomaticLayout();
 
+        // Adds tags
         complaintRepository.addTags("Legal & General Complaint Repository 2023");
         webApplication.getComponents().stream().filter(c ->c.getTechnology().equals(SpringComponentFinderStrategy.SPRING_MVC_CONTROLLER)).forEach(c -> c.addTags("Spring MVC Controller"));
         webApplication.getComponents().stream().filter(c ->c.getTechnology().equals(SpringComponentFinderStrategy.SPRING_MVC_CONTROLLER)).forEach(c -> c.addTags("Spring REST Controller"));
@@ -80,15 +89,17 @@ public class GenerateModel {
         webApplication.getComponents().stream().filter(c ->c.getTechnology().equals(SpringComponentFinderStrategy.SPRING_REPOSITORY)).forEach(c -> c.addTags("Spring Repository"));
         relationalDatabase.addTags("Database");
 
+        // Styles the diagram
         Styles styles = viewSet.getConfiguration().getStyles();
-        styles.addElementStyle("Lots of Spam2023").background("#6CB33E").color("#ffffff");
+        styles.addElementStyle("Legal & General 2023").background("#6CB33E").color("#ffffff");
         styles.addElementStyle(Tags.PERSON).background("#519823").color("#ffffff").shape(Shape.Person);
         styles.addElementStyle(Tags.CONTAINER).background("#91D366").color("#ffffff");
-        styles.addElementStyle("Database").shape(Shape.Cylinder);styles.addElementStyle("Spring RESTController").background("#D4FFC0").color("#000000");
-        styles.addElementStyle("Spring MVCController").background("#D4F3C0").color("#000000");
-        styles.addElementStyle("SpringService").background("#6CB33E").color("#000000");
-        styles.addElementStyle("SpringRepository").background("#95D46C").color("#000000");
+        styles.addElementStyle("Database").shape(Shape.Cylinder);styles.addElementStyle("Spring REST Controller").background("#D4FFC0").color("#000000");
+        styles.addElementStyle("Spring MVC Controller").background("#D4F3C0").color("#000000");
+        styles.addElementStyle("Spring Service").background("#6CB33E").color("#000000");
+        styles.addElementStyle("Spring Repository").background("#95D46C").color("#000000");
 
+        // Sends the information to Structurizr
         StructurizrClient structurizrClient = new StructurizrClient(API_KEY,API_SECRET);
         structurizrClient.putWorkspace(WORKSPACE_ID, workspace);
     }

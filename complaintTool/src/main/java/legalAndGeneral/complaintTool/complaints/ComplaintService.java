@@ -1,7 +1,11 @@
 package legalAndGeneral.complaintTool.complaints;
 
+import com.structurizr.annotation.UsedByPerson;
+import org.springframework.stereotype.Service;
+
 import java.util.List;
 
+@Service
 public interface ComplaintService {
     List<Complaint> getComplaints();
     Complaint getComplaint(Long complaintReference);
