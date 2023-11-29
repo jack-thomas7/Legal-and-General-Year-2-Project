@@ -12,6 +12,8 @@
 </head>
 <body>
 
+<div th:replace="fragments/headerFooterFragments :: doubleHeader"></div>
+
 <div class="container">
     <h1>Submission Successful!</h1>
     <br>
@@ -77,6 +79,8 @@
     <a class="btn btn-primary" href="/home" role="button">New Complaint</a>
     <a class="btn btn-primary" href="/complaints" role="button">All Complaints</a>
 </div>
+
+<div th:replace="fragments/headerFooterFragments :: footer"></div>
 
 </body>
 </html>
