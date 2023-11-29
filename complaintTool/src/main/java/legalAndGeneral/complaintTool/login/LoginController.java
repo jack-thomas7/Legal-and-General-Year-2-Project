@@ -26,12 +26,12 @@ public class LoginController {
             return "redirect:/login";
         }
 
-        return "redirect:/success";
+        return "redirect:/home";
     }
 
-    @GetMapping("/success")
-    public ModelAndView showSuccessPage() {
-        ModelAndView success = new ModelAndView("/complaint/success");
-        return success;
+    @GetMapping("/home")
+    public ModelAndView showHomePage() {
+        ModelAndView home = new ModelAndView("/complaint/home");
+        return home;
     }
 }
