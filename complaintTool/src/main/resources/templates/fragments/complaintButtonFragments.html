@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<!-- Update button - data will only be provided with T2 or higher role-->
+<td th:fragment="updateButton"><form th:action="@{/complaints/__${complaint.id}__/update}">
+    <input type="submit" class="btn btn-primary" value="Update"></input>
+</form></td>
+
+<!--Delete button - data will only be provided if user has admin role-->
+<td th:fragment="deleteButton"><form method = "POST", th:action="@{/complaints/__${complaint.id}__/delete}">
+
+  <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+
+  <input type="submit" class="btn btn-primary" value="Delete"></input>
+</form></td>
+
+
+</body>
+</html>
