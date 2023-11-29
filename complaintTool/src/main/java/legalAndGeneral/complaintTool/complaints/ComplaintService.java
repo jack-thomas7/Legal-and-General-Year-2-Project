@@ -7,5 +7,5 @@ public interface ComplaintService {
     Complaint getComplaint(Long complaintReference);
     void submitComplaint(Complaint complaint);
     // void updateComplaint(Long id, Complaint complaint);
-    void deleteComplaint(Long id);
+    void deleteComplaint(Long reference);
 }

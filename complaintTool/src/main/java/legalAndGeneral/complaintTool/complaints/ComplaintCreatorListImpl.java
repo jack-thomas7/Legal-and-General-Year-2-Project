@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class ComplaintCreatorListImpl implements ComplaintService{
+public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProcessor{
     private List<Complaint> complaints;
 
     // Sample data used to create complaint objects that allow us to test the functionality of the site before the database is set up.
@@ -68,8 +68,15 @@ public class ComplaintCreatorListImpl implements ComplaintService{
         complaint.setComplainantAddress(complaint.getHouseNumber() + " " + complaint.getStreet() + ", " + complaint.getCity());
     }
 
-    public void deleteComplaint(Long id){
-        complaints.removeIf(complaint -> complaint.getComplaintReference().equals(id));
+    @Override
+    public Complaint processComplaint(Complaint complaint) {
+        // Will need to update code to save complaint to database.
+        submitComplaint(complaint);
+        return complaint;
+    }
+
+    public void deleteComplaint(Long reference){
+        complaints.removeIf(complaint -> complaint.getComplaintReference().equals(reference));
     }
 
 }

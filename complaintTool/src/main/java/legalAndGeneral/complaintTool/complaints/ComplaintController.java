@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -19,9 +20,15 @@ import org.springframework.security.core.context.SecurityContextHolder;
 @RestController
 public class ComplaintController {
     private ComplaintService complaintService;
+    private ComplaintProcessor complaintProcessor;
 
-    public ComplaintController(ComplaintService aComplaintService){
+    // Variable stores complaint object to be used across methods.
+    private Complaint passedComplaint;
+
+    public ComplaintController(ComplaintService aComplaintService, ComplaintProcessor aComplaintProcessor){
+
         this.complaintService = aComplaintService;
+        this.complaintProcessor = aComplaintProcessor;
     }
 
     // The home page where the form to submit a complaint is displayed.
@@ -44,13 +51,13 @@ public class ComplaintController {
         return modelAndView;
     }
 
-    // Displays the details of a specific complaint based on the ID in the URL.
-    @GetMapping("/complaints/{id}")
-    public ModelAndView getComplaint(@PathVariable Long id){
+    // Displays the details of a specific complaint based on the reference number in the URL.
+    @GetMapping("/complaints/{reference}")
+    public ModelAndView getComplaint(@PathVariable Long reference){
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 
         ModelAndView modelAndView = new ModelAndView("complaint/complaint-details");
-        Complaint complaint = complaintService.getComplaint(id);
+        Complaint complaint = complaintService.getComplaint(reference);
 
         // If the complaint doesn't exist, redirect to the complaints list.
         if (complaint == null) {
@@ -112,10 +119,22 @@ public class ComplaintController {
                     complaint.getTelephoneNumber(), complaint.getMethodLogged(), complaint.getDistress(), complaint.getInconvenience(),
                     complaint.getFinancialLoss(), complaint.getDissatisfaction(), complaint.getIsRegulatory(), complaint.getFCA_Comment(),
                     complaint.getComments(), complaint.getIsOpen());
-            complaintService.submitComplaint(newComplaint);
-            ModelAndView modelAndView = new ModelAndView("redirect:complaints"); // Redirects user to the list of complaints.
+            complaintProcessor.processComplaint(newComplaint);
+
+            // Stores new complaint so that its details can be displayed on the complaint-confirmation page.
+            passedComplaint = newComplaint;
+
+            // Redirects user to the success page, telling them their input worked.
+            ModelAndView modelAndView = new ModelAndView("redirect:complaint/confirmation");
+
             return modelAndView;
         }
     }
 
+    @GetMapping("/complaint/confirmation")
+    public ModelAndView getComplaintConfirmation(){
+        ModelAndView modelAndView = new ModelAndView("complaint/complaint-confirmation");
+        modelAndView.addObject("complaint", passedComplaint); // Occupies modelAndView with the complaint that was just submitted.
+        return modelAndView;
+    }
 }
