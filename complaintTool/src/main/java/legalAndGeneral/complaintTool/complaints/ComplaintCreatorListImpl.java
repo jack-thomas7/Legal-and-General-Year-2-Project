@@ -74,4 +74,9 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
         submitComplaint(complaint);
         return complaint;
     }
+
+    public void deleteComplaint(Long reference){
+        complaints.removeIf(complaint -> complaint.getComplaintReference().equals(reference));
+    }
+
 }

@@ -51,13 +51,13 @@ public class ComplaintController {
         return modelAndView;
     }
 
-    // Displays the details of a specific complaint based on the ID in the URL.
-    @GetMapping("/complaints/{id}")
-    public ModelAndView getComplaint(@PathVariable Long id){
+    // Displays the details of a specific complaint based on the reference number in the URL.
+    @GetMapping("/complaints/{reference}")
+    public ModelAndView getComplaint(@PathVariable Long reference){
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 
         ModelAndView modelAndView = new ModelAndView("complaint/complaint-details");
-        Complaint complaint = complaintService.getComplaint(id);
+        Complaint complaint = complaintService.getComplaint(reference);
 
         // If the complaint doesn't exist, redirect to the complaints list.
         if (complaint == null) {
@@ -129,15 +129,6 @@ public class ComplaintController {
 
             return modelAndView;
         }
-    }
-
-    // Displays the details of a specific complaint based on the reference number in the URL.
-    @GetMapping("/complaints/{reference}")
-    public ModelAndView getComplaint(@PathVariable Long reference){
-        ModelAndView modelAndView = new ModelAndView("/complaint/complaint-details");
-        Complaint complaint = complaintService.getComplaint(reference);
-        modelAndView.addObject("complaint", complaint);
-        return modelAndView;
     }
 
     @GetMapping("/complaint/confirmation")
