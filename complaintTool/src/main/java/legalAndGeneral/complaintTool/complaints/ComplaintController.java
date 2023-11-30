@@ -141,4 +141,12 @@ public class ComplaintController {
         return modelAndView;
     }
 
+    @GetMapping("/complaint/confirmation")
+    public ModelAndView getComplaintConfirmation(){
+        ModelAndView modelAndView = new ModelAndView("complaint/complaint-confirmation");
+        modelAndView.addObject("complaint", passedComplaint); // Occupies modelAndView with the complaint that was just submitted.
+        return modelAndView;
+    }
+
+
 }

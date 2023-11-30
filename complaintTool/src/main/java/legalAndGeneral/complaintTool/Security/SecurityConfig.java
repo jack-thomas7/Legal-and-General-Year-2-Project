@@ -17,7 +17,7 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    public static final String[] ENDPOINTS_WHITELIST = {"/","/403"};
+    public static final String[] ENDPOINTS_WHITELIST = {"/","/403", "/complaint/confirmation"};
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(request -> request
