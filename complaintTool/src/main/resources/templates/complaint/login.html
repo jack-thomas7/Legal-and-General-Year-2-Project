@@ -17,18 +17,22 @@
       height: 100vh;
     }
 
+    h2 {
+      margin-right: 20px;
+    }
+
     form {
-      background-color: #fff; /* White background for the form */
+      background-color: #fff;
       padding: 30px;
       border-radius: 8px;
       box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-      width: 300px; /* Adjust the width as needed */
+      width: 300px;
     }
 
     label {
       display: block;
       margin-bottom: 8px;
-      color: #555; /* Label text color */
+      color: #555;
     }
 
     input {
@@ -36,25 +40,25 @@
       padding: 8px;
       margin-bottom: 16px;
       box-sizing: border-box;
-      border: 1px solid #ccc; /* Input border color */
+      border: 1px solid #ccc;
       border-radius: 4px;
     }
 
     input[type="submit"] {
-      background-color: #4CAF50; /* Submit button background color (green) */
-      color: #fff; /* Submit button text color */
+      background-color: #4CAF50;
+      color: #fff;
       cursor: pointer;
     }
 
     input[type="submit"]:hover {
-      background-color: #45a049; /* Darker green on hover */
+      background-color: #45a049;
     }
   </style>
 </head>
 
 <body>
 
-<h2>Welcome </h2>
+<h2>Welcome</h2>
 
 <form th:action="@{/login}" method="post">
   <label for="username">Username:</label>
