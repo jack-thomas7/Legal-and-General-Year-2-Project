@@ -28,8 +28,8 @@ public class GenerateModel {
         // create the basic model (the stuff we can't get from the code)
         SoftwareSystem complaintRepository = model.addSoftwareSystem("Complaint Repository","Online system where employees of Legal & General log complaints.");
         Person admin = model.addPerson("Administrator", "The highest level of authority on the site. Can submit, view, update and delete complaints.");
-        Person assessorT1 = model.addPerson("Assessor | Tier 1", "Employee who can submit new complaints and view and update complaint information.");
-        Person assessorT2 = model.addPerson("Assessor | Tier 2", "Employee who can submit new complaints and view complaint details.");
+        Person assessorT1 = model.addPerson("Assessor | Tier 2", "Employee who can submit new complaints and view and update complaint information.");
+        Person assessorT2 = model.addPerson("Assessor | Tier 1", "Employee who can submit new complaints and view complaint details.");
         admin.uses(complaintRepository, "Uses");
         assessorT1.uses(complaintRepository, "Uses");
         assessorT2.uses(complaintRepository, "Uses");
