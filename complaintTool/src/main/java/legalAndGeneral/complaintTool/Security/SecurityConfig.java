@@ -17,13 +17,11 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    public static final String[] ENDPOINTS_WHITELIST = {"/","/403", "/complaint/confirmation"};
+    public static final String[] ENDPOINTS_WHITELIST = {"/","/403", "/complaint/confirmation", "/js/**", "/css/**", "/images/**"};
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(request -> request
                         .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
-                        .requestMatchers("/js/**").permitAll()
-                        .requestMatchers("/css/**").permitAll()
                         .requestMatchers("/complaints").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
                         .requestMatchers("/complaint").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
                         .requestMatchers("/complaints/{id}").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
