@@ -37,8 +37,8 @@ public class SecurityConfig {
                         .defaultSuccessUrl("/home", false))
                 .logout((l) -> l.permitAll()
                         .logoutSuccessUrl("/login"))
-                .exceptionHandling()
-                .accessDeniedPage("/403");
+                .exceptionHandling(exceptionHandling -> exceptionHandling
+                        .accessDeniedPage("/403"));
 
         return http.build();
     }
