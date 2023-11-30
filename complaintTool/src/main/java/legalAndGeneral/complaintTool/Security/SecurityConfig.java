@@ -27,6 +27,7 @@ public class SecurityConfig {
                         .requestMatchers("/complaints/{id}").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
                         .requestMatchers("/complaints/edit{id}").hasAnyRole("Admin", "AssessorT2")
                         .requestMatchers("/home").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
+                        .requestMatchers("/search").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
                         .anyRequest().hasRole("Admin")
 )
                 .formLogin(form -> form.loginPage("/login")
