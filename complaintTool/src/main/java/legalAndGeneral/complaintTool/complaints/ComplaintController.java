@@ -131,15 +131,6 @@ public class ComplaintController {
         }
     }
 
-    // Displays the details of a specific complaint based on the reference number in the URL.
-    @GetMapping("/complaints/{reference}")
-    public ModelAndView getComplaint(@PathVariable Long reference){
-        ModelAndView modelAndView = new ModelAndView("/complaint/complaint-details");
-        Complaint complaint = complaintService.getComplaint(reference);
-        modelAndView.addObject("complaint", complaint);
-        return modelAndView;
-    }
-
     @GetMapping("/complaints/edit/{reference}")
     public ModelAndView showEditForm(@PathVariable Long reference, Model model) {
         ModelAndView modelAndView = new ModelAndView("/complaint/editComplaint");
