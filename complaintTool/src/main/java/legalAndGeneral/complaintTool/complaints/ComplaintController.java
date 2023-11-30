@@ -131,10 +131,14 @@ public class ComplaintController {
         }
     }
 
-    @GetMapping("/complaint/confirmation")
-    public ModelAndView getComplaintConfirmation(){
-        ModelAndView modelAndView = new ModelAndView("complaint/complaint-confirmation");
-        modelAndView.addObject("complaint", passedComplaint); // Occupies modelAndView with the complaint that was just submitted.
+    @GetMapping("/complaints/edit/{reference}")
+    public ModelAndView showEditForm(@PathVariable Long reference, Model model) {
+        ModelAndView modelAndView = new ModelAndView("/complaint/editComplaint");
+
+        Complaint complaint = complaintService.getComplaint(reference);
+        modelAndView.addObject("complaint", complaint);
+
         return modelAndView;
     }
+
 }
