@@ -23,7 +23,9 @@ public class SecurityConfig {
         http.authorizeHttpRequests(request -> request
                         .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
                         .requestMatchers("/js/**").permitAll()
+                        .requestMatchers("/css/**").permitAll()
                         .requestMatchers("/complaints").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
+                        .requestMatchers("/complaint").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
                         .requestMatchers("/complaints/{id}").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
                         .requestMatchers("/complaints/edit{id}").hasAnyRole("Admin", "AssessorT2")
                         .requestMatchers("/home").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
