@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -21,14 +22,18 @@ import org.springframework.security.core.context.SecurityContextHolder;
 public class ComplaintController {
     private ComplaintService complaintService;
     private ComplaintProcessor complaintProcessor;
+    private dateRegSorter dateRegSorter;
 
     // Variable stores complaint object to be used across methods.
     private Complaint passedComplaint;
 
-    public ComplaintController(ComplaintService aComplaintService, ComplaintProcessor aComplaintProcessor){
+    public ComplaintController(ComplaintService aComplaintService,
+                               ComplaintProcessor aComplaintProcessor,
+                               dateRegSorter aDateRegSorter){
 
         this.complaintService = aComplaintService;
         this.complaintProcessor = aComplaintProcessor;
+        this.dateRegSorter = aDateRegSorter;
     }
 
     // The home page where the form to submit a complaint is displayed.
@@ -46,6 +51,11 @@ public class ComplaintController {
         ModelAndView modelAndView = new ModelAndView("/complaint/complaint-list");
 
         List<Complaint> complaints = complaintService.getComplaints();
+        ///
+        Map<String,List<Complaint>> sortedComplaints = dateRegSorter.sortLists(complaints);
+        modelAndView.addObject("regComplaints", sortedComplaints.get("regList"));
+        modelAndView.addObject("nonRegComplaints", sortedComplaints.get("nonRegList"));
+        ///
         modelAndView.addObject("complaints", complaints);
 
         return modelAndView;

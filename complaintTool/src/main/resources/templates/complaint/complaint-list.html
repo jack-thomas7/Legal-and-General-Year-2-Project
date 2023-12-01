@@ -8,26 +8,44 @@
 
 <div th:replace="fragments/headerFooterFragments :: doubleHeader"></div>
 
-<h1>Complaints</h1>
+<h1>Regulatory Complaints</h1>
 <br>
 
-<!--Table shows a summary of the complaints.-->
+<!--Table shows a summary of the regulatory complaints.-->
 <table class="table table-bordered">
     <thead>
     <td>Reference Number</td>
     <td>Complainant Name</td>
-    <td>Regulatory?</td>
     <td>Open Status</td>
+    <td>Date Logged</td>
     </thead>
     <tbody>
     <tr th:each="complaint : ${complaints}">
         <td th:text="${complaint.complaintReference}"></td>
         <td><a th:href="@{/complaints/{reference} (reference=${complaint.complaintReference})}" th:text="${complaint.complainantName}"/></td>
-        <td th:text="${complaint.isRegulatory}"></td>
         <td th:text="${complaint.isOpen}"></td>
+        <td th:text="${complaint.dateLogged}"></td>
     </tbody>
 </table>
 
+<h1>Non-regulatory Complaints</h1>
+<br>
+<!--Table shows a summary of the non-regulatory complaints.-->
+<table class="table table-bordered">
+    <thead>
+    <td>Reference Number</td>
+    <td>Complainant Name</td>
+    <td>Open Status</td>
+    <td>Date Logged</td>
+    </thead>
+    <tbody>
+    <tr th:each="complaint : ${complaints}">
+        <td th:text="${complaint.complaintReference}"></td>
+        <td><a th:href="@{/complaints/{reference} (reference=${complaint.complaintReference})}" th:text="${complaint.complainantName}"/></td>
+        <td th:text="${complaint.isOpen}"></td>
+        <td th:text="${complaint.dateLogged}"></td>
+    </tbody>
+</table>
 <div th:replace="fragments/headerFooterFragments :: footer"></div>
 
 </body>
