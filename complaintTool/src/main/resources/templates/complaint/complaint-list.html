@@ -20,11 +20,13 @@
     <td>Date Logged</td>
     </thead>
     <tbody>
-    <tr th:each="complaint : ${complaints}">
-        <td th:text="${complaint.complaintReference}"></td>
-        <td><a th:href="@{/complaints/{reference} (reference=${complaint.complaintReference})}" th:text="${complaint.complainantName}"/></td>
-        <td th:text="${complaint.isOpen}"></td>
-        <td th:text="${complaint.dateLogged}"></td>
+<!-- No clue why intellij says it cant resolve regComplaint.whateverField because everything works fine -->
+<!-- And the code for nonRegComplaint is the exact same so idk why that works and this doesn't-->
+    <tr th:each="regComplaint : ${regComplaints}">
+        <td th:text="${regComplaint.complaintReference}"></td>
+        <td><a th:href="@{/complaints/{reference} (reference=${regComplaint.complaintReference})}" th:text="${regComplaint.complainantName}"/></td>
+        <td th:text="${regComplaint.isOpen}"></td>
+        <td th:text="${regComplaint.dateLogged}"></td>
     </tbody>
 </table>
 
@@ -39,11 +41,11 @@
     <td>Date Logged</td>
     </thead>
     <tbody>
-    <tr th:each="complaint : ${complaints}">
-        <td th:text="${complaint.complaintReference}"></td>
-        <td><a th:href="@{/complaints/{reference} (reference=${complaint.complaintReference})}" th:text="${complaint.complainantName}"/></td>
-        <td th:text="${complaint.isOpen}"></td>
-        <td th:text="${complaint.dateLogged}"></td>
+    <tr th:each="nonRegComplaint : ${nonRegComplaints}">
+        <td th:text="${nonRegComplaint.complaintReference}"></td>
+        <td><a th:href="@{/complaints/{reference} (reference=${nonRegComplaint.complaintReference})}" th:text="${nonRegComplaint.complainantName}"/></td>
+        <td th:text="${nonRegComplaint.isOpen}"></td>
+        <td th:text="${nonRegComplaint.dateLogged}"></td>
     </tbody>
 </table>
 <div th:replace="fragments/headerFooterFragments :: footer"></div>

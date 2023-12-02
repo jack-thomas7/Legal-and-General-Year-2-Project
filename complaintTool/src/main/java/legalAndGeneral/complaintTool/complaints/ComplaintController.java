@@ -53,6 +53,7 @@ public class ComplaintController {
         List<Complaint> complaints = complaintService.getComplaints();
         ///
         Map<String,List<Complaint>> sortedComplaints = dateRegSorter.sortLists(complaints);
+
         modelAndView.addObject("regComplaints", sortedComplaints.get("regList"));
         modelAndView.addObject("nonRegComplaints", sortedComplaints.get("nonRegList"));
         ///
