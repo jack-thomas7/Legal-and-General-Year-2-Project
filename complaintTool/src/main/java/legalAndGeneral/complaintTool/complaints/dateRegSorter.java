@@ -10,15 +10,17 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-
+// Class to sort the list of complaints into two, regulatory and non-regulatory
+// Then sort each list by date (oldest first).
 @Service
 public class dateRegSorter {
 
+    // This will be called by the ComplaintService implementation to sort the list of complaints.
     public Map sortLists(List<Complaint> unsortedList){
         // HashMap stores two lists, one for registered complaints and one for non-registered complaints.
         Map<String,List<Complaint>> sortedComplaints = new HashMap();
 
-        // Lists used to store complaints sorted by regulatory status but before date sort
+        // Lists used to store complaints sorted by regulatory status but before date sort (hence the pre in the name)
         List<Complaint> preRegList = new ArrayList<>();
         List<Complaint> preNonRegList = new ArrayList<>();
 
@@ -47,12 +49,6 @@ public class dateRegSorter {
         List<Complaint> postRegList = sortByDate(preRegList);
         List<Complaint> postNonRegList = sortByDate(preNonRegList);
 
-        System.out.println(unsortedList.size());
-        System.out.println("OG LIST ^ ====================================================");
-        System.out.println(preRegList.size());
-        System.out.println("AFTER THE DATE SORT ====================================================");
-        System.out.println(postRegList.size());
-
         // Put the fully sorted lists into the HashMap
         sortedComplaints.put("regList", postRegList);
         sortedComplaints.put("nonRegList", postNonRegList);
@@ -65,7 +61,6 @@ public class dateRegSorter {
     // This is achieved by turning them into a date object and then comparing them using the compareTo method.
     public List<Complaint> sortByDate(List<Complaint> unDateSortedList){
 
-        System.out.println("DATE SORTER RECIEVED A LIST OF SIZE : " + unDateSortedList.size());
         List<Complaint> sortedList = new ArrayList<>();
 
         // Used to turn the string into a date object for comparison.
@@ -73,28 +68,14 @@ public class dateRegSorter {
 
         // Needs to be in try catch block as the parse method can throw an exception.
             try {
-                // If there is any data left in the list then it will keep
-                // looping through the list until it is empty or last index is reached
-                // Not sure if that is actually needed, but it works so I'm not touching it.
-                boolean isntEmpty = true;
                 for(int j=0; j < unDateSortedList.size(); j++) {
-                    if (!isntEmpty) {
-                        System.out.println("BREAKING");
-                        break;
-                    }
-                    isntEmpty = false;
                     // This loop finds the object with the oldest date and adds it to the sorted list.
                     // Then removes it from the unsorted list so it won't be found again.
                     int highestNumber = 0;
                     for (int i=0; i < unDateSortedList.size(); i++) {
-                        System.out.println("Loop: " + i);
                         Date date = dateFormatter.parse(unDateSortedList.get(i).getDateLogged());
                         Date highestDate = dateFormatter.parse(unDateSortedList.get(highestNumber).getDateLogged());
-                        System.out.println("The first date is : " + date);
-                        System.out.println("Checking " + i + " highest number is : " + highestNumber);
                         if (unDateSortedList.get(i) != null) {
-                            isntEmpty = true;
-                            System.out.println("NOT NULL");
                             if (date.compareTo(highestDate) > 0) {
                                 highestNumber = i;
                             }
@@ -103,7 +84,6 @@ public class dateRegSorter {
                             }
                         }
                     }
-                    System.out.println("The highest number is : " + highestNumber);
                     sortedList.add(unDateSortedList.get(highestNumber));
                     unDateSortedList.remove(highestNumber);
                 }
@@ -119,7 +99,6 @@ public class dateRegSorter {
                 System.out.println("Error parsing date");
             }
 
-            System.out.println("FINISHED DATE CHECKING");
         return sortedList;
     }
 }
