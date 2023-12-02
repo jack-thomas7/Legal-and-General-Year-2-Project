@@ -50,14 +50,13 @@ public class ComplaintController {
     public ModelAndView viewComplaint(){
         ModelAndView modelAndView = new ModelAndView("/complaint/complaint-list");
 
+        // Get all complaints from the database.
         List<Complaint> complaints = complaintService.getComplaints();
-        ///
+        // Sort the list of complaints into two by regulatory status and then by date.
         Map<String,List<Complaint>> sortedComplaints = dateRegSorter.sortLists(complaints);
 
         modelAndView.addObject("regComplaints", sortedComplaints.get("regList"));
         modelAndView.addObject("nonRegComplaints", sortedComplaints.get("nonRegList"));
-        ///
-        modelAndView.addObject("complaints", complaints);
 
         return modelAndView;
     }

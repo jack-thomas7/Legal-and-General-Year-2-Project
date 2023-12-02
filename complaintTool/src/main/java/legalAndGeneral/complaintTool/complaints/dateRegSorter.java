@@ -68,33 +68,35 @@ public class dateRegSorter {
 
         // Needs to be in try catch block as the parse method can throw an exception.
             try {
+                // This double for loop will go over each element in the list, find the oldest date and add it to the sorted list.
+                // Then it will remove it from the unsorted list, so it won't be found again.
+                // This will be repeated until the unsorted list is empty.
                 for(int j=0; j < unDateSortedList.size(); j++) {
-                    // This loop finds the object with the oldest date and adds it to the sorted list.
-                    // Then removes it from the unsorted list so it won't be found again.
                     int highestNumber = 0;
                     for (int i=0; i < unDateSortedList.size(); i++) {
+                        // Get the date at the current index and the highest date found so far (starting 0)
                         Date date = dateFormatter.parse(unDateSortedList.get(i).getDateLogged());
                         Date highestDate = dateFormatter.parse(unDateSortedList.get(highestNumber).getDateLogged());
+                        // Compare it to the current highest, function returns 1 if it's higher, 0 if equal and -1 if lower.
                         if (unDateSortedList.get(i) != null) {
+                            // Higher
                             if (date.compareTo(highestDate) > 0) {
                                 highestNumber = i;
                             }
-                            else if(date.compareTo(highestDate) < 0) {
-                                highestNumber = i - 1;
-                            }
                         }
                     }
+                    // Add to the sorted list, and remove from the unsorted
                     sortedList.add(unDateSortedList.get(highestNumber));
                     unDateSortedList.remove(highestNumber);
                 }
-                // If there is a missed index it will be added
+                // Adds the final remaining (most recent) complaint to the sorted list.
                 for (int x=0; x < unDateSortedList.size(); x++){
                     if (unDateSortedList.get(x) != null){
                         sortedList.add(unDateSortedList.get(x));
                         break;
                     }
                 }
-
+            // Should never run as long as all data we use is in the correct format.
             } catch (ParseException e) {
                 System.out.println("Error parsing date");
             }
