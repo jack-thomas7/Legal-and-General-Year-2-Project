@@ -6,7 +6,7 @@ create table if not exists complaints(
     complaintReference bigint auto_increment primary key,
     complainantName varchar(25),
     policyHolder varchar(25),
-    policyNumber varchar(13),
+    policyNumber varchar(13), -- Linked complaints will share the same policy number.
     handlerName varchar(25),
     dateLogged varchar(20),
     fiveDayDue varchar(20),
@@ -27,27 +27,22 @@ create table if not exists complaints(
     dissatisfaction boolean,
     isRegulatory boolean,
     FCA_Comment varchar(250),
-    comments varchar(250),
+    additionalComments varchar(250),
     isOpen boolean
-) engine=InnoDB;
-
-drop table if exists linked_complaints;
-create table if not exists linked_complaints(
-    linkID bigint auto_increment primary key,
-    complaintReference bigint,
-    linkedPolicyNumber varchar(13)
 ) engine=InnoDB;
 
 drop table if exists comments;
 create table if not exists comments(
-    complaintReference bigint primary key,
-    comments longtext
+    commentID bigint auto_increment primary key,
+    complaintReference bigint foreign key,
+    complaintComment longtext,
+    dateCommented varchar (20)
 ) engine=InnoDB;
 
-drop table if exists roles;
-create table if not exists roles(
-    roleID int(11) auto_increment primary key,
-    roleName varchar(25)
+drop table if exists authorities;
+create table if not exists authorities(
+    authorityID int(11) auto_increment primary key,
+    authorityName varchar(25)
 ) engine=InnoDB;
 
 drop table if exists users;
@@ -57,11 +52,10 @@ create table if not exists users(
     enabled boolean not null
 ) engine=InnoDB;
 
-drop table if exists user_roles;
-create table if not exists user_roles(
-    id bigint auto_increment primary key,
-    username varchar(50) not null,
-    roleID int(11) not null
+drop table if exists user_authorities;
+create table if not exists user_authorities(
+    username varchar(50) not null primary key,
+    authorityID int(11) not null foreign key
 ) engine=InnoDB;
 
 -- Taken from Carl Jones' tutorial project.
