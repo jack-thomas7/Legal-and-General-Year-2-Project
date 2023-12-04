@@ -1,12 +1,14 @@
 package legalAndGeneral.complaintTool.complaint;
 
 import legalAndGeneral.complaintTool.complaints.Complaint;
+import legalAndGeneral.complaintTool.complaints.ComplaintProcessor;
 import legalAndGeneral.complaintTool.complaints.ComplaintService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
@@ -26,7 +28,12 @@ public class ViewComplaintsTest {
     @MockBean
     private ComplaintService complaintService;
 
+    // Do not remove this line. Even though it is not used, the test needs the complaint processor to pass.
+    @MockBean
+    private ComplaintProcessor complaintProcessor;
+
     @Test
+    @WithMockUser(username = "admin", roles = "Admin")
     public void shouldGetOneComplaint() throws Exception{
         // Sample complaint.
         Complaint complaint = new Complaint(1L, "Matthew Murdock", "Matthew Murdock", "16665-ABP-001", "Franklin Nelson",
