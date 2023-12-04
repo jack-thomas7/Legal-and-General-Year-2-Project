@@ -1,9 +1,9 @@
 package legalAndGeneral.complaintTool.complaints;
 
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
 import org.springframework.ui.Model;
@@ -16,12 +16,12 @@ import java.util.List;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
-@RestController
+@Controller
 public class ComplaintController {
     private ComplaintService complaintService;
 
-    public ComplaintController(ComplaintService aComplaintService){
-        this.complaintService = aComplaintService;
+    public ComplaintController(ComplaintService complaintService){
+        this.complaintService = complaintService;
     }
 
     // The home page where the form to submit a complaint is displayed.
@@ -130,7 +130,7 @@ public class ComplaintController {
                     complaint.getDissatisfaction(),
                     complaint.getIsRegulatory(),
                     complaint.getFCA_Comment(),
-                    complaint.getComments(),
+                    complaint.getAdditionalComments(),
                     complaint.getIsOpen());
             complaintService.submitComplaint(newComplaint);
             ModelAndView modelAndView = new ModelAndView("redirect:complaints"); // Redirects user to the list of complaints.

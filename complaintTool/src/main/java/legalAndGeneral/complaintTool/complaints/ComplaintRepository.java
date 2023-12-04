@@ -1,0 +1,12 @@
+package legalAndGeneral.complaintTool.complaints;
+
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+public interface ComplaintRepository {
+    List<Complaint> getComplaints();
+    Complaint getComplaint(Long reference);
+    void submitComplaint(Complaint complaint);
+    void deleteComplaint(Long reference);
+}

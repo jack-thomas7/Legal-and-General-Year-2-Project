@@ -7,10 +7,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class ComplaintCreatorListImpl implements ComplaintService{
+public class ComplaintCreatorListImpl implements ComplaintRepository{
+    private ComplaintRepository complaintRepository;
+    public ComplaintCreatorListImpl(ComplaintRepository complaintRepository){this.complaintRepository = complaintRepository;}
     private List<Complaint> complaints;
 
-    // Sample data used to create complaint objects that allow us to test the functionality of the site before the database is set up.
+    // Sample data used to create complaint objects that allow us to test the functionality of the site separate from the database.
     public ComplaintCreatorListImpl(){
         complaints = new ArrayList<>();
         complaints.addAll( List.of(
@@ -37,22 +39,17 @@ public class ComplaintCreatorListImpl implements ComplaintService{
     }
 
     public List<Complaint> getComplaints(){
-        return complaints;
+        return complaintRepository.getComplaints();
     }
 
     // Gets a complaint based on its reference number.
     public Complaint getComplaint(Long reference){
-        return complaints.stream().filter(complaint ->
-                complaint.getComplaintReference().equals(reference)).findFirst().orElse(null);
+        return complaintRepository.getComplaint(reference);
     }
 
     // Code gives new complaints the highest reference number as well as setting other variable values that the user does not give in the form.
     public void submitComplaint(Complaint complaint){
-        Long maxReference =
-                complaints.stream().mapToLong(Complaint::getComplaintReference).max().orElse(00000L);
-        maxReference++;
-        complaint.setComplaintReference(maxReference);
-        complaints.add(complaint);
+        complaintRepository.submitComplaint(complaint);
 
         // Marks a complaint as regulatory if non-regulatory box is left un-ticked.
         if (complaint.getDissatisfaction() == false){
@@ -65,8 +62,8 @@ public class ComplaintCreatorListImpl implements ComplaintService{
         }
 
         // Sets additional comment variable to "N/A" if none was given.
-        if (complaint.getComments() == ""){
-            complaint.setComments("N/A");
+        if (complaint.getAdditionalComments() == ""){
+            complaint.setAdditionalComments("N/A");
         }
 
         // Combines the inputted street, house number and city into one address field.
@@ -74,7 +71,7 @@ public class ComplaintCreatorListImpl implements ComplaintService{
     }
 
     public void deleteComplaint(Long id){
-        complaints.removeIf(complaint -> complaint.getComplaintReference().equals(id));
+        complaintRepository.deleteComplaint(id);
     }
 
 }

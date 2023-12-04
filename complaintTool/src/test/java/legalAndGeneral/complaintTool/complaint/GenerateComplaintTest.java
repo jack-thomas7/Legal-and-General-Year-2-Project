@@ -2,6 +2,7 @@ package legalAndGeneral.complaintTool.complaint;
 
 import legalAndGeneral.complaintTool.complaints.Complaint;
 import legalAndGeneral.complaintTool.complaints.ComplaintCreatorListImpl;
+import legalAndGeneral.complaintTool.complaints.ComplaintRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -105,7 +106,7 @@ public class GenerateComplaintTest {
         complaintCreator.submitComplaint(newComplaint);
 
         // Then comment should be set to "N/A".
-        assertEquals(newComplaint.getComments(), "N/A");
+        assertEquals(newComplaint.getAdditionalComments(), "N/A");
     }
 
     @ParameterizedTest
