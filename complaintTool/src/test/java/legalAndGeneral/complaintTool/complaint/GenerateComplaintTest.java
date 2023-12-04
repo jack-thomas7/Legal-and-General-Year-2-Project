@@ -22,7 +22,7 @@ public class GenerateComplaintTest {
 
         // When we submit a new complaint...
         Complaint newComplaint = new Complaint(0L, "Matthew Murdock", "Matthew Murdock", "16665-ABP-001", "Franklin Nelson",
-                "12/04/2023 15:45:54", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "Brownstone",
+                "12/04/2023 15:45:54", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "", "", "Brownstone",
                 "66", "Hell's Kitchen NYC", "DD18 BJM", "66 Brownstone, Hell's Kitchen NYC", "07456893457", "Telephone",
                 false, true, true, false, true,
                 "You'd think accessibility for the blind would be a bare minimum these days.", "Kingpin blew my house up.", true);
@@ -39,7 +39,7 @@ public class GenerateComplaintTest {
 
         // Given a new complaint has a regulatory FCA reason set as true (distress)...
         Complaint newComplaint = new Complaint(1L, "Matthew Murdock", "Matthew Murdock", "16665-ABP-001", "Franklin Nelson",
-                "12/04/2023 15:45:54", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "Brownstone",
+                "12/04/2023 15:45:54", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "", "", "Brownstone",
                 "66", "Hell's Kitchen NYC", "DD18 BJM", "66 Brownstone, Hell's Kitchen NYC", "07456893457", "Telephone",
                 true, false, false, false, false,
                 "You'd think accessibility for the blind would be a bare minimum these days.", "Kingpin blew my house up.", true);
@@ -58,7 +58,7 @@ public class GenerateComplaintTest {
 
         // Given a new complaint has a non-regulatory FCA reason set as true (dissatisfaction)...
         Complaint newComplaint = new Complaint(0L, "Matthew Murdock", "Matthew Murdock", "16665-ABP-001", "Franklin Nelson",
-                "12/04/2023 15:45:54", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "Brownstone",
+                "12/04/2023 15:45:54", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "", "", "Brownstone",
                 "66", "Hell's Kitchen NYC", "DD18 BJM", "66 Brownstone, Hell's Kitchen NYC", "07456893457", "Telephone",
                 false, false, false, true, false,
                 "You'd think accessibility for the blind would be a bare minimum these days.", "Kingpin blew my house up.", true);
@@ -77,7 +77,7 @@ public class GenerateComplaintTest {
 
         // Given a policy holder is not inputted...
         Complaint newComplaint = new Complaint(0L, "Matthew Murdock", "", "16665-ABP-001", "Franklin Nelson",
-                "12/04/2023 15:45:54", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "Brownstone",
+                "12/04/2023 15:45:54", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "", "", "Brownstone",
                 "66", "Hell's Kitchen NYC", "DD18 BJM", "66 Brownstone, Hell's Kitchen NYC", "07456893457", "Telephone",
                 false, true, true, false, true,
                 "You'd think accessibility for the blind would be a bare minimum these days.", "Kingpin blew my house up.", true);
@@ -96,7 +96,7 @@ public class GenerateComplaintTest {
 
         // Given a comment is not inputted...
         Complaint newComplaint = new Complaint(0L, "Matthew Murdock", "Mathew Murdock", "16665-ABP-001", "Franklin Nelson",
-                "12/04/2023 15:45:54", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "Brownstone",
+                "12/04/2023 15:45:54", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "", "", "Brownstone",
                 "66", "Hell's Kitchen NYC", "DD18 BJM", "66 Brownstone, Hell's Kitchen NYC", "07456893457", "Telephone",
                 false, true, false, false, true,
                 "You'd think accessibility for the blind would be a bare minimum these days.", "", true);
@@ -131,7 +131,7 @@ public class GenerateComplaintTest {
         // And a house number of "21"...
         // And a city "London"...
         Complaint newComplaint = new Complaint(4L, "Matthew Murdock", "Mathew Murdock", "16665-ABP-001", "Franklin Nelson",
-                "12/04/2023 15:45:54", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "Red Road",
+                "12/04/2023 15:45:54", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "", "", "Red Road",
                 "21", "London", "DD18 BJM", "", "07456893457", "Telephone",
                 false, true, false, false, true,
                 "You'd think accessibility for the blind would be a bare minimum these days.", "", true);

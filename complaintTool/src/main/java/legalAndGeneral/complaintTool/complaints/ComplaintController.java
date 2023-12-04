@@ -105,13 +105,33 @@ public class ComplaintController {
             ModelAndView modelAndView = new ModelAndView("complaint/home-page",model.asMap());
             return modelAndView;
         }else{
-            Complaint newComplaint = new Complaint(complaint.getComplaintReference(), complaint.getComplainantName(),
-                    complaint.getPolicyHolder(), complaint.getPolicyNumber(), complaint.getHandlerName(), complaint.getDateLogged(),
-                    complaint.getFiveDayDue(), complaint.getFourWeekDue(), complaint.getEightWeekDue(), complaint.getStreet(),
-                    complaint.getHouseNumber(), complaint.getCity(), complaint.getPostcode(), complaint.getComplainantAddress(),
-                    complaint.getTelephoneNumber(), complaint.getMethodLogged(), complaint.getDistress(), complaint.getInconvenience(),
-                    complaint.getFinancialLoss(), complaint.getDissatisfaction(), complaint.getIsRegulatory(), complaint.getFCA_Comment(),
-                    complaint.getComments(), complaint.getIsOpen());
+            Complaint newComplaint = new Complaint(
+                    complaint.getComplaintReference(),
+                    complaint.getComplainantName(),
+                    complaint.getPolicyHolder(),
+                    complaint.getPolicyNumber(),
+                    complaint.getHandlerName(),
+                    complaint.getDateLogged(),
+                    complaint.getFiveDayDue(),
+                    complaint.getFourWeekDue(),
+                    complaint.getEightWeekDue(),
+                    complaint.getDateSubmitted() ,
+                    complaint.getDateResolved(),
+                    complaint.getStreet(),
+                    complaint.getHouseNumber(),
+                    complaint.getCity(),
+                    complaint.getPostcode(),
+                    complaint.getComplainantAddress(),
+                    complaint.getTelephoneNumber(),
+                    complaint.getMethodLogged(),
+                    complaint.getDistress(),
+                    complaint.getInconvenience(),
+                    complaint.getFinancialLoss(),
+                    complaint.getDissatisfaction(),
+                    complaint.getIsRegulatory(),
+                    complaint.getFCA_Comment(),
+                    complaint.getComments(),
+                    complaint.getIsOpen());
             complaintService.submitComplaint(newComplaint);
             ModelAndView modelAndView = new ModelAndView("redirect:complaints"); // Redirects user to the list of complaints.
             return modelAndView;
