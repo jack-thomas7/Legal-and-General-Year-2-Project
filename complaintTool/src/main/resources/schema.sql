@@ -34,9 +34,10 @@ create table if not exists complaints(
 drop table if exists comments;
 create table if not exists comments(
     commentID bigint auto_increment primary key,
-    complaintReference bigint foreign key,
+    complaintReference bigint,
     complaintComment longtext,
-    dateCommented varchar (20)
+    dateCommented varchar (20),
+    foreign key (complaintReference) references complaints(complaintReference)
 ) engine=InnoDB;
 
 drop table if exists authorities;
@@ -55,12 +56,13 @@ create table if not exists users(
 drop table if exists user_authorities;
 create table if not exists user_authorities(
     username varchar(50) not null primary key,
-    authorityID int(11) not null foreign key
+    authorityID int(11),
+    foreign key (authorityID) references authorities(authorityID)
 ) engine=InnoDB;
 
--- Taken from Carl Jones' tutorial project.
+-- Taken from Carl Jones' tutorial project. Shows the user's username and their authority.
 CREATE VIEW if not exists user_authorities as
-select u.username as username, CONCAT('ROLE_', r.name) as authority
+select u.username as username, CONCAT('ROLE_', r.authorityName) as authority
 from users u
-        inner join users_roles ur on u.username = ur.username
-        inner join roles r on ur.role_id = r.role_id;
+        inner join user_authorities ur on u.username = ur.username
+        inner join authorities r on ur.authorityID = r.authorityID;
