@@ -33,26 +33,26 @@ values ('Melvin Potter', 'Betsy Beatty', '34523-RGL-171', 'Becky Blake', '31/10/
         true, false, false, false, true,
         'I am being prosecuted for someone else\'s crimes!', 'They all think I\'m still bad.', true);
 
--- Sample data for comments table.
+-- Sample data for users table.
+delete from users;
+insert into users (username, password, enabled) values ('JacenSolo_9ABY', 'password', true);
+insert into users (username, password, enabled) values ('The_One_Below', 'password', true);
+insert into users (username, password, enabled) values ('GantoriStreen', 'password', true);
+
+-- Sample data for comments table (With customer comments if we add customer level of access in the future).
 delete from comments;
-insert into comments (complaintReference, complaintComment, dateCommented) values (1, 'Hi Matthew, we\'re sorry to hear about your problem. Our team is working on a solution', '13/04/2023 10:00:00');
-insert into comments (complaintReference, complaintComment, dateCommented) values (1, 'I can\'t read your comment. I am blind.', '14/04/2023 09:15:00');
-insert into comments (complaintReference, complaintComment, dateCommented) values (2, 'Hello Heather, we\'re sorry to hear about your problem. Can you please give us more information about your specific issue?', '23/07/2023 11:27:33');
-insert into comments (complaintReference, complaintComment, dateCommented) values (3, 'Hey Melvin, we\'re sorry to hear about your problem. Can you please tell us more about your specific issue so we can get to work helping you?', '01/11/2023 10:03:47');
-insert into comments (complaintReference, complaintComment, dateCommented) values (3, 'Hello. There\'s a man going around beating up women and people think it\'s me but it isn\'t. He looks like me though.', '01/11/2023 13:08:47');
-insert into comments (complaintReference, complaintComment, dateCommented) values (3, 'Damn.', '02/11/2023 12:32:47');
+insert into comments (complaintReference, username, complaintComment, dateCommented) values (1, 'The_One_Below', 'Hi Matthew, we\'re sorry to hear about your problem. Our team is working on a solution', '13/04/2023 10:00:00');
+-- insert into comments (complaintReference, username, complaintComment, dateCommented) values (1, 'I can\'t read your comment. I am blind.', '14/04/2023 09:15:00');
+insert into comments (complaintReference, username, complaintComment, dateCommented) values (2, 'JacenSolo_9ABY', 'Hello Heather, we\'re sorry to hear about your problem. Can you please give us more information about your specific issue?', '23/07/2023 11:27:33');
+insert into comments (complaintReference, username, complaintComment, dateCommented) values (3, 'GantoriStreen', 'Hey Melvin, we\'re sorry to hear about your problem. Can you please tell us more about your specific issue so we can get to work helping you?', '01/11/2023 10:03:47');
+-- insert into comments (complaintReference, username, complaintComment, dateCommented) values (3, 'Hello. There\'s a man going around beating up women and people think it\'s me but it isn\'t. He looks like me though.', '01/11/2023 13:08:47');
+-- insert into comments (complaintReference, username, complaintComment, dateCommented) values (3, 'Damn.', '02/11/2023 12:32:47');
 
 -- Sample data for authorities table.
 delete from authorities;
 insert into authorities (authorityName) values ('Admin');
 insert into authorities (authorityName) values ('AssessorT2');
 insert into authorities (authorityName) values ('AssessorT1');
-
--- Sample data for users table.
-delete from users;
-insert into users (username, password, enabled) values ('JacenSolo_9ABY', 'password', true);
-insert into users (username, password, enabled) values ('The_One_Below', 'password', false);
-insert into users (username, password, enabled) values ('GantoriStreen', 'password', true);
 
 -- Sample data for user_authorities table.
 delete from user_authorities;

@@ -1,3 +1,4 @@
+drop schema complaintSystem;
 create schema complaintSystem;
 use complaintSystem;
 
@@ -31,26 +32,28 @@ create table if not exists complaints(
     isOpen boolean
 ) engine=InnoDB;
 
+drop table if exists users;
+create table if not exists users(
+    username varchar(50) not null primary key,
+    password varchar(500) not null,
+    enabled boolean not null
+) engine=InnoDB;
+
 drop table if exists comments;
 create table if not exists comments(
     commentID bigint auto_increment primary key,
     complaintReference bigint,
+    username varchar(50),
     complaintComment longtext,
     dateCommented varchar (20),
-    foreign key (complaintReference) references complaints(complaintReference)
+    foreign key (complaintReference) references complaints(complaintReference),
+    foreign key (username) references users(username)
 ) engine=InnoDB;
 
 drop table if exists authorities;
 create table if not exists authorities(
     authorityID int(11) auto_increment primary key,
     authorityName varchar(25)
-) engine=InnoDB;
-
-drop table if exists users;
-create table if not exists users(
-    username varchar(50) not null primary key,
-    password varchar(500) not null,
-    enabled boolean not null
 ) engine=InnoDB;
 
 drop table if exists user_authorities;
