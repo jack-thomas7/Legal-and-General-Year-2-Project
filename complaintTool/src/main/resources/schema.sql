@@ -1,8 +1,12 @@
-drop schema complaintSystem;
-create schema complaintSystem;
-use complaintSystem;
+use complaintsystem;
 
+drop table if exists comments;
+drop table if exists user_authorities;
+drop view if exists user_roles;
 drop table if exists complaints;
+drop table if exists users;
+drop table if exists authorities;
+
 create table if not exists complaints(
     complaintReference bigint auto_increment primary key,
     complainantName varchar(25),
@@ -32,14 +36,12 @@ create table if not exists complaints(
     isOpen boolean
 ) engine=InnoDB;
 
-drop table if exists users;
 create table if not exists users(
     username varchar(50) not null primary key,
     password varchar(500) not null,
     enabled boolean not null
 ) engine=InnoDB;
 
-drop table if exists comments;
 create table if not exists comments(
     commentID bigint auto_increment primary key,
     complaintReference bigint,
@@ -50,21 +52,20 @@ create table if not exists comments(
     foreign key (username) references users(username)
 ) engine=InnoDB;
 
-drop table if exists authorities;
 create table if not exists authorities(
     authorityID int(11) auto_increment primary key,
     authorityName varchar(25)
 ) engine=InnoDB;
 
-drop table if exists user_authorities;
 create table if not exists user_authorities(
     username varchar(50) not null primary key,
     authorityID int(11),
+    foreign key (username) references users(username),
     foreign key (authorityID) references authorities(authorityID)
 ) engine=InnoDB;
 
 -- Taken from Carl Jones' tutorial project. Shows the user's username and their authority.
-CREATE VIEW if not exists user_authorities as
+CREATE VIEW if not exists user_roles as
 select u.username as username, CONCAT('ROLE_', r.authorityName) as authority
 from users u
         inner join user_authorities ur on u.username = ur.username

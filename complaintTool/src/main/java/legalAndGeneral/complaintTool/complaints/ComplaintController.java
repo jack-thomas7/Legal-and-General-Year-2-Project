@@ -20,8 +20,8 @@ import org.springframework.security.core.context.SecurityContextHolder;
 public class ComplaintController {
     private ComplaintService complaintService;
 
-    public ComplaintController(ComplaintService complaintService){
-        this.complaintService = complaintService;
+    public ComplaintController(ComplaintService aComplaintService){
+        this.complaintService = aComplaintService;
     }
 
     // The home page where the form to submit a complaint is displayed.

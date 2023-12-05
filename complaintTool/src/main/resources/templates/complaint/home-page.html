@@ -146,9 +146,9 @@
             <h1>Additional Information</h1>
             <br>
 
-            <label class="form-label" th:for="*{comments}">Additional Comments:</label>
-            <textarea id="additionalCommentsInput" class="form-control" th:field="*{comments}" placeholder="Please input any additional comments you have here..."></textarea>
-            <div class="alert alert-warning" th:errors="*{comments}"th:if="${#fields.hasErrors('comments')}">Comments Error</div>
+            <label class="form-label" th:for="*{additionalComments}">Additional Comments:</label>
+            <textarea id="additionalCommentsInput" class="form-control" th:field="*{additionalComments}" placeholder="Please input any additional comments you have here..."></textarea>
+            <div class="alert alert-warning" th:errors="*{additionalComments}"th:if="${#fields.hasErrors('additionalComments')}">Comments Error</div>
             <br>
 
             <a class="btn btn-primary" onclick="return section2()">Back</a>

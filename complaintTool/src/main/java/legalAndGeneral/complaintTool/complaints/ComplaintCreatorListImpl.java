@@ -9,7 +9,7 @@ import java.util.List;
 @Service
 public class ComplaintCreatorListImpl implements ComplaintService{
     private ComplaintRepository complaintRepository;
-    public ComplaintCreatorListImpl(ComplaintRepository complaintRepository){this.complaintRepository = complaintRepository;}
+    public ComplaintCreatorListImpl(ComplaintRepository aComplaintRepository){this.complaintRepository = aComplaintRepository;}
     private List<Complaint> complaints;
 
     // Sample data used to create complaint objects that allow us to test the functionality of the site separate from the database.
@@ -49,8 +49,6 @@ public class ComplaintCreatorListImpl implements ComplaintService{
 
     // Code gives new complaints the highest reference number as well as setting other variable values that the user does not give in the form.
     public void submitComplaint(Complaint complaint){
-        complaintRepository.submitComplaint(complaint);
-
         // Marks a complaint as regulatory if non-regulatory box is left un-ticked.
         if (complaint.getDissatisfaction() == false){
             complaint.setIsRegulatory(true);
@@ -68,6 +66,8 @@ public class ComplaintCreatorListImpl implements ComplaintService{
 
         // Combines the inputted street, house number and city into one address field.
         complaint.setComplainantAddress(complaint.getHouseNumber() + " " + complaint.getStreet() + ", " + complaint.getCity());
+
+        complaintRepository.submitComplaint(complaint);
     }
 
     public void deleteComplaint(Long id){
