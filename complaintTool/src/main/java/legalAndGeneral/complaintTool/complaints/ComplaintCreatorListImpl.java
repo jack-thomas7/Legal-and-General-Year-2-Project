@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class ComplaintCreatorListImpl implements ComplaintRepository{
+public class ComplaintCreatorListImpl implements ComplaintService{
     private ComplaintRepository complaintRepository;
     public ComplaintCreatorListImpl(ComplaintRepository complaintRepository){this.complaintRepository = complaintRepository;}
     private List<Complaint> complaints;
