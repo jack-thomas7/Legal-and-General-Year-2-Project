@@ -15,8 +15,10 @@ import java.util.Map;
 @Service
 public class dateRegSorter {
 
-    // This will be called by the ComplaintService implementation to sort the list of complaints.
-    public Map sortLists(List<Complaint> unsortedList){
+    // This will be called by the ComplaintService implementation to sort the list of complaints into reg and non reg
+    // and then sort each list by date and return both
+    // Different from sortOneList() as it sorts two lists and returns a HashMap of lists instead of just one list.
+    public Map sortBothLists(List<Complaint> unsortedList){
         // HashMap stores two lists, one for registered complaints and one for non-registered complaints.
         Map<String,List<Complaint>> sortedComplaints = new HashMap();
 
@@ -55,6 +57,42 @@ public class dateRegSorter {
 
         return sortedComplaints;
 
+    }
+
+    // This will be called by the ComplaintService implementation to filter the list of complaints into either reg or non reg
+    // and then return the desired list ordered by date
+    // Different from sortBothLists() as it sorts it into one list and returns a list instead of a hashmap of lists.
+    public List<Complaint> sortOneList(List<Complaint> unsortedList, boolean isRegulatory){
+
+        List<Complaint> preDateSortList = new ArrayList<>();
+
+        // Takes only the desired regulatory status from the list of complaints.
+        if(unsortedList != null){
+            if (isRegulatory){
+                for(int j=0; j < unsortedList.size(); j++) {
+                    if (unsortedList.get(j).getIsRegulatory()) {
+                        preDateSortList.add(unsortedList.get(j));
+                    }
+                }
+            } else {
+                for(int i=0; i < unsortedList.size(); i++){
+                    if(!unsortedList.get(i).getIsRegulatory()){
+                        preDateSortList.add(unsortedList.get(i));
+                    }
+                }
+            }
+        } else {
+            // Return an empty list in case there somehow are no complaints.
+            // Obviously should never happen but just in case.
+            List<Complaint> emptyList = new ArrayList<>();
+            return emptyList;
+        }
+
+        // List used to store complaints after being sorted by date
+        // The date sorting is done by the sortByDate method.
+        List<Complaint> postDateSortList = sortByDate(preDateSortList);
+
+        return postDateSortList;
     }
 
     // Will take a list of complaints and sort them by date.

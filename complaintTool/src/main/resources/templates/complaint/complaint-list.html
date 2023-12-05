@@ -6,49 +6,22 @@
 </head>
 <body class="container">
 
-<div th:replace="fragments/headerFooterFragments :: doubleHeader"></div>
+<div th:replace="~{fragments/headerFooterFragments :: doubleHeader}"></div>
 
-<h1>Regulatory Complaints</h1>
-<br>
+<th:block th:if="${regTableShow == true && nonRegTableShow == true}">
+    <h1>All Complaints</h1>
+</th:block>
 
-<!--Table shows a summary of the regulatory complaints.-->
-<table class="table table-bordered">
-    <thead>
-    <td>Reference Number</td>
-    <td>Complainant Name</td>
-    <td>Open Status</td>
-    <td>Date Logged</td>
-    </thead>
-    <tbody>
-<!-- No clue why intellij says it cant resolve regComplaint.whateverField because everything works fine -->
-<!-- And the code for nonRegComplaint is the exact same so idk why that works and this doesn't-->
-    <tr th:each="regComplaint : ${regComplaints}">
-        <td th:text="${regComplaint.complaintReference}"></td>
-        <td><a th:href="@{/complaints/{reference} (reference=${regComplaint.complaintReference})}" th:text="${regComplaint.complainantName}"/></td>
-        <td th:text="${regComplaint.isOpen}"></td>
-        <td th:text="${regComplaint.dateLogged}"></td>
-    </tbody>
-</table>
+<!--Could potentially use parameterised fragments to reduce the amount of code in this file but if it works then it works-->
+<th:block th:if="${regTableShow == true}">
+    <div th:replace="~{fragments/complaint-details-tables :: regulatory-complaints-table}"></div>
+</th:block>
 
-<h1>Non-regulatory Complaints</h1>
-<br>
-<!--Table shows a summary of the non-regulatory complaints.-->
-<table class="table table-bordered">
-    <thead>
-    <td>Reference Number</td>
-    <td>Complainant Name</td>
-    <td>Open Status</td>
-    <td>Date Logged</td>
-    </thead>
-    <tbody>
-    <tr th:each="nonRegComplaint : ${nonRegComplaints}">
-        <td th:text="${nonRegComplaint.complaintReference}"></td>
-        <td><a th:href="@{/complaints/{reference} (reference=${nonRegComplaint.complaintReference})}" th:text="${nonRegComplaint.complainantName}"/></td>
-        <td th:text="${nonRegComplaint.isOpen}"></td>
-        <td th:text="${nonRegComplaint.dateLogged}"></td>
-    </tbody>
-</table>
-<div th:replace="fragments/headerFooterFragments :: footer"></div>
+<th:block th:if="${nonRegTableShow == true}">
+    <div th:replace="~{fragments/complaint-details-tables :: non-regulatory-complaints-table}"></div>
+</th:block>
+
+<div th:replace="~{fragments/headerFooterFragments :: footer}"></div>
 
 </body>
 </html>

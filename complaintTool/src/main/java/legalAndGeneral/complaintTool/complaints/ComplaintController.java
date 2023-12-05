@@ -53,10 +53,44 @@ public class ComplaintController {
         // Get all complaints from the database.
         List<Complaint> complaints = complaintService.getComplaints();
         // Sort the list of complaints into two by regulatory status and then by date.
-        Map<String,List<Complaint>> sortedComplaints = dateRegSorter.sortLists(complaints);
+        Map<String,List<Complaint>> sortedComplaints = dateRegSorter.sortBothLists(complaints);
 
+        modelAndView.addObject("nonRegTableShow", true);
+        modelAndView.addObject("regTableShow", true);
         modelAndView.addObject("regComplaints", sortedComplaints.get("regList"));
         modelAndView.addObject("nonRegComplaints", sortedComplaints.get("nonRegList"));
+
+        return modelAndView;
+    }
+
+    // Displays table showing all complaints that are regulatory
+    @GetMapping("/complaints/regulatory")
+    public ModelAndView viewRegulatoryComplaints(){
+        ModelAndView modelAndView = new ModelAndView("/complaint/complaint-list");
+
+        // Get all complaints from the database.
+        List<Complaint> complaints = complaintService.getComplaints();
+        // Filter the list into regulatory only then sort by date.
+        List<Complaint>sortedComplaints = dateRegSorter.sortOneList(complaints, true);
+
+        modelAndView.addObject("regTableShow", true);
+        modelAndView.addObject("regComplaints", sortedComplaints);
+
+        return modelAndView;
+    }
+
+    // Displays table showing all complaints that are non-regulatory
+    @GetMapping("/complaints/nonRegulatory")
+    public ModelAndView viewNonRegulatoryComplaints(){
+        ModelAndView modelAndView = new ModelAndView("/complaint/complaint-list");
+
+        // Get all complaints from the database.
+        List<Complaint> complaints = complaintService.getComplaints();
+        // Filter the list into regulatory only then sort by date.
+        List<Complaint>sortedComplaints = dateRegSorter.sortOneList(complaints, false);
+
+        modelAndView.addObject("nonRegTableShow", true);
+        modelAndView.addObject("nonRegComplaints", sortedComplaints);
 
         return modelAndView;
     }
