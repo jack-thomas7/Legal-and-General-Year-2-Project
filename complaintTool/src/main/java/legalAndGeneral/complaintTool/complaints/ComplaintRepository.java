@@ -9,4 +9,5 @@ public interface ComplaintRepository {
     Complaint getComplaint(Long reference);
     void submitComplaint(Complaint complaint);
     void deleteComplaint(Long reference);
+    Integer getHighestReference();
 }

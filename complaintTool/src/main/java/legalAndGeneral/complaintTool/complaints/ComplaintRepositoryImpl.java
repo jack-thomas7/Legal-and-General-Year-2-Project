@@ -57,6 +57,11 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
         return jdbc.queryForObject(sql, complaintMapper, reference);
     }
 
+    public Integer getHighestReference(){
+        String sql = "select MAX(complaintReference) FROM complaints";
+        return jdbc.queryForObject(sql, Integer.class);
+    }
+
     public void submitComplaint(Complaint complaint){
         String complaintInsertSQL = "insert into complaints " +
                                     "(complainantName, policyHolder, policyNumber, handlerName, " +
@@ -97,10 +102,9 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
     }
 
     public void deleteComplaint(Long reference) {
-        String sql1 = "delete from comments where complaintReference = ?";
+        String sql1 = "delete from comments where complaintReference = ?"; // Must be deleted from comments table first due to foreign key issue.
         String sql2 = "delete from complaints where complaintReference = ?";
         jdbc.update(sql1, reference);
         jdbc.update(sql2, reference);
-
     }
 }

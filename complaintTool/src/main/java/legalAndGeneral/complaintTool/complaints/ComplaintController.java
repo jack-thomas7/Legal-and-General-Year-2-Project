@@ -20,6 +20,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 @Controller
 public class ComplaintController {
     private ComplaintService complaintService;
+
     private ComplaintProcessor complaintProcessor;
 
     // Variable stores complaint object to be used across methods.
@@ -112,7 +113,6 @@ public class ComplaintController {
             ModelAndView modelAndView = new ModelAndView("complaint/home-page",model.asMap());
             return modelAndView;
         }else{
-<<<<<<< complaintTool/src/main/java/legalAndGeneral/complaintTool/complaints/ComplaintController.java
             Complaint newComplaint = new Complaint(
                     complaint.getComplaintReference(),
                     complaint.getComplainantName(),
@@ -140,8 +140,11 @@ public class ComplaintController {
                     complaint.getFCA_Comment(),
                     complaint.getAdditionalComments(),
                     complaint.getIsOpen());
-            complaintService.submitComplaint(newComplaint);
-            
+
+            complaintProcessor.processComplaint(newComplaint);
+
+            // Stores new complaint so that its details can be displayed on the complaint-confirmation page.
+            passedComplaint = newComplaint;
 
             // Redirects user to the success page, telling them their input worked.
             ModelAndView modelAndView = new ModelAndView("redirect:complaint/confirmation");

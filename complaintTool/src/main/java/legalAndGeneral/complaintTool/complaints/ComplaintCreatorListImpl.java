@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class ComplaintCreatorListImpl implements ComplaintService{
+public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProcessor{
     @Autowired
     private ComplaintRepository complaintRepository;
     public ComplaintCreatorListImpl(ComplaintRepository aComplaintRepository){this.complaintRepository = aComplaintRepository;}
@@ -52,6 +52,9 @@ public class ComplaintCreatorListImpl implements ComplaintService{
 
     // Code gives new complaints the highest reference number as well as setting other variable values that the user does not give in the form.
     public void submitComplaint(Complaint complaint){
+        // Gets the highest reference number currently in the database and sets it 1 higher for the new complaint.
+        complaint.setComplaintReference(getHighestReference().longValue() + 1);
+
         // Marks a complaint as regulatory if non-regulatory box is left un-ticked.
         if (complaint.getDissatisfaction() == false){
             complaint.setIsRegulatory(true);
@@ -73,8 +76,18 @@ public class ComplaintCreatorListImpl implements ComplaintService{
         complaintRepository.submitComplaint(complaint);
     }
 
-    public void deleteComplaint(Long id){
-        complaintRepository.deleteComplaint(id);
+    @Override
+    public Complaint processComplaint(Complaint complaint) {
+        submitComplaint(complaint);
+        return complaint;
+    }
+
+    public void deleteComplaint(Long reference){
+        complaintRepository.deleteComplaint(reference);
+    }
+
+    public Integer getHighestReference(){
+        return complaintRepository.getHighestReference();
     }
 
 }
