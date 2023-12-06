@@ -41,6 +41,32 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
         ));
     }
 
+    // Marks a complaint as regulatory if non-regulatory box is left un-ticked.
+    public void setRegulatory(Complaint complaint){
+        if(complaint.getDissatisfaction() == false){
+            complaint.setIsRegulatory(true);
+        }
+    }
+
+    // Sets policy holder name to the same as complainant name if it is left blank.
+    public void setEmptyPolicyHolder(Complaint complaint){
+        if (complaint.getPolicyHolder() == ""){
+            complaint.setPolicyHolder(complaint.getComplainantName());
+        }
+    }
+
+    // Sets additional comment variable to "N/A" if none was given.
+    public void setEmptyAdditionalComments(Complaint complaint){
+        if (complaint.getAdditionalComments() == ""){
+            complaint.setAdditionalComments("N/A");
+        }
+    }
+
+    // Combines the inputted street, house number and city into one address field.
+    public void addressCreator(Complaint complaint){
+        complaint.setComplainantAddress(complaint.getHouseNumber() + " " + complaint.getStreet() + ", " + complaint.getCity());
+    }
+
     public List<Complaint> getComplaints(){
         return complaintRepository.getComplaints();
     }
@@ -56,22 +82,16 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
         complaint.setComplaintReference(getHighestReference().longValue() + 1);
 
         // Marks a complaint as regulatory if non-regulatory box is left un-ticked.
-        if (complaint.getDissatisfaction() == false){
-            complaint.setIsRegulatory(true);
-        }
+        setRegulatory(complaint);
 
         // Sets policy holder name to the same as complainant name if it is left blank.
-        if (complaint.getPolicyHolder() == ""){
-            complaint.setPolicyHolder(complaint.getComplainantName());
-        }
+        setEmptyPolicyHolder(complaint);
 
         // Sets additional comment variable to "N/A" if none was given.
-        if (complaint.getAdditionalComments() == ""){
-            complaint.setAdditionalComments("N/A");
-        }
+        setEmptyAdditionalComments(complaint);
 
         // Combines the inputted street, house number and city into one address field.
-        complaint.setComplainantAddress(complaint.getHouseNumber() + " " + complaint.getStreet() + ", " + complaint.getCity());
+        addressCreator(complaint);
 
         complaintRepository.submitComplaint(complaint);
     }

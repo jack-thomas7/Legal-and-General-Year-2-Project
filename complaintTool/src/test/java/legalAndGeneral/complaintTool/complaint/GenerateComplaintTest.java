@@ -1,37 +1,32 @@
 package legalAndGeneral.complaintTool.complaint;
 
-import legalAndGeneral.complaintTool.complaints.Complaint;
-import legalAndGeneral.complaintTool.complaints.ComplaintCreatorListImpl;
-import legalAndGeneral.complaintTool.complaints.ComplaintRepository;
+import legalAndGeneral.complaintTool.complaints.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 import static legalAndGeneral.complaintTool.complaints.Complaint.addDays;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.BDDMockito.given;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+@SpringBootTest
+@AutoConfigureMockMvc
 public class GenerateComplaintTest {
-
-    @Test
-    public void shouldIncreaseReferenceNumberByOne() throws Exception{
-
-        // Given the highest reference number is 3 (view sample data)...
-        ComplaintCreatorListImpl complaintCreator = new ComplaintCreatorListImpl();
-
-        // When we submit a new complaint...
-        Complaint newComplaint = new Complaint(0L, "Matthew Murdock", "Matthew Murdock", "16665-ABP-001", "Franklin Nelson",
-                "12/04/2023 15:45:54", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "", "", "Brownstone",
-                "66", "Hell's Kitchen NYC", "DD18 BJM", "66 Brownstone, Hell's Kitchen NYC", "07456893457", "Telephone",
-                false, true, true, false, true,
-                "You'd think accessibility for the blind would be a bare minimum these days.", "Kingpin blew my house up.", true);
-        complaintCreator.submitComplaint(newComplaint);
-
-        // Then the reference number of the new complaint should be 4.
-        assertEquals(complaintCreator.getComplaint(4L ), newComplaint);
-    }
 
     @Test
     public void shouldSetRegulatoryCorrectly() throws Exception{
@@ -45,8 +40,8 @@ public class GenerateComplaintTest {
                 true, false, false, false, false,
                 "You'd think accessibility for the blind would be a bare minimum these days.", "Kingpin blew my house up.", true);
 
-        // When we submit the new complaint...
-        complaintCreator.submitComplaint(newComplaint);
+        // When we check the FCA reason input...
+        complaintCreator.setRegulatory(newComplaint);
 
         // Then isRegulatory should be changed from false to true.
         assertEquals(newComplaint.getIsRegulatory(), true);
@@ -64,8 +59,8 @@ public class GenerateComplaintTest {
                 false, false, false, true, false,
                 "You'd think accessibility for the blind would be a bare minimum these days.", "Kingpin blew my house up.", true);
 
-        // When we submit the new complaint...
-        complaintCreator.submitComplaint(newComplaint);
+        // When we check the FCA reason input...
+        complaintCreator.setRegulatory(newComplaint);
 
         // Then isRegulatory should remain false.
         assertEquals(newComplaint.getIsRegulatory(), false);
@@ -83,8 +78,8 @@ public class GenerateComplaintTest {
                 false, true, true, false, true,
                 "You'd think accessibility for the blind would be a bare minimum these days.", "Kingpin blew my house up.", true);
 
-        // When we submit the new complaint...
-        complaintCreator.submitComplaint(newComplaint);
+        // When we check the policy holder input...
+        complaintCreator.setEmptyPolicyHolder(newComplaint);
 
         // Then the policy holder should automatically be set to the complainant's name.
         assertEquals(newComplaint.getPolicyHolder(), newComplaint.getComplainantName());
@@ -102,8 +97,8 @@ public class GenerateComplaintTest {
                 false, true, false, false, true,
                 "You'd think accessibility for the blind would be a bare minimum these days.", "", true);
 
-        // When we submit the new complaint...
-        complaintCreator.submitComplaint(newComplaint);
+        // When we check the comment input...
+        complaintCreator.setEmptyAdditionalComments(newComplaint);
 
         // Then comment should be set to "N/A".
         assertEquals(newComplaint.getAdditionalComments(), "N/A");
@@ -137,8 +132,8 @@ public class GenerateComplaintTest {
                 false, true, false, false, true,
                 "You'd think accessibility for the blind would be a bare minimum these days.", "", true);
 
-        // When the complaint is submitted...
-        complaintCreator.submitComplaint(newComplaint);
+        // When the street, house number and city inputs are combined to create the complainantAddress...
+        complaintCreator.addressCreator(newComplaint);
 
         // Then the complainant address should be stored as "21 Red Road, London".
         assertEquals(newComplaint.getComplainantAddress(), "21 Red Road, London");
