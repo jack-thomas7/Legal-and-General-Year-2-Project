@@ -41,7 +41,7 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
                 rs.getBoolean("financialLoss"),
                 rs.getBoolean("dissatisfaction"),
                 rs.getBoolean("isRegulatory"),
-                rs.getString("FCA_Comments"),
+                rs.getString("FCA_Comment"),
                 rs.getString("additionalComments"),
                 rs.getBoolean("isOpen")
         );
@@ -58,14 +58,14 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
     }
 
     public void submitComplaint(Complaint complaint){
-        String complaintInsertSQL = "insert into complaints" +
-                                    "(complainantName, policyHolder, policyNumber, handlerName," +
-                                    "dateLogged, fiveDayDue, fourWeekDue, eightWeekDue, dateSubmitted" +
+        String complaintInsertSQL = "insert into complaints " +
+                                    "(complainantName, policyHolder, policyNumber, handlerName, " +
+                                    "dateLogged, fiveDayDue, fourWeekDue, eightWeekDue, dateSubmitted, " +
                                     "dateResolved, street, houseNumber, city, postcode, " +
                                     "complainantAddress, telephoneNumber, methodLogged, distress, " +
                                     "inconvenience, financialLoss, dissatisfaction, isRegulatory, " +
-                                    "FCA_Comment, additionalComments, isOpen)" +
-                                    "values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+                                    "FCA_Comment, additionalComments, isOpen) " +
+                                    " values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         jdbc.update(
                 complaintInsertSQL,
                 complaint.getComplainantName(),
@@ -96,8 +96,11 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
         );
     }
 
-    public void deleteComplaint(Long id) {
-        String sql = "delete * from complaints where complaintReference = ?";
-        jdbc.execute(sql);
+    public void deleteComplaint(Long reference) {
+        String sql1 = "delete from comments where complaintReference = ?";
+        String sql2 = "delete from complaints where complaintReference = ?";
+        jdbc.update(sql1, reference);
+        jdbc.update(sql2, reference);
+
     }
 }

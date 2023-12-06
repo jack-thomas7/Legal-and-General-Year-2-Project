@@ -1,5 +1,3 @@
-use complaintSystem;
-
 -- Sample data for complaints table.
 delete from complaints;
 insert into complaints (complainantName, policyHolder, policyNumber, handlerName, dateLogged, fiveDayDue,

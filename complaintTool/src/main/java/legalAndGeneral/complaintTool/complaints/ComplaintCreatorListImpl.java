@@ -1,6 +1,8 @@
 package legalAndGeneral.complaintTool.complaints;
 
 import static javax.swing.JOptionPane.showMessageDialog;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -8,6 +10,7 @@ import java.util.List;
 
 @Service
 public class ComplaintCreatorListImpl implements ComplaintService{
+    @Autowired
     private ComplaintRepository complaintRepository;
     public ComplaintCreatorListImpl(ComplaintRepository aComplaintRepository){this.complaintRepository = aComplaintRepository;}
     private List<Complaint> complaints;
