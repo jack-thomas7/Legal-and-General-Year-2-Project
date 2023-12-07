@@ -1,0 +1,50 @@
+package legalAndGeneral.complaintTool.searchApp.controller;
+
+
+import java.util.List;
+import java.util.ArrayList;
+import java.util.stream.Collectors;
+
+import legalAndGeneral.complaintTool.complaints.Complaint;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+
+
+import legalAndGeneral.complaintTool.complaints.Complaint;
+import legalAndGeneral.complaintTool.complaints.ComplaintCreatorListImpl;
+import legalAndGeneral.complaintTool.searchApp.searchForm;
+
+@Controller
+public class searchController {
+
+    private ComplaintCreatorListImpl complaintCreator = new ComplaintCreatorListImpl();
+    @GetMapping("/search")
+    public String showSearchForm(Model model) {
+        model.addAttribute("searchForm", new searchForm());
+        return "search";
+    }
+
+    @PostMapping("/search")
+    public String performSearch(@ModelAttribute("searchForm") searchForm searchForm, BindingResult bindingResult, Model model) {
+        if (bindingResult.hasErrors()) {
+            return "search";
+        }
+
+        List<Complaint> matchingComplaints = complaintCreator.getComplaints().stream()
+                .filter(complaint ->
+                        (searchForm.getName() == null || complaint.getComplainantName().toLowerCase().contains(searchForm.getName().toLowerCase())) &&
+                        (searchForm.getReference() == null || complaint.getComplaintReference().equals(searchForm.getReference())) &&
+                        (searchForm.getPolicyNumber() == null || complaint.getPolicyNumber().toLowerCase().contains(searchForm.getPolicyNumber().toLowerCase())) &&
+                        (searchForm.getPostcode() == null || complaint.getPostcode().toLowerCase().contains(searchForm.getPostcode().toLowerCase())))
+                .collect(Collectors.toList());
+
+        model.addAttribute("searchResults", matchingComplaints);
+        return "searchResults";
+    }
+
+
+}

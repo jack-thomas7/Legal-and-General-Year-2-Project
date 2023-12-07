@@ -47,11 +47,11 @@
         <td th:text="${complaint.fiveDayDue}"></td>
     </tr>
     <tr>
-        <th>4-Week Acknowledgment Due Date</th>
+        <th>4-Week Holding Letter Due Date</th>
         <td th:text="${complaint.fourWeekDue}"></td>
     </tr>
     <tr>
-        <th>8-Week Acknowledgment Due Date</th>
+        <th>8-Week Holding Letter Due Date</th>
         <td th:text="${complaint.eightWeekDue}"></td>
     </tr>
     <tr>
@@ -76,7 +76,7 @@
     </tr>
     <tr>
         <th>Additional Comments</th>
-        <td th:text="${complaint.comments}"></td>
+        <td th:text="${complaint.additionalComments}"></td>
     </tr>
 </table>
 <!--Delete button - will be deleted using JS if the user is not an admin

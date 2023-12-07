@@ -8,7 +8,7 @@ import java.util.List;
 @Service
 public interface ComplaintService {
     List<Complaint> getComplaints();
-    Complaint getComplaint(Long complaintReference);
+    Complaint getComplaint(Long reference);
     void submitComplaint(Complaint complaint);
     // void updateComplaint(Long id, Complaint complaint);
     void deleteComplaint(Long reference);
