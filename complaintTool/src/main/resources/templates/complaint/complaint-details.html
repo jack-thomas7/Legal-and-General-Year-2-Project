@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>L&G | Complaint Details</title>
+</head>
+<body class="container">
+
+<div th:replace="fragments/headerFooterFragments :: doubleHeader"></div>
+
+<h1>Complaint Details</h1>
+<br>
+<!--Table displays the customer's complaint details.-->
+<h2 th:text="${complaint.complainantName}"></h2>
+<hr>
+<table id="details-table" class="table table-bordered">
+    <tr>
+        <th>Reference Number</th>
+        <td id="complaint-id" th:text="${complaint.complaintReference}"></td>
+    </tr>
+    <tr>
+        <th>Open Status?</th>
+        <td th:text="${complaint.isOpen}"></td>
+    </tr>
+    <tr>
+        <th>Regulatory?</th>
+        <td th:text="${complaint.isRegulatory}"></td>
+    </tr>
+    <tr>
+        <th>Policy Holder</th>
+        <td th:text="${complaint.policyHolder}"></td>
+    </tr>
+    <tr>
+        <th>Policy Number</th>
+        <td th:text="${complaint.policyNumber}"></td>
+    </tr>
+    <tr>
+        <th>Handler</th>
+        <td th:text="${complaint.handlerName}"></td>
+    </tr>
+    <tr>
+        <th>Date Logged</th>
+        <td th:text="${complaint.dateLogged}"></td>
+    </tr>
+    <tr>
+        <th>5-Day Acknowledgment Due Date</th>
+        <td th:text="${complaint.fiveDayDue}"></td>
+    </tr>
+    <tr>
+        <th>4-Week Holding Letter Due Date</th>
+        <td th:text="${complaint.fourWeekDue}"></td>
+    </tr>
+    <tr>
+        <th>8-Week Holding Letter Due Date</th>
+        <td th:text="${complaint.eightWeekDue}"></td>
+    </tr>
+    <tr>
+        <th>Complainant Address</th>
+        <td th:text="${complaint.complainantAddress}"></td>
+    </tr>
+    <tr>
+        <th>Postcode</th>
+        <td th:text="${complaint.postcode}"></td>
+    </tr>
+    <tr>
+        <th>Telephone Number</th>
+        <td th:text="${complaint.telephoneNumber}"></td>
+    </tr>
+    <tr>
+        <th>Method Logged</th>
+        <td th:text="${complaint.methodLogged}"></td>
+    </tr>
+    <tr>
+        <th>FCA Comment</th>
+        <td th:text="${complaint.FCA_Comment}"></td>
+    </tr>
+    <tr>
+        <th>Additional Comments</th>
+        <td th:text="${complaint.additionalComments}"></td>
+    </tr>
+</table>
+<!--Delete button - will be deleted using JS if the user is not an admin
+ This is done instead of creating the button using JS as with update button
+ because JS is not capable of creating the CSRF token needed for POST requests-->
+<form id="delete-button" th:method="POST", th:action="@{/complaints/__${complaint.complaintReference}__/delete}">
+
+    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+
+    <input type="submit" class="btn btn-primary" value="Delete"></input>
+</form>
+<a class="btn btn-primary" href="/complaints">Back</a>
+
+
+
+<script th:src="${updateButton}"></script>
+<script th:src="${deleteButton}"></script>
+
+<div th:replace="fragments/headerFooterFragments :: footer"></div>
+
+</body>
+</html>

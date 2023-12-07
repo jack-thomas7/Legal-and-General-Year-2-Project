@@ -1,0 +1,13 @@
+<form th:method="post" th:action="@{/login}"><div>
+
+  <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+
+  <label> User Name :
+    <input name="username" type="text"/>
+  </label></div>
+  <div>
+    <label> Password:
+      <input name="password" type="password"/>
+    </label></div>
+  <div><input type="submit" value="Sign In"/></div>
+</form>

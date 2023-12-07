@@ -1,0 +1,125 @@
+package legalAndGeneral.complaintTool.complaints;
+
+import static javax.swing.JOptionPane.showMessageDialog;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
+public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProcessor{
+    @Autowired
+    private ComplaintRepository complaintRepository;
+    public ComplaintCreatorListImpl(ComplaintRepository aComplaintRepository){this.complaintRepository = aComplaintRepository;}
+    private List<Complaint> complaints;
+
+    // Sample data used to create complaint objects that allow us to test the functionality of the site separate from the database.
+    public ComplaintCreatorListImpl(){
+        complaints = new ArrayList<>();
+        complaints.addAll( List.of(
+                new Complaint(1L, "Matthew Murdock", "Matthew Murdock", "16665-ABP-001", "Franklin Nelson", "12/04/2023 15:45:54",
+                        "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "16/04/2023 15:45:54", "29/07/2023 15:45:54", "Brownstone", "66",
+                        "Hell\'s Kitchen NYC", "DD18 BJM", "66 Brownstone, Hell\"s Kitchen NYC", "07456893457", "Telephone",
+                        false, true, false, false, true,
+                        "You\'d think accessibility for the blind would be a bare minimum these days.",
+                        "Kingpin blew my house up.", true),
+
+                new Complaint(2L, "Heather Glenn", "Maxwell Glenn", "12745-DDF-002", "Karen Page", "22/07/2023 11:27:33",
+                        "27/07/2023 11:27:33", "22/08/2023 11:27:33", "22/09/2023 11:27:33", "02/07/2023 11:27:33", "", "High Balcony", "12",
+                        "Central Park West NYC", "GI60 FGN", "12 High Balcony, Central Park West NYC", "07432343457", "Letter",
+                        false, true, false, false, true,
+                        "The heads of my company keep trying to get me to sign away my rights. I know something suspicious is afoot!",
+                        "My fiance keeps running off.", true),
+
+                new Complaint(3L, "Melvin Potter", "Betsy Beatty", "34523-RGL-171", "Becky Blake", "31/10/2023 20:03:47",
+                        "05/11/2023 20:03:47", "31/11/2023 20:03:47", "31/12/2023 20:03:47", "22/10/2023 20:03:47", "", "Costume Shop", "150",
+                        "Hell\'s Kitchen NYC", "GL89 7EZ", "150 Costume Shop, Hell\'s Kitchen NYC", "07986475936", "Webchat",
+                        true, false, false, false, true,
+                        "I am being prosecuted for someone else\'s crimes!", "They all think I\'m still bad.", true)
+        ));
+    }
+
+    // Marks a complaint as regulatory if non-regulatory box is left un-ticked.
+    public void setRegulatory(Complaint complaint){
+        if(complaint.getDissatisfaction() == false){
+            complaint.setIsRegulatory(true);
+        }
+    }
+
+    // Sets policy holder name to the same as complainant name if it is left blank.
+    public void setEmptyPolicyHolder(Complaint complaint){
+        if (complaint.getPolicyHolder() == ""){
+            complaint.setPolicyHolder(complaint.getComplainantName());
+        }
+    }
+
+    // Sets additional comment variable to "N/A" if none was given.
+    public void setEmptyAdditionalComments(Complaint complaint){
+        if (complaint.getAdditionalComments() == ""){
+            complaint.setAdditionalComments("N/A");
+        }
+    }
+
+    // Combines the inputted street, house number and city into one address field.
+    public void addressCreator(Complaint complaint){
+        complaint.setComplainantAddress(complaint.getHouseNumber() + " " + complaint.getStreet() + ", " + complaint.getCity());
+    }
+
+    public List<Complaint> getComplaints(){
+        return complaintRepository.getComplaints();
+    }
+
+    // Gets a complaint based on its reference number.
+    public Complaint getComplaint(Long reference){
+        return complaintRepository.getComplaint(reference);
+    }
+
+    // Code gives new complaints the highest reference number as well as setting other variable values that the user does not give in the form.
+    public void submitComplaint(Complaint complaint){
+        // Gets the highest reference number currently in the database and sets it 1 higher for the new complaint.
+        complaint.setComplaintReference(getHighestReference().longValue() + 1);
+
+        // Marks a complaint as regulatory if non-regulatory box is left un-ticked.
+        setRegulatory(complaint);
+
+        // Sets policy holder name to the same as complainant name if it is left blank.
+        setEmptyPolicyHolder(complaint);
+
+        // Sets additional comment variable to "N/A" if none was given.
+        setEmptyAdditionalComments(complaint);
+
+        // Combines the inputted street, house number and city into one address field.
+        addressCreator(complaint);
+
+        complaintRepository.submitComplaint(complaint);
+    }
+
+    @Override
+    public Complaint processComplaint(Complaint complaint) {
+        submitComplaint(complaint);
+        return complaint;
+    }
+
+    public void deleteComplaint(Long reference){
+        complaintRepository.deleteComplaint(reference);
+    }
+
+    public Integer getHighestReference(){
+        return complaintRepository.getHighestReference();
+    }
+
+    public void updateComplaint(Complaint complaint) {
+        // Find the existing complaint
+        Complaint existingComplaint = getComplaint(complaint.getComplaintReference());
+
+        if (existingComplaint != null) {
+            existingComplaint.setComplainantName(complaint.getComplainantName());
+            existingComplaint.setPolicyHolder(complaint.getPolicyHolder());
+
+            // Save the updated complaint
+            submitComplaint(existingComplaint);
+        }
+    }
+}
