@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <title>L&G | Complaint Details</title>
 </head>
-<body class="container">
+<body>
 
 <div th:replace="fragments/headerFooterFragments :: doubleHeader"></div>
-
+<div class="container">
 <h1>Complaint Details</h1>
 <br>
 <!--Table displays the customer's complaint details.-->
@@ -95,7 +95,9 @@
 <script th:src="${updateButton}"></script>
 <script th:src="${deleteButton}"></script>
 
+</div>
 <div th:replace="fragments/headerFooterFragments :: footer"></div>
+
 
 </body>
 </html>

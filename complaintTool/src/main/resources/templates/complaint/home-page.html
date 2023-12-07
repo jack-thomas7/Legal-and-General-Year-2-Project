@@ -20,11 +20,12 @@
         }
     </style>
 </head>
-<body class="container">
+<body>
 
-<div class="container">
+
 <div th:replace="fragments/headerFooterFragments :: doubleHeader"></div>
 
+<div class="container">
 <br>
 <div class="progress">
     <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar"></div>
@@ -225,10 +226,11 @@
 
 
 </form>
+</div>
 
 <div th:replace="fragments/headerFooterFragments :: footer"></div>
 
-</div>
+
 <script src="js/complaintForm.js"></script>
 
 </body>
