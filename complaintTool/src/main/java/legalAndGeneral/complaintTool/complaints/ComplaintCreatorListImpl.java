@@ -2,7 +2,13 @@ package legalAndGeneral.complaintTool.complaints;
 
 import static javax.swing.JOptionPane.showMessageDialog;
 
+import jakarta.servlet.http.HttpServletRequest;
+import legalAndGeneral.complaintTool.Security.SecurityConfig;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -67,6 +73,17 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
         complaint.setComplainantAddress(complaint.getHouseNumber() + " " + complaint.getStreet() + ", " + complaint.getCity());
     }
 
+    // Checks the role of the user and sets the complaint's handler name accordingly.
+    public String setHandler(HttpServletRequest request){
+        if (request.isUserInRole("Admin")){
+            return "Admin";
+        }else if (request.isUserInRole("AssessorT2")){
+            return "AssessorT2";
+        }else{
+            return "AssessorT1";
+        }
+    }
+
     public List<Complaint> getComplaints(){
         return complaintRepository.getComplaints();
     }
@@ -92,6 +109,9 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
 
         // Combines the inputted street, house number and city into one address field.
         addressCreator(complaint);
+
+        // Checks the role of the user and set the complaint's handler name accordingly.
+//        setHandler();
 
         complaintRepository.submitComplaint(complaint);
     }

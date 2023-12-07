@@ -1,6 +1,5 @@
 package legalAndGeneral.complaintTool.complaints;
 
-import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
@@ -17,7 +16,7 @@ public class Complaint {
     @Size(max = 25, message = "Invalid policy holder name: Please enter no more than 25 characters!") private String policyHolder;
     // Validated to follow format (5 digits)-(3 letters)-(3 digits) e.g. 12345-ABC-123
     @Pattern(regexp = "([0-9]{5})-([A-Z]{3})-([0-9]{3})", message = "Please input the complaint's policy number (Format: 12345-ABC-123)!") private String policyNumber;
-    @Size(min = 3, max = 25, message = "Please input the complaint's handler name (MAX 25 characters)!") private String handlerName;
+    @Size(max = 25, message = "Please input the complaint's handler name (MAX 25 characters)!") private String handlerName;
     private String dateLogged;
     private String fiveDayDue;
     private String fourWeekDue;
@@ -42,7 +41,7 @@ public class Complaint {
     private Boolean isOpen;
 
     public Complaint(){
-        this(0L, "", "", "", "admin", LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")), addDays(5), addDays(28), addDays(56),"", "", "", "", "", "", "", "", "", false, false, false, false, false, "", "", true);
+        this(0L, "", "", "", "", "", "", "", "", LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")), "", "", "", "", "", "", "", "", false, false, false, false, false, "", "", true);
     }
 
     static public String addDays(Integer days) {
