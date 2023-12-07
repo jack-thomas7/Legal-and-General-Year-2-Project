@@ -1,9 +1,9 @@
 package legalAndGeneral.complaintTool.complaints;
 
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
@@ -17,9 +17,10 @@ import java.util.List;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
-@RestController
+@Controller
 public class ComplaintController {
     private ComplaintService complaintService;
+
     private ComplaintProcessor complaintProcessor;
 
     // Variable stores complaint object to be used across methods.
@@ -112,13 +113,34 @@ public class ComplaintController {
             ModelAndView modelAndView = new ModelAndView("complaint/home-page",model.asMap());
             return modelAndView;
         }else{
-            Complaint newComplaint = new Complaint(complaint.getComplaintReference(), complaint.getComplainantName(),
-                    complaint.getPolicyHolder(), complaint.getPolicyNumber(), complaint.getHandlerName(), complaint.getDateLogged(),
-                    complaint.getFiveDayDue(), complaint.getFourWeekDue(), complaint.getEightWeekDue(), complaint.getStreet(),
-                    complaint.getHouseNumber(), complaint.getCity(), complaint.getPostcode(), complaint.getComplainantAddress(),
-                    complaint.getTelephoneNumber(), complaint.getMethodLogged(), complaint.getDistress(), complaint.getInconvenience(),
-                    complaint.getFinancialLoss(), complaint.getDissatisfaction(), complaint.getIsRegulatory(), complaint.getFCA_Comment(),
-                    complaint.getComments(), complaint.getIsOpen());
+            Complaint newComplaint = new Complaint(
+                    complaint.getComplaintReference(),
+                    complaint.getComplainantName(),
+                    complaint.getPolicyHolder(),
+                    complaint.getPolicyNumber(),
+                    complaint.getHandlerName(),
+                    complaint.getDateLogged(),
+                    complaint.getFiveDayDue(),
+                    complaint.getFourWeekDue(),
+                    complaint.getEightWeekDue(),
+                    complaint.getDateSubmitted() ,
+                    complaint.getDateResolved(),
+                    complaint.getStreet(),
+                    complaint.getHouseNumber(),
+                    complaint.getCity(),
+                    complaint.getPostcode(),
+                    complaint.getComplainantAddress(),
+                    complaint.getTelephoneNumber(),
+                    complaint.getMethodLogged(),
+                    complaint.getDistress(),
+                    complaint.getInconvenience(),
+                    complaint.getFinancialLoss(),
+                    complaint.getDissatisfaction(),
+                    complaint.getIsRegulatory(),
+                    complaint.getFCA_Comment(),
+                    complaint.getAdditionalComments(),
+                    complaint.getIsOpen());
+
             complaintProcessor.processComplaint(newComplaint);
 
             // Stores new complaint so that its details can be displayed on the complaint-confirmation page.
@@ -126,7 +148,6 @@ public class ComplaintController {
 
             // Redirects user to the success page, telling them their input worked.
             ModelAndView modelAndView = new ModelAndView("redirect:complaint/confirmation");
-
             return modelAndView;
         }
     }
