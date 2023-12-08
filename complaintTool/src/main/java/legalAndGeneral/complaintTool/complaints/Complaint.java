@@ -22,6 +22,8 @@ public class Complaint {
     private String fiveDayDue;
     private String fourWeekDue;
     private String eightWeekDue;
+    private String dateSubmitted;
+    private String dateResolved;
     @Size(min = 3, max = 20, message = "Please input the complainant's street name (MAX 20 characters)!") private String street;
     @Size(min = 1, max = 5, message = "Please input the complainant's house number!") private String houseNumber;
     @Size(min = 3, max = 30, message = "Please input the complainant's city (MAX 30 characters)!") private String city;
@@ -36,11 +38,11 @@ public class Complaint {
     private Boolean dissatisfaction;
     private Boolean isRegulatory;
     @Size(min = 10, max = 250, message = "Invalid FCA Comment: Please enter at  least 10 characters & no more than 250 characters!") private String FCA_Comment;
-    @Size(max = 250, message = "Please enter no more than 250 characters!") private String comments;
+    @Size(max = 250, message = "Please enter no more than 250 characters!") private String additionalComments;
     private Boolean isOpen;
 
     public Complaint(){
-        this(0L, "", "", "", "admin", LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")), addDays(5), addDays(28), addDays(56),"", "", "", "", "", "", "", false, false, false, false, false, "", "", true);
+        this(0L, "", "", "", "admin", LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")), addDays(5), addDays(28), addDays(56),"", "", "", "", "", "", "", "", "", false, false, false, false, false, "", "", true);
     }
 
     static public String addDays(Integer days) {

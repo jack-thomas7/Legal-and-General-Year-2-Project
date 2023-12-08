@@ -2,12 +2,13 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/images/legalAndGeneralFavicon.png" sizes="192x192">
     <title>L&G | Complaint Details</title>
 </head>
-<body class="container">
+<body>
 
 <div th:replace="fragments/headerFooterFragments :: doubleHeader"></div>
-
+<div class="container">
 <h1>Complaint Details</h1>
 <br>
 <!--Table displays the customer's complaint details.-->
@@ -76,7 +77,7 @@
     </tr>
     <tr>
         <th>Additional Comments</th>
-        <td th:text="${complaint.comments}"></td>
+        <td th:text="${complaint.additionalComments}"></td>
     </tr>
 </table>
 <!--Delete button - will be deleted using JS if the user is not an admin
@@ -95,7 +96,9 @@
 <script th:src="${updateButton}"></script>
 <script th:src="${deleteButton}"></script>
 
+</div>
 <div th:replace="fragments/headerFooterFragments :: footer"></div>
+
 
 </body>
 </html>

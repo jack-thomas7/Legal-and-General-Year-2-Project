@@ -2,6 +2,7 @@
 <html lang="en" xmlns="http://www.w3.org/1999/html" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/images/legalAndGeneralFavicon.png" sizes="192x192">
     <title>L&G | Home</title>
 
     <style>
@@ -20,11 +21,12 @@
         }
     </style>
 </head>
-<body class="container">
+<body>
 
-<div class="container">
+
 <div th:replace="fragments/headerFooterFragments :: doubleHeader"></div>
 
+<div class="container">
 <br>
 <div class="progress">
     <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar"></div>
@@ -149,9 +151,9 @@
             <h1>Additional Information</h1>
             <br>
 
-            <label class="form-label" th:for="*{comments}">Additional Comments:</label>
-            <textarea id="additionalCommentsInput" class="form-control" th:field="*{comments}" placeholder="Please input any additional comments you have here..."></textarea>
-            <div class="alert alert-warning" th:errors="*{comments}"th:if="${#fields.hasErrors('comments')}">Comments Error</div>
+            <label class="form-label" th:for="*{additionalComments}">Additional Comments:</label>
+            <textarea id="additionalCommentsInput" class="form-control" th:field="*{additionalComments}" placeholder="Please input any additional comments you have here..."></textarea>
+            <div class="alert alert-warning" th:errors="*{additionalComments}"th:if="${#fields.hasErrors('additionalComments')}">Comments Error</div>
             <br>
 
             <a class="btn btn-primary" onclick="return section2()">Back</a>
@@ -225,10 +227,11 @@
 
 
 </form>
+</div>
 
 <div th:replace="fragments/headerFooterFragments :: footer"></div>
 
-</div>
+
 <script src="js/complaintForm.js"></script>
 
 </body>
