@@ -67,17 +67,6 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
         complaint.setComplainantAddress(complaint.getHouseNumber() + " " + complaint.getStreet() + ", " + complaint.getCity());
     }
 
-    // Checks the role of the user and sets the complaint's handler name accordingly.
-    public String setHandler(HttpServletRequest request){
-        if (request.isUserInRole("Admin")){
-            return "Admin";
-        }else if (request.isUserInRole("AssessorT2")){
-            return "AssessorT2";
-        }else{
-            return "AssessorT1";
-        }
-    }
-
     // Calculates the due dates based on the original date the complaint was logged.
     public void calculateDates(Complaint complaint){
         LocalDate dateLogged = LocalDate.parse(complaint.getDateLogged());
@@ -111,9 +100,6 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
 
         // Combines the inputted street, house number and city into one address field.
         addressCreator(complaint);
-
-        // Checks the role of the user and set the complaint's handler name accordingly.
-//        setHandler();
 
         // Calculates the due dates based on the original date the complaint was logged.
         calculateDates(complaint);

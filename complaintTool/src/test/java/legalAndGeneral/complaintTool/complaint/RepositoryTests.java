@@ -1,7 +1,6 @@
 package legalAndGeneral.complaintTool.complaint;
 
 import legalAndGeneral.complaintTool.complaints.Complaint;
-import legalAndGeneral.complaintTool.complaints.ComplaintCreatorListImpl;
 import legalAndGeneral.complaintTool.complaints.ComplaintProcessor;
 import legalAndGeneral.complaintTool.complaints.ComplaintService;
 import org.junit.jupiter.api.BeforeEach;
@@ -9,7 +8,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
@@ -99,7 +97,7 @@ public class RepositoryTests {
     public void shouldSubmitNewComplaintToDatabase() throws Exception {
         // Given a new complaint is submitted...
         complaintProcessor.processComplaint(new Complaint(4L, "Milla Donovan", "Matthew Murdock", "16665-ABP-001", "Jessica Jones",
-                "12/04/2023 15:45:54", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "", "", "Brownstone",
+                "2023-04-12", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "", "", "Brownstone",
                 "66", "Hell's Kitchen NYC", "DD18 BJM", "66 Brownstone, Hell's Kitchen NYC", "07456893457", "Telephone",
                 true, false, false, false, true,
                 "My boyfriend's girlfriends keep getting murdered.", "", true));
