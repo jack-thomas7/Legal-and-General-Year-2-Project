@@ -41,10 +41,6 @@ public class Complaint {
     private Boolean isOpen;
 
     public Complaint(){
-        this(0L, "", "", "", "", "", "", "", "", LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")), "", "", "", "", "", "", "", "", false, false, false, false, false, "", "", true);
-    }
-
-    static public String addDays(Integer days) {
-        return LocalDateTime.now().plusDays(days).format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
+        this(0L, "", "", "", "", "", "", "", "", LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")), "Unresolved.", "", "", "", "", "", "", "", false, false, false, false, false, "", "", true);
     }
 }

@@ -1,16 +1,10 @@
 package legalAndGeneral.complaintTool.complaints;
 
-import static javax.swing.JOptionPane.showMessageDialog;
-
 import jakarta.servlet.http.HttpServletRequest;
-import legalAndGeneral.complaintTool.Security.SecurityConfig;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -84,6 +78,14 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
         }
     }
 
+    // Calculates the due dates based on the original date the complaint was logged.
+    public void calculateDates(Complaint complaint){
+        LocalDate dateLogged = LocalDate.parse(complaint.getDateLogged());
+        complaint.setFiveDayDue(dateLogged.plusDays(5).toString());
+        complaint.setFourWeekDue(dateLogged.plusDays(28).toString());
+        complaint.setEightWeekDue(dateLogged.plusDays(56).toString());
+    }
+
     public List<Complaint> getComplaints(){
         return complaintRepository.getComplaints();
     }
@@ -112,6 +114,9 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
 
         // Checks the role of the user and set the complaint's handler name accordingly.
 //        setHandler();
+
+        // Calculates the due dates based on the original date the complaint was logged.
+        calculateDates(complaint);
 
         complaintRepository.submitComplaint(complaint);
     }
