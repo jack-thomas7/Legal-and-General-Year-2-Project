@@ -59,6 +59,7 @@ function occupyDetailTable(){
     let cityInput = document.getElementById("cityInput").value;
     let postcodeInput = document.getElementById("postcodeInput").value;
     let telephoneNumberInput = document.getElementById("telephoneNumberInput").value;
+    let dateLoggedInput = document.getElementById("dateLoggedInput").value;
     let methodLoggedInput = document.getElementById("methodLoggedInput").value;
     let FCA_CommentInput = document.getElementById("FCA_CommentInput").value;
     let additionalCommentsInput = document.getElementById("additionalCommentsInput").value;
@@ -77,6 +78,7 @@ function occupyDetailTable(){
     let confirmCity = document.getElementById("confirmCity");
     let confirmPostcode = document.getElementById("confirmPostcode");
     let confirmTelephoneNumber = document.getElementById("confirmTelephoneNumber");
+    let confirmDateLogged = document.getElementById("confirmDateLogged");
     let confirmMethodLogged = document.getElementById("confirmMethodLogged");
     let confirmFCAReason = document.getElementById("confirmFCAReason");
     let confirmFCA_Comment = document.getElementById("confirmFCA_Comment");
@@ -92,6 +94,7 @@ function occupyDetailTable(){
     confirmCity.innerText = cityInput;
     confirmPostcode.innerText = postcodeInput;
     confirmTelephoneNumber.innerText = telephoneNumberInput;
+    confirmDateLogged.innerText = dateLoggedInput;
     confirmMethodLogged.innerText = methodLoggedInput;
     confirmFCA_Comment.innerText = FCA_CommentInput;
     confirmComments.innerText = additionalCommentsInput;
@@ -148,16 +151,26 @@ function complaintValidator() {
     // Ensures that the user selects an FCA Reason.
     if (document.complaintForm.distress.checked == false && document.complaintForm.inconvenience.checked  == false && document.complaintForm.financialLoss.checked  == false && document.complaintForm.dissatisfaction.checked  == false){
         alert("Please select an FCA reason!");
-        return false;
+        continueToPage = false;
     }else{
-        continueToPage = true; // If validation of FCA Reasons and Method Logged is okay, the user can continue.
+        continueToPage = true; // If validation is passed, the user can continue.
     }
 
     // Ensures that the user selects the method the complaint was logged.
     if (document.complaintForm.methodLogged.selectedIndex == 0){
-        alert("Please select the method that the complaint was logged!");
-        return false;
+        alert("Please select the method the complaint was logged!");
+        continueToPage = false;
     }else{
-        continueToPage = true; // If validation of FCA Reasons and Method Logged is okay, the user can continue.
+        continueToPage = true; // If validation is passed, the user can continue.
+    }
+
+    // Ensures that the user selects the date the complaint was logged and that it is in the past.
+    var today = new Date();
+    var inputDate = new Date(document.complaintForm.dateLogged.value);
+    if (document.complaintForm.dateLogged.value == "" || inputDate > today){
+        alert("Please select the date the complaint was logged (must be in the past)!");
+        continueToPage = false;
+    }else{
+        continueToPage = true; // If validation is passed, the user can continue.
     }
 }

@@ -2,15 +2,9 @@ package legalAndGeneral.complaintTool.complaint;
 
 import legalAndGeneral.complaintTool.complaints.*;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-
-import static legalAndGeneral.complaintTool.complaints.Complaint.addDays;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @SpringBootTest
@@ -70,7 +64,7 @@ public class GenerateComplaintTest {
         // When we check the policy holder input...
         complaintCreator.setEmptyPolicyHolder(newComplaint);
 
-        // Then the policy holder should automatically be set to the complainant's name.
+        // Then the policy holder should automatically be set to the complainant"s name.
         assertEquals(newComplaint.getPolicyHolder(), newComplaint.getComplainantName());
     }
 
@@ -93,18 +87,25 @@ public class GenerateComplaintTest {
         assertEquals(newComplaint.getAdditionalComments(), "N/A");
     }
 
-    @ParameterizedTest
-    @ValueSource(ints = {1, 7, 14, 31, 66, 100})
-    public void shouldAddCorrectNumberOfDays(Integer days) throws Exception{
+    @Test
+    public void shouldCalculateDates() throws Exception{
 
-        // Given the current date time is captured...
-        String dateNow = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
+        ComplaintCreatorListImpl complaintCreator = new ComplaintCreatorListImpl();
 
-        // When we use the addDays method to capture the date x days from now...
-        String newDate = addDays(days);
+        // Given a new complaint was logged on 2023/04/12...
+        Complaint newComplaint = new Complaint(1L, "Matthew Murdock", "Matthew Murdock", "16665-ABP-001", "Franklin Nelson",
+                "2023-04-12","", "", "", "2023/04/16 10:34", "Unresolved.", "Brownstone", "66",
+                "Hell\'s Kitchen NYC", "DD18 BJM", "66 Brownstone, Hell\'s Kitchen NYC", "07456893457", "Telephone",
+                false, true, false, false, true,
+                "You\'d think accessibility for the blind would be a bare minimum these days.",
+                "Kingpin blew my house up.", false);
 
-        // Then the new date should equal the date x days from now...
-        assertEquals(newDate, LocalDateTime.now().plusDays(days).format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")));
+        // When the complaint's due dates are calculated...
+        complaintCreator.calculateDates(newComplaint);
+
+        assertEquals("2023-04-17", newComplaint.getFiveDayDue()); // Then the 5-Day Due Date should be 5 days later...
+        assertEquals("2023-05-10", newComplaint.getFourWeekDue()); // And the 4-Week Due Date should be 4 weeks later...
+        assertEquals("2023-06-07", newComplaint.getEightWeekDue()); // And the 8-Week Due Date should be 8 weeks later.
     }
 
     @Test

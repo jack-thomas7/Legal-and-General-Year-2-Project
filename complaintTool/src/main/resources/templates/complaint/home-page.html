@@ -97,6 +97,10 @@
             <h1>Complaint Details</h1>
             <br>
 
+            <label class="form-label" th:for="*{dateLogged}">Date Logged:</label>
+            <input id="dateLoggedInput" class="form-control" th:field="*{dateLogged}" type="date">
+            <br>
+
             <label class="form-label" th:for="*{methodLogged}">Method Logged:</label>
             <select id="methodLoggedInput" name="methodLogged" class="form-control" th:field="*{methodLogged}">
                 <option value="- Select Method -">- Select Method -</option>
@@ -202,6 +206,10 @@
                 <th>Telephone Number</th>
                 <td id="confirmTelephoneNumber"></td>
             </tr>
+                <tr>
+                    <th>Date Logged</th>
+                    <td id="confirmDateLogged"></td>
+                </tr>
             <tr>
                 <th>Method Logged</th>
                 <td id="confirmMethodLogged"></td>

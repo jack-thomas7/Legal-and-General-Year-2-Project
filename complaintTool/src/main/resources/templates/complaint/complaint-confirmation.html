@@ -29,7 +29,7 @@
         <br>
 
         <h6>Complaint reference number: <span style="font-weight: bold" th:text="${complaint.complaintReference}"></span></h6>
-        <h6>Date submitted: <span style="font-weight: bold" th:text="${complaint.dateLogged}"></span></h6>
+        <h6>Date submitted: <span style="font-weight: bold" th:text="${complaint.dateSubmitted}"></span></h6>
         <br>
 
         <h4>Complaint details:</h4>
@@ -61,6 +61,10 @@
             <tr>
                 <th>Telephone Number</th>
                 <td th:text="${complaint.telephoneNumber}"></td>
+            </tr>
+            <tr>
+                <th>Date Logged</th>
+                <td th:text="${complaint.dateLogged}"></td>
             </tr>
             <tr>
                 <th>Method Logged</th>
