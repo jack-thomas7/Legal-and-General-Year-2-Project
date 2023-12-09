@@ -174,5 +174,12 @@ public class ComplaintController {
         return modelAndView;
     }
 
+    // Closes/Opens a complaint when the button on the complaint details page is clicked.
+    @GetMapping("complaints/close/{reference}")
+    public ModelAndView closeComplaint(@PathVariable Long reference){
+        complaintService.closeComplaint(reference);
 
+        ModelAndView modelAndView = new ModelAndView("redirect:/complaints/{reference}");
+        return modelAndView;
+    }
 }

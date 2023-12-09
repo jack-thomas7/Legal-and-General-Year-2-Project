@@ -4,6 +4,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Repository
@@ -106,5 +108,21 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
         String sql2 = "delete from complaints where complaintReference = ?";
         jdbc.update(sql1, reference);
         jdbc.update(sql2, reference);
+    }
+
+    // Closes complaint if it is open and vice versa.
+    public void closeComplaint(Long reference){
+        String currentDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")); // Captures current date.
+        String sqlClose = "UPDATE complaints SET isOpen = false WHERE complaintReference = ?"; // Sets isOpen false.
+        String sqlResolve = "UPDATE complaints SET dateResolved = ? WHERE complaintReference = ?"; // Sets dateResolved to the current date.
+        String sqlOpen = "UPDATE complaints SET isOpen = true WHERE complaintReference = ?"; // Sets isOpen true.
+        String sqlUnresolved = "UPDATE complaints SET dateResolved = 'Unresolved.' WHERE complaintReference = ?"; // Marks dateResolved as unresolved.
+        if(getComplaint(reference).getIsOpen()){
+            jdbc.update(sqlClose, reference);
+            jdbc.update(sqlResolve, currentDate, reference);
+        }else{
+            jdbc.update(sqlOpen, reference);
+            jdbc.update(sqlUnresolved, reference);
+        }
     }
 }
