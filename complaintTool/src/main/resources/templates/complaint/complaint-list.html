@@ -9,6 +9,8 @@
 
 <div th:replace="~{fragments/headerFooterFragments :: doubleHeader}"></div>
 
+<div class="container">
+
 <th:block th:if="${regTableShow == true && nonRegTableShow == true}">
     <h1>All Complaints</h1>
 </th:block>
@@ -21,6 +23,8 @@
 <th:block th:if="${nonRegTableShow == true}">
     <div th:replace="~{fragments/complaint-details-tables :: non-regulatory-complaints-table}"></div>
 </th:block>
+
+</div>
 
 <div th:replace="~{fragments/headerFooterFragments :: footer}"></div>
 
