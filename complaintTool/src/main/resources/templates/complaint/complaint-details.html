@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html"
+      xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <link rel="icon" type="image/png" href="/images/legalAndGeneralFavicon.png" sizes="192x192">
@@ -11,9 +12,9 @@
 <div class="container">
 <h1>Complaint Details</h1>
 <br>
-<div style="float: right;">
+<div style="float: right;" sec:authorize="hasAnyRole('Admin', 'AssessorT2')">
 <!--Closes/Opens a complaint when clicked.-->
-<a id="closeButton" class="btn btn-primary" th:href="@{/complaints/close/{reference} (reference=${complaint.complaintReference})}"></a>
+<a class="btn btn-primary" th:href="@{/complaints/close/{reference} (reference=${complaint.complaintReference})}">Close/Open</a>
 </div>
     <!--Table displays the customer's complaint details.-->
 <h2 th:text="${complaint.complainantName}"></h2>
@@ -26,7 +27,7 @@
     </tr>
     <tr>
         <th>Open?</th>
-        <td id="openStatus" th:text="${complaint.isOpen}"></td>
+        <td th:text="${complaint.isOpen}"></td>
     </tr>
     <tr>
         <th>Regulatory?</th>
@@ -106,8 +107,6 @@
 <br>
 <a class="btn btn-primary" href="/complaints">Back</a>
 
-
-<script src="http://localhost:8080/js/complaintDetails.js" onload="closeButton()" ></script>
 <script th:src="${updateButton}"></script>
 <script th:src="${deleteButton}"></script>
 
