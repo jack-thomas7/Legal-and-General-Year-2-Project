@@ -2,6 +2,7 @@
 <html lang="en" xmlns="http://www.w3.org/1999/html" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/images/legalAndGeneralFavicon.png" sizes="192x192">
     <title>L&G | Home</title>
 
     <style>
@@ -20,11 +21,12 @@
         }
     </style>
 </head>
-<body class="container">
+<body>
 
-<div class="container">
+
 <div th:replace="fragments/headerFooterFragments :: doubleHeader"></div>
 
+<div class="container">
 <br>
 <div class="progress">
     <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar"></div>
@@ -93,6 +95,10 @@
         <!--Section 2 of the form.-->
         <div id="complaintDetails">
             <h1>Complaint Details</h1>
+            <br>
+
+            <label class="form-label" th:for="*{dateLogged}">Date Logged:</label>
+            <input id="dateLoggedInput" class="form-control" th:field="*{dateLogged}" type="date">
             <br>
 
             <label class="form-label" th:for="*{methodLogged}">Method Logged:</label>
@@ -200,6 +206,10 @@
                 <th>Telephone Number</th>
                 <td id="confirmTelephoneNumber"></td>
             </tr>
+                <tr>
+                    <th>Date Logged</th>
+                    <td id="confirmDateLogged"></td>
+                </tr>
             <tr>
                 <th>Method Logged</th>
                 <td id="confirmMethodLogged"></td>
@@ -225,10 +235,11 @@
 
 
 </form>
+</div>
 
 <div th:replace="fragments/headerFooterFragments :: footer"></div>
 
-</div>
+
 <script src="js/complaintForm.js"></script>
 
 </body>

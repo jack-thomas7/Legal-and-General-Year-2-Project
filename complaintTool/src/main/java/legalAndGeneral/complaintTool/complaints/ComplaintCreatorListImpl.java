@@ -1,10 +1,10 @@
 package legalAndGeneral.complaintTool.complaints;
 
-import static javax.swing.JOptionPane.showMessageDialog;
-
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -67,6 +67,14 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
         complaint.setComplainantAddress(complaint.getHouseNumber() + " " + complaint.getStreet() + ", " + complaint.getCity());
     }
 
+    // Calculates the due dates based on the original date the complaint was logged.
+    public void calculateDates(Complaint complaint){
+        LocalDate dateLogged = LocalDate.parse(complaint.getDateLogged());
+        complaint.setFiveDayDue(dateLogged.plusDays(5).toString());
+        complaint.setFourWeekDue(dateLogged.plusDays(28).toString());
+        complaint.setEightWeekDue(dateLogged.plusDays(56).toString());
+    }
+
     public List<Complaint> getComplaints(){
         return complaintRepository.getComplaints();
     }
@@ -92,6 +100,9 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
 
         // Combines the inputted street, house number and city into one address field.
         addressCreator(complaint);
+
+        // Calculates the due dates based on the original date the complaint was logged.
+        calculateDates(complaint);
 
         complaintRepository.submitComplaint(complaint);
     }
