@@ -110,11 +110,21 @@ public class dateRegSorter {
                 // Then it will remove it from the unsorted list, so it won't be found again.
                 // This will be repeated until the unsorted list is empty.
                 for(int j=0; j < unDateSortedList.size(); j++) {
-                    int highestNumber = 0;
+                    int highestNumber = -1;
+                    Date date = null;
+                    Date highestDate = null;
                     for (int i=0; i < unDateSortedList.size(); i++) {
                         // Get the date at the current index and the highest date found so far (starting 0)
-                        Date date = dateFormatter.parse(unDateSortedList.get(i).getDateLogged());
-                        Date highestDate = dateFormatter.parse(unDateSortedList.get(highestNumber).getDateLogged());
+
+                        // Skip the null values in the list
+                        if(highestDate == null && unDateSortedList.get(i) != null){
+                            highestNumber = i;
+                            highestDate = dateFormatter.parse(unDateSortedList.get(highestNumber).getDateLogged());
+                            date = dateFormatter.parse(unDateSortedList.get(i).getDateLogged());
+                        } else if(unDateSortedList.get(i) != null){
+                            date = dateFormatter.parse(unDateSortedList.get(i).getDateLogged());
+                        }
+                        
                         // Compare it to the current highest, function returns 1 if it's higher, 0 if equal and -1 if lower.
                         if (unDateSortedList.get(i) != null) {
                             // Higher
@@ -123,9 +133,10 @@ public class dateRegSorter {
                             }
                         }
                     }
+
                     // Add to the sorted list, and remove from the unsorted
                     sortedList.add(unDateSortedList.get(highestNumber));
-                    unDateSortedList.remove(highestNumber);
+                    unDateSortedList.set(highestNumber, null);
                 }
                 // Adds the final remaining (most recent) complaint to the sorted list.
                 for (int x=0; x < unDateSortedList.size(); x++){
