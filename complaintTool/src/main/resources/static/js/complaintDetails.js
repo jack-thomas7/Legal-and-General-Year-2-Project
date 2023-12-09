@@ -1,8 +1,12 @@
 function closeButton(){
     let button = document.getElementById("closeButton");
-    let status = document.getElementById("status").value;
+    let openStatus = document.getElementById("openStatus").value;
 
-    if(status == 'false'){
-        button.innerHTML = "Open Complaint";
+    console.log(openStatus);
+
+    if(openStatus == "true"){
+        button.innerText = "Close 🔴";
+    }else{
+        button.innerText = "Open 🟢";
     }
 }

@@ -5,14 +5,19 @@
     <link rel="icon" type="image/png" href="/images/legalAndGeneralFavicon.png" sizes="192x192">
     <title>L&G | Complaint Details</title>
 </head>
-<body onload="return closeButton()">
+<body>
 
 <div th:replace="fragments/headerFooterFragments :: doubleHeader"></div>
 <div class="container">
 <h1>Complaint Details</h1>
 <br>
-<!--Table displays the customer's complaint details.-->
+<div style="float: right;">
+<!--Closes/Opens a complaint when clicked.-->
+<a id="closeButton" class="btn btn-primary" th:href="@{/complaints/close/{reference} (reference=${complaint.complaintReference})}"></a>
+</div>
+    <!--Table displays the customer's complaint details.-->
 <h2 th:text="${complaint.complainantName}"></h2>
+
 <hr>
 <table id="details-table" class="table table-bordered">
     <tr>
@@ -20,8 +25,8 @@
         <td id="complaint-id" th:text="${complaint.complaintReference}"></td>
     </tr>
     <tr>
-        <th>Open Status?</th>
-        <td id="status" th:text="${complaint.isOpen}"></td>
+        <th>Open?</th>
+        <td id="openStatus" th:text="${complaint.isOpen}"></td>
     </tr>
     <tr>
         <th>Regulatory?</th>
@@ -98,15 +103,11 @@
     <input type="submit" class="btn btn-primary" value="Delete"></input>
 </form>
 
-<!--Closes/Opens a complaint when clicked.-->
 <br>
-<a id="closeButton" class="btn btn-primary" th:href="@{/complaints/close/{reference} (reference=${complaint.complaintReference})}">Close Complaint</a>
-<br><br>
-
 <a class="btn btn-primary" href="/complaints">Back</a>
 
 
-<script src="http://localhost:8080/js/complaintDetails.js"></script>
+<script src="http://localhost:8080/js/complaintDetails.js" onload="closeButton()" ></script>
 <script th:src="${updateButton}"></script>
 <script th:src="${deleteButton}"></script>
 
