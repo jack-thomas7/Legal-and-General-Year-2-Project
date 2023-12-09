@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<!--Fragment for the regulatory table-->
+<div th:fragment="regulatory-complaints-table">
+<!--    Will provide a link to the regulatory complaints only page if both tables are shown-->
+    <th:block th:if="${regTableShow == true && nonRegTableShow == true}">
+       <h1><a href="/complaints/regulatory">Regulatory Complaints</a></h1>
+    </th:block>
+    <th:block th:if="${regTableShow == true && nonRegTableShow == null}">
+        <h1>Regulatory Complaints</h1>
+    </th:block>
+<br>
+<!--Table shows a summary of the regulatory complaints.-->
+<table class="table table-bordered">
+    <thead>
+    <td>Reference Number</td>
+    <td>Complainant Name</td>
+    <td>Open Status</td>
+    <td>Date Logged</td>
+    </thead>
+    <tbody>
+    <tr th:each="regComplaint : ${regComplaints}">
+        <td th:text="${regComplaint.complaintReference}"></td>
+        <td><a th:href="@{/complaints/{reference} (reference=${regComplaint.complaintReference})}" th:text="${regComplaint.complainantName}"/></td>
+        <td th:text="${regComplaint.isOpen}"></td>
+        <td th:text="${regComplaint.dateLogged}"></td>
+    </tbody>
+</table>
+</div>
+
+<!--Fragment for the non-regulatory table-->
+<div th:fragment="non-regulatory-complaints-table">
+
+    <th:block th:if="${regTableShow == true && nonRegTableShow == true}">
+        <h1><a href="/complaints/nonRegulatory">Non-Regulatory Complaints</a></h1>
+    </th:block>
+    <th:block th:if="${nonRegTableShow == true && regTableShow == null}">
+        <h1>Non-Regulatory Complaints</h1>
+    </th:block>
+<br>
+<!--Table shows a summary of the non-regulatory complaints.-->
+<table class="table table-bordered">
+    <thead>
+    <td>Reference Number</td>
+    <td>Complainant Name</td>
+    <td>Open Status</td>
+    <td>Date Logged</td>
+    </thead>
+    <tbody>
+    <tr th:each="nonRegComplaint : ${nonRegComplaints}">
+        <td th:text="${nonRegComplaint.complaintReference}"></td>
+        <td><a th:href="@{/complaints/{reference} (reference=${nonRegComplaint.complaintReference})}" th:text="${nonRegComplaint.complainantName}"/></td>
+        <td th:text="${nonRegComplaint.isOpen}"></td>
+        <td th:text="${nonRegComplaint.dateLogged}"></td>
+    </tbody>
+</table>
+</div>
+
+</body>
+</html>

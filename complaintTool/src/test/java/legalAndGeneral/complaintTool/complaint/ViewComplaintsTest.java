@@ -33,7 +33,7 @@ public class ViewComplaintsTest {
     private ComplaintProcessor complaintProcessor;
 
     @Test
-    @WithMockUser(username = "admin", roles = "Admin")
+    @WithMockUser(username = "Admin", password = "password", roles = "Admin")
     public void shouldGetOneComplaintWithSampleData() throws Exception{
         // Sample complaint.
         Complaint complaint = new Complaint(1L, "Matthew Murdock", "Matthew Murdock", "16665-ABP-001", "Franklin Nelson",
