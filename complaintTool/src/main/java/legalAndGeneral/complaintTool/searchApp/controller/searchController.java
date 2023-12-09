@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
-
+import legalAndGeneral.complaintTool.complaints.ComplaintService;
 import legalAndGeneral.complaintTool.complaints.Complaint;
 import legalAndGeneral.complaintTool.complaints.ComplaintCreatorListImpl;
 import legalAndGeneral.complaintTool.searchApp.searchForm;
@@ -21,7 +21,11 @@ import legalAndGeneral.complaintTool.searchApp.searchForm;
 @Controller
 public class searchController {
 
-    private ComplaintCreatorListImpl complaintCreator = new ComplaintCreatorListImpl();
+    private final ComplaintService complaintService;
+
+    public searchController(ComplaintService complaintService) {
+        this.complaintService = complaintService;
+    }
     @GetMapping("/search")
     public String showSearchForm(Model model) {
         model.addAttribute("searchForm", new searchForm());
@@ -34,7 +38,7 @@ public class searchController {
             return "search";
         }
 
-        List<Complaint> matchingComplaints = complaintCreator.getComplaints().stream()
+        List<Complaint> matchingComplaints = complaintService.getComplaints().stream()
                 .filter(complaint ->
                         (searchForm.getName() == null || complaint.getComplainantName().toLowerCase().contains(searchForm.getName().toLowerCase())) &&
                         (searchForm.getReference() == null || complaint.getComplaintReference().equals(searchForm.getReference())) &&

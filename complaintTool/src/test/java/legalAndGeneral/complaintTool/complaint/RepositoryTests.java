@@ -104,11 +104,11 @@ public class RepositoryTests {
                 true, false, false, false, true,
                 "My boyfriend's girlfriends keep getting murdered.", "", true));
 
-        // When there were 3 complaints in the database...
+        // When there were 6 complaints in the database...
         List<Complaint> complaints = complaintService.getComplaints();
 
-        // Then there should now be 4 complaints in the database...
-        assertTrue(complaints.size() == 4);
+        // Then there should now be 7 complaints in the database...
+        assertTrue(complaints.size() == 7);
 
         // And the new complainant's name should be displayed with a link to their details page.
         MvcResult result = mvc
@@ -117,7 +117,7 @@ public class RepositoryTests {
                 .andExpect(status().isOk())
                 .andReturn();
         String content = result.getResponse().getContentAsString();
-        assertTrue(content.contains("<td><a href=\"/complaints/4\">Milla Donovan</a></td>"));
+        assertTrue(content.contains("<td><a href=\"/complaints/7\">Milla Donovan</a></td>"));
     }
 
     @Test

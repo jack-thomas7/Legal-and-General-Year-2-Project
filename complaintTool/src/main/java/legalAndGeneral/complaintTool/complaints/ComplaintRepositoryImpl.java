@@ -125,4 +125,17 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
             jdbc.update(sqlUnresolved, reference);
         }
     }
+
+    public void updateComplaint(Complaint complaint) {
+        Complaint existingComplaint = getComplaint(complaint.getComplaintReference());
+
+        if (existingComplaint != null) {
+            existingComplaint.setComplainantName(complaint.getComplainantName());
+            existingComplaint.setPolicyHolder(complaint.getPolicyHolder());
+
+
+            // Save the updated complaint
+            submitComplaint(existingComplaint);
+        }
+    }
 }

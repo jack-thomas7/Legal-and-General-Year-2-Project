@@ -13,4 +13,5 @@ public interface ComplaintService {
     // void updateComplaint(Long id, Complaint complaint);
     void deleteComplaint(Long reference);
     void closeComplaint(Long reference);
+    void updateComplaint(Complaint complaint);
 }

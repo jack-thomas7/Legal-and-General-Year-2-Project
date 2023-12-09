@@ -19,7 +19,7 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
     public ComplaintCreatorListImpl(){
         complaints = new ArrayList<>();
         complaints.addAll( List.of(
-                new Complaint(1L, "Matthew Murdock", "Matthew Murdock", "16665-ABP-001", "Franklin Nelson", "12/04/2023 15:45:54",
+                new Complaint(1L, "Matt Murdock", "Matthew Murdock", "16665-ABP-001", "Franklin Nelson", "12/04/2023 15:45:54",
                         "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "16/04/2023 15:45:54", "29/07/2023 15:45:54", "Brownstone", "66",
                         "Hell\'s Kitchen NYC", "DD18 BJM", "66 Brownstone, Hell\"s Kitchen NYC", "07456893457", "Telephone",
                         false, true, false, false, true,
@@ -33,12 +33,12 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
                         "The heads of my company keep trying to get me to sign away my rights. I know something suspicious is afoot!",
                         "My fiance keeps running off.", true),
 
-                new Complaint(3L, "Melvin Potter", "Betsy Beatty", "34523-RGL-171", "Becky Blake", "31/10/2023 20:03:47",
-                        "05/11/2023 20:03:47", "31/11/2023 20:03:47", "31/12/2023 20:03:47", "22/10/2023 20:03:47", "", "Costume Shop", "150",
-                        "Hell\'s Kitchen NYC", "GL89 7EZ", "150 Costume Shop, Hell\'s Kitchen NYC", "07986475936", "Webchat",
-                        true, false, false, false, true,
-                        "I am being prosecuted for someone else\'s crimes!", "They all think I\'m still bad.", true)
-        ));
+                new Complaint(3L, "Melvin Potter", "Betsy Beatty", "34523-RGL-171", "Becky Blake",
+                        "31/10/2023 20:03:47", "05/11/2023 20:03:47", "31/11/2023 20:03:47", "31/12/2023 20:03:47", "31/12/2023 20:03:47", "", "Costume Shop",
+                        "150", "Hell's Kitchen NYC", "GL89 7EZ", "150 Costume Shop, Hell's Kitchen NYC", "07986475936", "Webchat", true, true, false, false, true,
+                        "I am being prosecuted for someone else's crimes!", "They all think I'm still bad.", true)
+
+                ));
     }
 
     // Marks a complaint as regulatory if non-regulatory box is left un-ticked.
@@ -125,5 +125,16 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
         complaintRepository.closeComplaint(reference);
     }
 
+    public void updateComplaint(Complaint complaint) {
+        // Find the existing complaint
+        Complaint existingComplaint = getComplaint(complaint.getComplaintReference());
 
+        if (existingComplaint != null) {
+            existingComplaint.setComplainantName(complaint.getComplainantName());
+            existingComplaint.setPolicyHolder(complaint.getPolicyHolder());
+
+            // Save the updated complaint
+            submitComplaint(existingComplaint);
+        }
+    }
 }
