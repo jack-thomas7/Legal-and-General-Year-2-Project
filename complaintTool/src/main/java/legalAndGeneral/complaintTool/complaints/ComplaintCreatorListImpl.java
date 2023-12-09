@@ -121,6 +121,10 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
         return complaintRepository.getHighestReference();
     }
 
+    public void closeComplaint(Long reference){
+        complaintRepository.closeComplaint(reference);
+    }
+
     public void updateComplaint(Complaint complaint) {
         // Find the existing complaint
         Complaint existingComplaint = getComplaint(complaint.getComplaintReference());

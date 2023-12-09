@@ -2,6 +2,7 @@ package legalAndGeneral.complaintTool.complaints;
 
 
 import com.structurizr.annotation.UsedByPerson;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,16 +27,13 @@ import org.springframework.security.core.context.SecurityContextHolder;
 @UsedByPerson(name = "Assessor | Tier 1", description = "Can use the form to submit a new complaint, can view existing complaints.",technology = "http(s)")
 public class ComplaintController {
     private ComplaintService complaintService;
-
     private ComplaintProcessor complaintProcessor;
     private dateRegSorter dateRegSorter;
 
-    // Variable stores complaint object to be used across methods.
+    // Variable stores newly submitted complaint object to be used across methods.
     private Complaint passedComplaint;
 
-    public ComplaintController(ComplaintService aComplaintService,
-                               ComplaintProcessor aComplaintProcessor,
-                               dateRegSorter aDateRegSorter){
+    public ComplaintController(ComplaintService aComplaintService, ComplaintProcessor aComplaintProcessor, dateRegSorter aDateRegSorter){
 
         this.complaintService = aComplaintService;
         this.complaintProcessor = aComplaintProcessor;
@@ -233,5 +231,12 @@ public class ComplaintController {
         return modelAndView;
     }
 
+    // Closes/Opens a complaint when the button on the complaint details page is clicked.
+    @GetMapping("complaints/close/{reference}")
+    public ModelAndView closeComplaint(@PathVariable Long reference){
+        complaintService.closeComplaint(reference);
 
+        ModelAndView modelAndView = new ModelAndView("redirect:/complaints/{reference}");
+        return modelAndView;
+    }
 }

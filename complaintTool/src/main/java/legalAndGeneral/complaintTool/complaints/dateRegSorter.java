@@ -102,7 +102,7 @@ public class dateRegSorter {
         List<Complaint> sortedList = new ArrayList<>();
 
         // Used to turn the string into a date object for comparison.
-        SimpleDateFormat dateFormatter = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
+        SimpleDateFormat dateFormatter = new SimpleDateFormat("yyyy-MM-dd");
 
         // Needs to be in try catch block as the parse method can throw an exception.
             try {
