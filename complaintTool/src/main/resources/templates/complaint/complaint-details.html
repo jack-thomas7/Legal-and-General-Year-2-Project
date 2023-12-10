@@ -12,11 +12,20 @@
 <div class="container">
 <h1>Complaint Details</h1>
 <br>
+
+<!--Div contains link and close complaint buttons. Only available to Admin & AssessorT2.-->
 <div style="float: right;" sec:authorize="hasAnyRole('Admin', 'AssessorT2')">
 <!--Closes/Opens a complaint when clicked.-->
 <a class="btn btn-primary" th:href="@{/complaints/close/{reference} (reference=${complaint.complaintReference})}">Close/Open</a>
+<!--Links complaints based on inputted reference number.-->
+<a class="btn btn-primary" onclick="return showLinkInput()">🔗</a>
+<span id="linkInputs" style="display: none;">
+<input style="width:40%; border: none; border-bottom: 2px solid royalblue;" placeholder="Reference Number" type="number">
+<button class="btn btn-success btn-sm" type="submit">Link</button>
+</span>
 </div>
-    <!--Table displays the customer's complaint details.-->
+
+<!--Table displays the customer's complaint details.-->
 <h2 th:text="${complaint.complainantName}"></h2>
 
 <hr>
@@ -107,6 +116,7 @@
 <br>
 <a class="btn btn-primary" href="/complaints">Back</a>
 
+<script src="http://localhost:8080/js/complaintDetails.js"></script>
 <script th:src="${updateButton}"></script>
 <script th:src="${deleteButton}"></script>
 
