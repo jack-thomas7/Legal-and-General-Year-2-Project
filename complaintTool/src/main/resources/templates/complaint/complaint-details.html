@@ -13,20 +13,20 @@
 <h1>Complaint Details</h1>
 <br>
 
-<!--Div contains link and close complaint buttons. Only available to Admin & AssessorT2.-->
-<div style="float: right;" sec:authorize="hasAnyRole('Admin', 'AssessorT2')">
-<!--Closes/Opens a complaint when clicked.-->
-<a class="btn btn-primary" th:href="@{/complaints/close/{reference} (reference=${complaint.complaintReference})}">Close/Open</a>
-<!--Links complaints based on inputted reference number.-->
-<a class="btn btn-primary" onclick="return showLinkInput()">🔗</a>
-<span id="linkInputs" style="display: none;">
-<input style="width:40%; border: none; border-bottom: 2px solid royalblue;" placeholder="Reference Number" type="number">
-<button class="btn btn-success btn-sm" type="submit">Link</button>
-</span>
-</div>
+    <!--Div contains link and close complaint buttons. Only available to Admin & AssessorT2.-->
+    <div style="float: right;" sec:authorize="hasAnyRole('Admin', 'AssessorT2')">
+        <!--Closes/Opens a complaint when clicked.-->
+        <a class="btn btn-primary" th:href="@{/complaints/close/{reference} (reference=${complaint.complaintReference})}">Close/Open</a>
+        <!--Links complaints based on inputted reference number.-->
+        <a class="btn btn-primary" onclick="return showLinkInput()">🔗</a>
+        <form th:action="@{/complaints/link/{referenceInput}/{policyNumber} (referenceInput= 0, policyNumber=${complaint.policyNumber})}" th:method="post" id="linkInputs" style="display: none;">
+            <input th:value="*{referenceInput}" style="width:40%; border: none; border-bottom: 2px solid royalblue;" placeholder="Reference Number" type="number">
+            <button class="btn btn-success btn-sm" type="submit">Link</button>
+        </form>
+    </div>
 
-<!--Table displays the customer's complaint details.-->
-<h2 th:text="${complaint.complainantName}"></h2>
+    <!--Table displays the customer's complaint details.-->
+    <h2 th:text="${complaint.complainantName}"></h2>
 
 <hr>
 <table id="details-table" class="table table-bordered">

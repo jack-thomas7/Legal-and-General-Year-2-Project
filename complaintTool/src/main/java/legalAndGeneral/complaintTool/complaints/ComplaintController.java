@@ -101,7 +101,10 @@ public class ComplaintController {
 
     // Displays the details of a specific complaint based on the reference number in the URL.
     @GetMapping("/complaints/{reference}")
-    public ModelAndView getComplaint(@PathVariable Long reference){
+    public ModelAndView getComplaint(@PathVariable Long reference, Model model){
+        // Used to store the user input for complaint linking.
+        model.addAttribute("referenceInput");
+
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 
         ModelAndView modelAndView = new ModelAndView("complaint/complaint-details");
@@ -237,6 +240,16 @@ public class ComplaintController {
         complaintService.closeComplaint(reference);
 
         ModelAndView modelAndView = new ModelAndView("redirect:/complaints/{reference}");
+        return modelAndView;
+    }
+
+    // Links two complaints by setting their policy numbers as the same string.
+    @PostMapping("/complaints/link/{referenceInput}/{policyNumber}")
+    public ModelAndView linkComplaints(@PathVariable Long referenceInput, @PathVariable String policyNumber) {
+        complaintService.linkComplaints(referenceInput, policyNumber);
+
+        // Redirects user to the complaints page.
+        ModelAndView modelAndView = new ModelAndView("redirect:complaints");
         return modelAndView;
     }
 }
