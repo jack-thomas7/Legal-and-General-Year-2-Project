@@ -1,6 +1,6 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version '3.1.5'
+	id 'org.springframework.boot' version '3.0.6'
 	id 'io.spring.dependency-management' version '1.1.3'
 }
 
@@ -25,11 +25,28 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
 	implementation 'org.springframework.boot:spring-boot-starter-web'
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
-	implementation 'org.springframework.boot:spring-boot-starter-mail'
+	implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+	//from https://mariadb.com/kb/en/java-connector-using-gradle/
+	implementation 'org.mariadb.jdbc:mariadb-java-client:2.1.2'
+	implementation 'com.h2database:h2'
+
 	compileOnly 'org.projectlombok:lombok'
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 	annotationProcessor 'org.projectlombok:lombok'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+	testImplementation 'org.springframework.security:spring-security-test'
+	implementation 'org.thymeleaf.extras:thymeleaf-extras-springsecurity6'
+
+	// For Structurizr
+	testImplementation 'com.structurizr:structurizr-core:1.20.0'
+	testImplementation 'com.structurizr:structurizr-client:1.20.0'
+	testImplementation 'com.structurizr:structurizr-spring:1.3.5'
+	implementation 'com.structurizr:structurizr-annotations:1.3.5'
+
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
 }
 
 tasks.named('bootBuildImage') {
@@ -39,3 +56,6 @@ tasks.named('bootBuildImage') {
 tasks.named('test') {
 	useJUnitPlatform()
 }
+
+
+

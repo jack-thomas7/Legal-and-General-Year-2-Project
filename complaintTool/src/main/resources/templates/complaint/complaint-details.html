@@ -1,25 +1,33 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html"
+      xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/images/legalAndGeneralFavicon.png" sizes="192x192">
     <title>L&G | Complaint Details</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
 </head>
-<body class="container">
+<body>
 
+<div th:replace="fragments/headerFooterFragments :: doubleHeader"></div>
+<div class="container">
 <h1>Complaint Details</h1>
 <br>
-<!--Table displays the customer's complaint details.-->
+<div style="float: right;" sec:authorize="hasAnyRole('Admin', 'AssessorT2')">
+<!--Closes/Opens a complaint when clicked.-->
+<a class="btn btn-primary" th:href="@{/complaints/close/{reference} (reference=${complaint.complaintReference})}">Close/Open</a>
+</div>
+    <!--Table displays the customer's complaint details.-->
 <h2 th:text="${complaint.complainantName}"></h2>
+
 <hr>
-<table class="table table-bordered">
+<table id="details-table" class="table table-bordered">
     <tr>
         <th>Reference Number</th>
-        <td th:text="${complaint.complaintReference}"></td>
+        <td id="complaint-id" th:text="${complaint.complaintReference}"></td>
     </tr>
     <tr>
-        <th>Open Status?</th>
-        <td th:text="${complaint.isOpen}"></td>
+        <!--These lines are next to each other for the sake of testing-->
+        <th>Open?</th><td th:text="${complaint.isOpen}"></td>
     </tr>
     <tr>
         <th>Regulatory?</th>
@@ -46,12 +54,20 @@
         <td th:text="${complaint.fiveDayDue}"></td>
     </tr>
     <tr>
-        <th>4-Week Acknowledgment Due Date</th>
+        <th>4-Week Holding Letter Due Date</th>
         <td th:text="${complaint.fourWeekDue}"></td>
     </tr>
     <tr>
-        <th>8-Week Acknowledgment Due Date</th>
+        <th>8-Week Holding Letter Due Date</th>
         <td th:text="${complaint.eightWeekDue}"></td>
+    </tr>
+    <tr>
+        <th>Date Submitted</th>
+        <td th:text="${complaint.dateSubmitted}"></td>
+    </tr>
+    <tr>
+        <!--These lines are next to each other for the sake of testing-->
+        <th>Date Resolved</th><td th:text="${complaint.dateResolved}"></td>
     </tr>
     <tr>
         <th>Complainant Address</th>
@@ -70,15 +86,32 @@
         <td th:text="${complaint.methodLogged}"></td>
     </tr>
     <tr>
-        <th>FCA Comments</th>
+        <th>FCA Comment</th>
         <td th:text="${complaint.FCA_Comment}"></td>
     </tr>
     <tr>
         <th>Additional Comments</th>
-        <td th:text="${complaint.comments}"></td>
+        <td th:text="${complaint.additionalComments}"></td>
     </tr>
 </table>
+<!--Delete button - will be deleted using JS if the user is not an admin
+ This is done instead of creating the button using JS as with update button
+ because JS is not capable of creating the CSRF token needed for POST requests-->
+<form id="delete-button" th:method="POST", th:action="@{/complaints/__${complaint.complaintReference}__/delete}">
+
+    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+
+    <input type="submit" class="btn btn-primary" value="Delete"></input>
+</form>
+
+<br>
 <a class="btn btn-primary" href="/complaints">Back</a>
+
+<script th:src="${updateButton}"></script>
+<script th:src="${deleteButton}"></script>
+
+</div>
+<div th:replace="fragments/headerFooterFragments :: footer"></div>
 
 </body>
 </html>

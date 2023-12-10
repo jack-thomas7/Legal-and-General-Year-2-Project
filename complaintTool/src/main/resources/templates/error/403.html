@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/images/legalAndGeneralFavicon.png" sizes="192x192">
+    <title>403 Error</title>
+</head>
+<body>403 Error - The request was forbidden
+<form th:action="@{/logout}" th:method="post">
+    <input type="submit" value="logout"/>
+    <input name="${_csrf.parameterName}"type="hidden"value="${_csrf.token}"/>
+</form>
+</body>
+</html>
