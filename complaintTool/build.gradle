@@ -29,7 +29,8 @@ dependencies {
 	//from https://mariadb.com/kb/en/java-connector-using-gradle/
 	implementation 'org.mariadb.jdbc:mariadb-java-client:2.1.2'
 	implementation 'com.h2database:h2'
-
+	implementation 'org.springframework.boot:spring-boot-starter-mail'
+	
 	compileOnly 'org.projectlombok:lombok'
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 	annotationProcessor 'org.projectlombok:lombok'
