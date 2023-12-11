@@ -55,8 +55,6 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // Carls code defo not copied
-
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
