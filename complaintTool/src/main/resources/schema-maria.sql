@@ -3,6 +3,7 @@ use complaintsystem;
 drop table if exists comments;
 drop table if exists user_authorities;
 drop view if exists user_roles;
+drop table if exists user_complaints;
 drop table if exists complaints;
 drop table if exists users;
 drop table if exists authorities;
@@ -39,6 +40,7 @@ create table if not exists complaints(
 create table if not exists users(
     username varchar(50) not null primary key,
     password varchar(500) not null,
+    realName varchar(50) not null,
     enabled boolean not null
 ) engine=InnoDB;
 
@@ -62,6 +64,13 @@ create table if not exists user_authorities(
     authorityID int(11),
     foreign key (username) references users(username),
     foreign key (authorityID) references authorities(authorityID)
+) engine=InnoDB;
+
+create table if not exists user_complaints(
+    username varchar(50),
+    complaintReference bigint,
+    foreign key (username) references users(username),
+    foreign key (complaintReference) references complaints(complaintReference)
 ) engine=InnoDB;
 
 -- Taken from Carl Jones' tutorial project. Shows the user's username and their authority.

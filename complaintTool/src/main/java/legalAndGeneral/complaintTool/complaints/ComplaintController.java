@@ -52,18 +52,31 @@ public class ComplaintController {
     // Displays table showing all complaints.
     @GetMapping("/complaints")
     public ModelAndView viewComplaint(){
-        ModelAndView modelAndView = new ModelAndView("/complaint/complaint-list");
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        ModelAndView modelAndView = new ModelAndView("/complaint/complaints");
 
-        // Get all complaints from the database.
-        List<Complaint> complaints = complaintService.getComplaints();
-        // Sort the list of complaints into two by regulatory status and then by date.
-        Map<String,List<Complaint>> sortedComplaints = dateRegSorter.sortBothLists(complaints);
+        if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Admin")) ||
+                auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT2")) ||
+                auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT1"))){
 
-        modelAndView.addObject("nonRegTableShow", true);
-        modelAndView.addObject("regTableShow", true);
-        modelAndView.addObject("regComplaints", sortedComplaints.get("regList"));
-        modelAndView.addObject("nonRegComplaints", sortedComplaints.get("nonRegList"));
+            // Get all complaints from the database.
+            List<Complaint> complaints = complaintService.getComplaints();
+            // Sort the list of complaints into two by regulatory status and then by date.
+            Map<String,List<Complaint>> sortedComplaints = dateRegSorter.sortBothLists(complaints);
 
+            modelAndView.addObject("nonRegTableShow", true);
+            modelAndView.addObject("regTableShow", true);
+            modelAndView.addObject("regComplaints", sortedComplaints.get("regList"));
+            modelAndView.addObject("nonRegComplaints", sortedComplaints.get("nonRegList"));
+
+            return modelAndView;
+
+        } else if (auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Customer"))){
+            modelAndView.addObject("customerTableShow", true);
+        }
+
+        // No one should reach this point so just in case redirect to 403 page.
+        ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/403");
         return modelAndView;
     }
 

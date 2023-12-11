@@ -63,9 +63,22 @@ values ('SMelvin Potter', 'Betsy Beatty', '34523-RGL-171', 'Becky Blake', '2023-
 
 -- Sample data for users table.
 delete from users;
-insert into users (username, password, enabled) values ('JacenSolo_9ABY', 'password', true);
-insert into users (username, password, enabled) values ('The_One_Below', 'password', true);
-insert into users (username, password, enabled) values ('GantoriStreen', 'password', true);
+
+insert into users (username, realName, password, enabled) values ('The_One_Below', 'Matthew Murdock', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('JacenSolo_9ABY', 'Heather Glenn', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('GantoriStreen', 'Melvin Potter', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+
+insert into users (username, realName, password, enabled) values ('NOTThe_One_Below', 'Matthew MurDER', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('NOTJacenSolo_9ABY', 'Heather Glenn', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('NOTGantoriStreen', 'SMelvin Potter', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+
+-- Sample data just for authority testing purposes.
+insert into users (username, realName, password, enabled) values ('Admin', 'Test Admin Name', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('AssessorT2', 'Test AssessorT2 Name', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('AssessorT1', 'Test AssessorT1 Name', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('Customer', 'Test Customer Name', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+
+
 
 -- Sample data for comments table (With customer comments if we add customer level of access in the future).
 delete from comments;
@@ -81,9 +94,26 @@ delete from authorities;
 insert into authorities (authorityName) values ('Admin');
 insert into authorities (authorityName) values ('AssessorT2');
 insert into authorities (authorityName) values ('AssessorT1');
+insert into authorities (authorityName) values ('Customer');
 
 -- Sample data for user_authorities table.
 delete from user_authorities;
-insert into user_authorities values ('The_One_Below', 1);
-insert into user_authorities values ('JacenSolo_9ABY', 2);
-insert into user_authorities values ('GantoriStreen', 3);
+insert into user_authorities values ('The_One_Below', 4);
+insert into user_authorities values ('JacenSolo_9ABY', 4);
+insert into user_authorities values ('GantoriStreen', 4);
+
+insert into user_authorities values ('Admin', 1);
+insert into user_authorities values ('AssessorT2', 2);
+insert into user_authorities values ('AssessorT1', 3);
+
+-- Sample data for user_complaints table.
+delete from user_complaints;
+insert into user_complaints values ('The_One_Below', 1);
+insert into user_complaints values ('JacenSolo_9ABY', 2);
+insert into user_complaints values ('GantoriStreen', 3);
+
+insert into user_complaints values ('NOTThe_One_Below', 4);
+insert into user_complaints values ('NOTJacenSolo_9ABY', 5);
+insert into user_complaints values ('NOTGantoriStreen', 6);
+
+insert into user_complaints values ('Customer', 1);
