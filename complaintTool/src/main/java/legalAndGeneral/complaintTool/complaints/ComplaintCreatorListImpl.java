@@ -147,6 +147,8 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
             existingComplaint.setDissatisfaction(complaint.getDissatisfaction());
             existingComplaint.setIsRegulatory(complaint.getIsRegulatory());
             existingComplaint.setFCA_Comment(complaint.getFCA_Comment());
+            existingComplaint.setAdditionalComments(complaint.getAdditionalComments());
+            existingComplaint.setIsOpen(complaint.getIsOpen());
             // Save the updated complaint
             complaintRepository.submitExistingComplaint(existingComplaint);
         }

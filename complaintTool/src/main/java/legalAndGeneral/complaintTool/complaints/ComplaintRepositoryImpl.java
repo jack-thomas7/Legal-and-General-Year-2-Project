@@ -130,6 +130,7 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
                 "dissatisfaction = ?, " +
                 "isRegulatory = ?, " +
                 "FCA_Comment = ?," +
+                "additionalComments = ?," +
                 "isOpen = ? " +
                 "WHERE complaintReference = ?";
         jdbc.update(
@@ -154,6 +155,7 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
                 existingComplaint.getDissatisfaction(),
                 existingComplaint.getIsRegulatory(),
                 existingComplaint.getFCA_Comment(),
+                existingComplaint.getAdditionalComments(),
                 existingComplaint.getIsOpen(),
                 existingComplaint.getComplaintReference()
         );
