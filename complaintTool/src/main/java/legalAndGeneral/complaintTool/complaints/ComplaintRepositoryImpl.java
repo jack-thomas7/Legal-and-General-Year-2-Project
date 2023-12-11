@@ -4,6 +4,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Repository
@@ -155,7 +157,7 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
                 existingComplaint.getDissatisfaction(),
                 existingComplaint.getIsRegulatory(),
                 existingComplaint.getFCA_Comment(),
-                existingComplaint.getAdditionalComments(),
+                "|" + LocalDate.now() + "| " + existingComplaint.getAdditionalComments(),
                 existingComplaint.getIsOpen(),
                 existingComplaint.getComplaintReference()
         );
