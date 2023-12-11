@@ -11,8 +11,8 @@
 <div th:replace="fragments/headerFooterFragments :: doubleHeader"></div>
 <div class="container">
 <h1>Complaint Details</h1>
+<span th:text="${errorAlert}" style="float: right; color: firebrick;"></span>
 <br>
-
     <!--Div contains link and close complaint buttons. Only available to Admin & AssessorT2.-->
     <div style="float: right;" sec:authorize="hasAnyRole('Admin', 'AssessorT2')">
         <!--Closes/Opens a complaint when clicked.-->

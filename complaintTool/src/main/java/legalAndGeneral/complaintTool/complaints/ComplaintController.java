@@ -33,6 +33,9 @@ public class ComplaintController {
     // Variable stores newly submitted complaint object to be used across methods.
     private Complaint passedComplaint;
 
+    // Stores the error message to be outputted under different conditions.
+    String errorAlert = "";
+
     public ComplaintController(ComplaintService aComplaintService, ComplaintProcessor aComplaintProcessor, dateRegSorter aDateRegSorter){
 
         this.complaintService = aComplaintService;
@@ -105,8 +108,14 @@ public class ComplaintController {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 
         ModelAndView modelAndView = new ModelAndView("complaint/complaint-details");
+
         // Use to store the input for linking complaints.
         model.addAttribute("referenceInput", 0L);
+
+        // Used to alert the user that their input was invalid.
+        model.addAttribute("errorAlert", errorAlert);
+        errorAlert = "";
+
         Complaint complaint = complaintService.getComplaint(reference);
 
         // If the complaint doesn't exist, redirect to the complaints list.
@@ -148,11 +157,25 @@ public class ComplaintController {
     // Links complaints by setting them to have the same policy number.
     @PostMapping("/complaints/{reference}")
     public ModelAndView linkComplaints(@PathVariable Long reference, Long referenceInput){
-        complaintService.linkComplaints(referenceInput, complaintService.getComplaint(reference).getPolicyNumber());
+        try{
+            // Will catch error if the reference does not exist.
+            complaintService.getComplaint(referenceInput);
 
-        // Redirects user to the details page of the complaint they just linked.
-        ModelAndView modelAndView = new ModelAndView("redirect:/complaints/" + referenceInput);
-        return modelAndView;
+            complaintService.linkComplaints(referenceInput, complaintService.getComplaint(reference).getPolicyNumber());
+
+            // Redirects user to the details page of the complaint they just linked.
+            ModelAndView modelAndView = new ModelAndView("redirect:/complaints/" + referenceInput);
+            return modelAndView;
+        }catch (Exception e){
+            if (referenceInput == null){
+                errorAlert = "Please input a reference number.";
+            }else {
+                errorAlert = "Reference number " + referenceInput + " does not exist!";
+            }
+            // Redirects user back to the details page they were on as link was unsuccessful.
+            ModelAndView modelAndView = new ModelAndView("redirect:/complaints/{reference}");
+            return modelAndView;
+        }
     }
 
     // Post to remove from the complaint object
@@ -251,11 +274,4 @@ public class ComplaintController {
         ModelAndView modelAndView = new ModelAndView("redirect:/complaints/{reference}");
         return modelAndView;
     }
-
-//    // Links two complaints by setting their policy numbers as the same string.
-//    @GetMapping("/complaints/link/{referenceInput}/{policyNumber}")
-//    public ModelAndView linkComplaints(@PathVariable Long referenceInput, @PathVariable String policyNumber) {
-//
-//
-//    }
 }
