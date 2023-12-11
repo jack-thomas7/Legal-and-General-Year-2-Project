@@ -2,6 +2,7 @@ package legalAndGeneral.complaintTool.complaints;
 
 
 import com.structurizr.annotation.UsedByPerson;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -25,16 +27,17 @@ import org.springframework.security.core.context.SecurityContextHolder;
 @UsedByPerson(name = "Assessor | Tier 1", description = "Can use the form to submit a new complaint, can view existing complaints.",technology = "http(s)")
 public class ComplaintController {
     private ComplaintService complaintService;
-
     private ComplaintProcessor complaintProcessor;
+    private dateRegSorter dateRegSorter;
 
-    // Variable stores complaint object to be used across methods.
+    // Variable stores newly submitted complaint object to be used across methods.
     private Complaint passedComplaint;
 
-    public ComplaintController(ComplaintService aComplaintService, ComplaintProcessor aComplaintProcessor){
+    public ComplaintController(ComplaintService aComplaintService, ComplaintProcessor aComplaintProcessor, dateRegSorter aDateRegSorter){
 
         this.complaintService = aComplaintService;
         this.complaintProcessor = aComplaintProcessor;
+        this.dateRegSorter = aDateRegSorter;
     }
 
     // The home page where the form to submit a complaint is displayed.
@@ -51,8 +54,47 @@ public class ComplaintController {
     public ModelAndView viewComplaint(){
         ModelAndView modelAndView = new ModelAndView("/complaint/complaint-list");
 
+        // Get all complaints from the database.
         List<Complaint> complaints = complaintService.getComplaints();
-        modelAndView.addObject("complaints", complaints);
+        // Sort the list of complaints into two by regulatory status and then by date.
+        Map<String,List<Complaint>> sortedComplaints = dateRegSorter.sortBothLists(complaints);
+
+        modelAndView.addObject("nonRegTableShow", true);
+        modelAndView.addObject("regTableShow", true);
+        modelAndView.addObject("regComplaints", sortedComplaints.get("regList"));
+        modelAndView.addObject("nonRegComplaints", sortedComplaints.get("nonRegList"));
+
+        return modelAndView;
+    }
+
+    // Displays table showing all complaints that are regulatory
+    @GetMapping("/complaints/regulatory")
+    public ModelAndView viewRegulatoryComplaints(){
+        ModelAndView modelAndView = new ModelAndView("/complaint/complaint-list");
+
+        // Get all complaints from the database.
+        List<Complaint> complaints = complaintService.getComplaints();
+        // Filter the list into regulatory only then sort by date.
+        List<Complaint>sortedComplaints = dateRegSorter.sortOneList(complaints, true);
+
+        modelAndView.addObject("regTableShow", true);
+        modelAndView.addObject("regComplaints", sortedComplaints);
+
+        return modelAndView;
+    }
+
+    // Displays table showing all complaints that are non-regulatory
+    @GetMapping("/complaints/nonRegulatory")
+    public ModelAndView viewNonRegulatoryComplaints(){
+        ModelAndView modelAndView = new ModelAndView("/complaint/complaint-list");
+
+        // Get all complaints from the database.
+        List<Complaint> complaints = complaintService.getComplaints();
+        // Filter the list into regulatory only then sort by date.
+        List<Complaint>sortedComplaints = dateRegSorter.sortOneList(complaints, false);
+
+        modelAndView.addObject("nonRegTableShow", true);
+        modelAndView.addObject("nonRegComplaints", sortedComplaints);
 
         return modelAndView;
     }
@@ -182,5 +224,12 @@ public class ComplaintController {
         return modelAndView;
     }
 
+    // Closes/Opens a complaint when the button on the complaint details page is clicked.
+    @GetMapping("complaints/close/{reference}")
+    public ModelAndView closeComplaint(@PathVariable Long reference){
+        complaintService.closeComplaint(reference);
 
+        ModelAndView modelAndView = new ModelAndView("redirect:/complaints/{reference}");
+        return modelAndView;
+    }
 }

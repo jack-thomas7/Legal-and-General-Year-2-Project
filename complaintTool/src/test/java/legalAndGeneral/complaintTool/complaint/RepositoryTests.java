@@ -14,6 +14,8 @@ import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -102,11 +104,11 @@ public class RepositoryTests {
                 true, false, false, false, true,
                 "My boyfriend's girlfriends keep getting murdered.", "", true));
 
-        // When there were 3 complaints in the database...
+        // When there were 6 complaints in the database...
         List<Complaint> complaints = complaintService.getComplaints();
 
-        // Then there should now be 4 complaints in the database...
-        assertTrue(complaints.size() == 4);
+        // Then there should now be 7 complaints in the database...
+        assertTrue(complaints.size() == 7);
 
         // And the new complainant's name should be displayed with a link to their details page.
         MvcResult result = mvc
@@ -115,7 +117,7 @@ public class RepositoryTests {
                 .andExpect(status().isOk())
                 .andReturn();
         String content = result.getResponse().getContentAsString();
-        assertTrue(content.contains("<td><a href=\"/complaints/4\">Milla Donovan</a></td>"));
+        assertTrue(content.contains("<td><a href=\"/complaints/7\">Milla Donovan</a></td>"));
     }
 
     @Test
@@ -135,5 +137,65 @@ public class RepositoryTests {
         assertTrue(content.contains("<td>Matthew Murdock</td>"));
         assertTrue(content.contains("<td>DD18 BJM</td>"));
         assertTrue(content.contains("<td>Kingpin blew my house up.</td>"));
+    }
+
+    @Test
+    @WithMockUser(username = "admin", roles = "Admin")
+    public void shouldCloseComplaint() throws Exception {
+        // Given the complaint with the reference 2 is Open...
+        MvcResult given = mvc
+                .perform(get("/complaints/2"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andReturn();
+        String content1 = given.getResponse().getContentAsString();
+        assertTrue(content1.contains("<th>Open?</th><td>true</td>"));
+        assertTrue(content1.contains("<th>Date Resolved</th><td>Unresolved.</td>"));
+
+        // When we close the complaint with reference number 2...
+        MvcResult when = mvc
+                .perform(get("/complaints/close/2"))
+                .andReturn();
+
+        // Then the complaint details page should display "Open?" as "false".
+        // And "Date Resolved" should be the current date.
+        String currentDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
+        MvcResult then = mvc
+                .perform(get("/complaints/2"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andReturn();
+        String content2 = then.getResponse().getContentAsString();
+        assertTrue(content2.contains("<th>Open?</th><td>false</td>"));
+        assertTrue(content2.contains("<th>Date Resolved</th><td>" + currentDate + "</td>"));
+    }
+
+    @Test
+    @WithMockUser(username = "admin", roles = "Admin")
+    public void shouldReOpenComplaint() throws Exception {
+        // Given the complaint with the reference 1 is Closed...
+        MvcResult given = mvc
+                .perform(get("/complaints/1"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andReturn();
+        String content1 = given.getResponse().getContentAsString();
+        assertTrue(content1.contains("<th>Open?</th><td>false</td>"));
+
+        // When we reopen the complaint with reference number 1...
+        MvcResult when = mvc
+                .perform(get("/complaints/close/1"))
+                .andReturn();
+
+        // Then the complaint details page should display "Open?" as "true".
+        // And "Date Resolved" should be "Unresolved."
+        MvcResult then = mvc
+                .perform(get("/complaints/1"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andReturn();
+        String content2 = then.getResponse().getContentAsString();
+        assertTrue(content2.contains("<th>Open?</th><td>true</td>"));
+        assertTrue(content2.contains("<th>Date Resolved</th><td>Unresolved.</td>"));
     }
 }

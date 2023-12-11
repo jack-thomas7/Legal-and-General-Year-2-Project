@@ -10,5 +10,4 @@ public interface ComplaintRepository {
     void submitComplaint(Complaint complaint);
     void deleteComplaint(Long reference);
     Integer getHighestReference();
-    void submitExistingComplaint(Complaint existingComplaint);
 }

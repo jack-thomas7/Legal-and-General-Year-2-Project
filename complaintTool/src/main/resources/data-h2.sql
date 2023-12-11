@@ -30,12 +30,45 @@ values ('Melvin Potter', 'Betsy Beatty', '34523-RGL-171', 'Becky Blake', '2023-1
         'Hell''s Kitchen NYC', 'GL89 7EZ', '150 Costume Shop, Hell''s Kitchen NYC', '07986475936', 'Webchat',
         true, false, false, false, true,
         'I am being prosecuted for someone else''s crimes!', 'They all think I''m still bad.', true);
+insert into complaints (complainantName, policyHolder, policyNumber, handlerName, dateLogged, fiveDayDue,
+                        fourWeekDue, eightWeekDue, dateSubmitted, dateResolved, street, houseNumber, city,
+                        postcode, complainantAddress, telephoneNumber, methodLogged, distress, inconvenience,
+                        financialLoss, dissatisfaction, isRegulatory, FCA_Comment, additionalComments, isOpen)
+values
+    ('Matthew MurDER', 'Matthew MurDER', '16665-ABP-001', 'Franklin Nelson', '2023-04-12',
+     '2023-04-17', '2023-05-10', '2023-06-07', '2023-04-16 10:34', '2023-07-29 15:45', 'Brownstone', '66',
+     'Hell''s Kitchen NYC', 'DD18 BJM', '66 Brownstone, Hell''s Kitchen NYC', '07456893457', 'Telephone',
+     false, true, false, false, false,
+     'You''d think accessibility for the blind would be a bare minimum these days.',
+     'Kingpin blew my house up.', false);
+insert into complaints (complainantName, policyHolder, policyNumber, handlerName, dateLogged, fiveDayDue,
+                        fourWeekDue, eightWeekDue, dateSubmitted, dateResolved, street, houseNumber, city,
+                        postcode, complainantAddress, telephoneNumber, methodLogged, distress, inconvenience,
+                        financialLoss, dissatisfaction, isRegulatory, FCA_Comment, additionalComments, isOpen)
+values ('Weather Wlenn', 'Maxwell Glenn', '12745-DDF-002', 'Karen Page', '2023-07-22',
+        '2023-07-27', '2023-08-22', '2023-09-22', '2023-07-02 11:27', 'Unresolved.', 'High Balcony', '12',
+        'Central Park West NYC', 'GI60 FGN', '12 High Balcony, Central Park West NYC', '07432343457', 'Letter',
+        false, true, false, false, false,
+        'The heads of my company keep trying to get me to sign away my rights. I know something suspicious is afoot!',
+        'My fiance keeps running off.', true);
+insert into complaints (complainantName, policyHolder, policyNumber, handlerName, dateLogged, fiveDayDue,
+                        fourWeekDue, eightWeekDue, dateSubmitted, dateResolved, street, houseNumber, city,
+                        postcode, complainantAddress, telephoneNumber, methodLogged, distress, inconvenience,
+                        financialLoss, dissatisfaction, isRegulatory, FCA_Comment, additionalComments, isOpen)
+values ('SMelvin Potter', 'Betsy Beatty', '34523-RGL-171', 'Becky Blake', '2023-10-31',
+        '2023-11-05', '2023-11-31', '2023-12-31', '2023-10-22 20:03', 'Unresolved.', 'Costume Shop', '150',
+        'Hell''s Kitchen NYC', 'GL89 7EZ', '150 Costume Shop, Hell''s Kitchen NYC', '07986475936', 'Webchat',
+        true, false, false, false, false,
+        'I am being prosecuted for someone else''s crimes!', 'They all think I''m still bad.', true);
 
 -- Sample data for users table.
 delete from users;
-insert into users (username, password, enabled) values ('JacenSolo_9ABY', 'password', true);
-insert into users (username, password, enabled) values ('The_One_Below', 'password', true);
-insert into users (username, password, enabled) values ('GantoriStreen', 'password', true);
+insert into users (username, password, enabled) values ('JacenSolo_9ABY', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, password, enabled) values ('The_One_Below', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, password, enabled) values ('GantoriStreen', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, password, enabled) values ('Admin', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, password, enabled) values ('AssessorT2', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, password, enabled) values ('AssessorT1', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
 
 -- Sample data for comments table (With customer comments if we add customer level of access in the future).
 delete from comments;
@@ -57,3 +90,6 @@ delete from user_authorities;
 insert into user_authorities values ('The_One_Below', 1);
 insert into user_authorities values ('JacenSolo_9ABY', 2);
 insert into user_authorities values ('GantoriStreen', 3);
+insert into user_authorities values ('Admin', 1);
+insert into user_authorities values ('AssessorT2', 2);
+insert into user_authorities values ('AssessorT1', 3);
