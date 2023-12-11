@@ -169,16 +169,9 @@ public class ComplaintController {
 
     @PostMapping("/updateComplaint")
     public String updateComplaint(@Valid @ModelAttribute("complaint") Complaint complaint, BindingResult bindingResult, Model model) {
-        if (bindingResult.hasErrors()) {
-            // Handle validation errors
-            return "complaint/editComplaint";
-        } else {
-            // Update the complaint
             complaintService.updateComplaint(complaint);
-
             // Redirect to the updated complaint details page
             return "redirect:/complaints/" + complaint.getComplaintReference();
-        }
     }
 
 

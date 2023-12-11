@@ -107,17 +107,81 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
         jdbc.update(sql1, reference);
         jdbc.update(sql2, reference);
     }
-
+    public void submitExistingComplaint(Complaint existingComplaint){
+        String complaintUpdateSQL = "UPDATE complaints " +
+        "SET " +
+                "complainantName = ?, " +
+                "policyHolder = ?, " +
+                "policyNumber = ?, " +
+                "handlerName = ?, " +
+                "dateLogged = ?, " +
+                "fiveDayDue = ?, " +
+                "fourWeekDue = ?, " +
+                "eightWeekDue = ?, " +
+                "dateSubmitted = ?, " +
+                "dateResolved = ?, " +
+                "postcode = ?, " +
+                "complainantAddress = ?, " +
+                "telephoneNumber = ?, " +
+                "methodLogged = ?, " +
+                "distress = ?, " +
+                "inconvenience = ?, " +
+                "financialLoss = ?, " +
+                "dissatisfaction = ?, " +
+                "isRegulatory = ?, " +
+                "FCA_Comment = ?," +
+                "isOpen = ? " +
+                "WHERE complaintReference = ?";
+        jdbc.update(
+                complaintUpdateSQL,
+                existingComplaint.getComplainantName(),
+                existingComplaint.getPolicyHolder(),
+                existingComplaint.getPolicyNumber(),
+                existingComplaint.getHandlerName(),
+                existingComplaint.getDateLogged(),
+                existingComplaint.getFiveDayDue(),
+                existingComplaint.getFourWeekDue(),
+                existingComplaint.getEightWeekDue(),
+                existingComplaint.getDateSubmitted(),
+                existingComplaint.getDateResolved(),
+                existingComplaint.getPostcode(),
+                existingComplaint.getComplainantAddress(),
+                existingComplaint.getTelephoneNumber(),
+                existingComplaint.getMethodLogged(),
+                existingComplaint.getDistress(),
+                existingComplaint.getInconvenience(),
+                existingComplaint.getFinancialLoss(),
+                existingComplaint.getDissatisfaction(),
+                existingComplaint.getIsRegulatory(),
+                existingComplaint.getFCA_Comment(),
+                existingComplaint.getIsOpen(),
+                existingComplaint.getComplaintReference()
+        );
+    }
     public void updateComplaint(Complaint complaint) {
+        // Find the existing complaint
         Complaint existingComplaint = getComplaint(complaint.getComplaintReference());
-
         if (existingComplaint != null) {
+            existingComplaint.setComplaintReference(complaint.getComplaintReference());
             existingComplaint.setComplainantName(complaint.getComplainantName());
             existingComplaint.setPolicyHolder(complaint.getPolicyHolder());
-
-
+            existingComplaint.setPolicyNumber(complaint.getPolicyNumber());
+            existingComplaint.setHandlerName(complaint.getHandlerName());
+            existingComplaint.setDateLogged(complaint.getDateLogged());
+            existingComplaint.setFiveDayDue(complaint.getFiveDayDue());
+            existingComplaint.setFourWeekDue(complaint.getFourWeekDue());
+            existingComplaint.setEightWeekDue(complaint.getEightWeekDue());
+            existingComplaint.setPostcode(complaint.getPostcode());
+            existingComplaint.setComplainantAddress(complaint.getComplainantAddress());
+            existingComplaint.setTelephoneNumber(complaint.getTelephoneNumber());
+            existingComplaint.setMethodLogged(complaint.getMethodLogged());
+            existingComplaint.setDistress(complaint.getDistress());
+            existingComplaint.setInconvenience(complaint.getInconvenience());
+            existingComplaint.setFinancialLoss(complaint.getFinancialLoss());
+            existingComplaint.setDissatisfaction(complaint.getDissatisfaction());
+            existingComplaint.setIsRegulatory(complaint.getIsRegulatory());
             // Save the updated complaint
-            submitComplaint(existingComplaint);
+            submitExistingComplaint(existingComplaint);
         }
     }
 

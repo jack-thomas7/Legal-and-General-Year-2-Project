@@ -18,30 +18,35 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 public class SecurityConfig {
 
     public static final String[] ENDPOINTS_WHITELIST = {"/","/403", "/complaint/confirmation", "/js/**", "/css/**", "/images/**"};
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(request -> request
+        http
+                .authorizeHttpRequests(request -> request
                         .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
-                        .requestMatchers("/complaints").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
-                        .requestMatchers("/complaint").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
-                        .requestMatchers("/complaints/{id}").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
-                        .requestMatchers("/complaints/edit{id}").hasAnyRole("Admin", "AssessorT2")
+                        .requestMatchers("/complaints").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
+                        .requestMatchers("/complaint").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
+                        .requestMatchers("/complaints/{id}").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
+                        .requestMatchers("/complaints/edit/{id}").hasAnyRole("Admin", "AssessorT2")
                         .requestMatchers("/home").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
                         .requestMatchers("/search").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
+                        .requestMatchers("/updateComplaint").permitAll() // Allow all users, including non-authenticated users
                         .anyRequest().hasRole("Admin")
-)
-                .formLogin(form -> form.loginPage("/login")
+                )
+                .formLogin(form -> form
+                        .loginPage("/login")
                         .permitAll()
                         .defaultSuccessUrl("/home", false))
-                .logout((l) -> l.permitAll()
+                .logout(logout -> logout
+                        .permitAll()
                         .logoutSuccessUrl("/login"))
                 .exceptionHandling(exceptionHandling -> exceptionHandling
-                        .accessDeniedPage("/403"));
+                        .accessDeniedPage("/403"))
+                .csrf().disable(); // Disable CSRF for now, you may enable it later with proper configuration
 
         return http.build();
     }
 
-    // To be replaced once we have a database working and sorted
     @Bean
     public UserDetailsService userDetailsService() {
         UserDetails Admin = User.withDefaultPasswordEncoder()
@@ -62,7 +67,7 @@ public class SecurityConfig {
                 .roles("AssessorT1")
                 .build();
 
-    return new InMemoryUserDetailsManager(Admin, AssessorT1, AssessorT2);
+        return new InMemoryUserDetailsManager(Admin, AssessorT1, AssessorT2);
     }
 }
 
