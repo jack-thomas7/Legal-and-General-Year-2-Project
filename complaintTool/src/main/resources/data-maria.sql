@@ -63,9 +63,12 @@ values ('SMelvin Potter', 'Betsy Beatty', '34523-RGL-171', 'Becky Blake', '2023-
 
 -- Sample data for users table.
 delete from users;
-insert into users (username, password, enabled) values ('JacenSolo_9ABY', 'password', true);
-insert into users (username, password, enabled) values ('The_One_Below', 'password', true);
-insert into users (username, password, enabled) values ('GantoriStreen', 'password', true);
+insert into users (username, password, enabled) values ('JacenSolo_9ABY', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, password, enabled) values ('The_One_Below', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, password, enabled) values ('GantoriStreen', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, password, enabled) values ('Admin', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, password, enabled) values ('AssessorT2', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, password, enabled) values ('AssessorT1', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
 
 -- Sample data for comments table (With customer comments if we add customer level of access in the future).
 delete from comments;
@@ -87,3 +90,6 @@ delete from user_authorities;
 insert into user_authorities values ('The_One_Below', 1);
 insert into user_authorities values ('JacenSolo_9ABY', 2);
 insert into user_authorities values ('GantoriStreen', 3);
+insert into user_authorities values ('Admin', 1);
+insert into user_authorities values ('AssessorT2', 2);
+insert into user_authorities values ('AssessorT1', 3);
