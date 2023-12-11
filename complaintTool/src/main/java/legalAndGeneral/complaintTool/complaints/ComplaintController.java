@@ -102,12 +102,11 @@ public class ComplaintController {
     // Displays the details of a specific complaint based on the reference number in the URL.
     @GetMapping("/complaints/{reference}")
     public ModelAndView getComplaint(@PathVariable Long reference, Model model){
-        // Used to store the user input for complaint linking.
-        model.addAttribute("referenceInput");
-
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 
         ModelAndView modelAndView = new ModelAndView("complaint/complaint-details");
+        // Use to store the input for linking complaints.
+        model.addAttribute("referenceInput", 0L);
         Complaint complaint = complaintService.getComplaint(reference);
 
         // If the complaint doesn't exist, redirect to the complaints list.
@@ -144,6 +143,16 @@ public class ComplaintController {
         System.out.println("403 Redirect");
         ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/403");
         return modelAndViewRedirect;
+    }
+
+    // Links complaints by setting them to have the same policy number.
+    @PostMapping("/complaints/{reference}")
+    public ModelAndView linkComplaints(@PathVariable Long reference, Long referenceInput){
+        complaintService.linkComplaints(referenceInput, complaintService.getComplaint(reference).getPolicyNumber());
+
+        // Redirects user to the details page of the complaint they just linked.
+        ModelAndView modelAndView = new ModelAndView("redirect:/complaints/" + referenceInput);
+        return modelAndView;
     }
 
     // Post to remove from the complaint object
@@ -243,13 +252,10 @@ public class ComplaintController {
         return modelAndView;
     }
 
-    // Links two complaints by setting their policy numbers as the same string.
-    @PostMapping("/complaints/link/{referenceInput}/{policyNumber}")
-    public ModelAndView linkComplaints(@PathVariable Long referenceInput, @PathVariable String policyNumber) {
-        complaintService.linkComplaints(referenceInput, policyNumber);
-
-        // Redirects user to the complaints page.
-        ModelAndView modelAndView = new ModelAndView("redirect:complaints");
-        return modelAndView;
-    }
+//    // Links two complaints by setting their policy numbers as the same string.
+//    @GetMapping("/complaints/link/{referenceInput}/{policyNumber}")
+//    public ModelAndView linkComplaints(@PathVariable Long referenceInput, @PathVariable String policyNumber) {
+//
+//
+//    }
 }

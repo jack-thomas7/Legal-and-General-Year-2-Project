@@ -19,8 +19,8 @@
         <a class="btn btn-primary" th:href="@{/complaints/close/{reference} (reference=${complaint.complaintReference})}">Close/Open</a>
         <!--Links complaints based on inputted reference number.-->
         <a class="btn btn-primary" onclick="return showLinkInput()">🔗</a>
-        <form th:action="@{/complaints/link/{referenceInput}/{policyNumber} (referenceInput= 0, policyNumber=${complaint.policyNumber})}" th:method="post" id="linkInputs" style="display: none;">
-            <input th:value="*{referenceInput}" style="width:40%; border: none; border-bottom: 2px solid royalblue;" placeholder="Reference Number" type="number">
+        <form th:action="@{/complaints/{reference} (reference = ${complaint.complaintReference})}" th:method="post" id="linkInputs" style="display: none;">
+            <input th:name="referenceInput" style="width:40%; border: none; border-bottom: 2px solid royalblue;" placeholder="Reference Number" type="number">
             <button class="btn btn-success btn-sm" type="submit">Link</button>
         </form>
     </div>
