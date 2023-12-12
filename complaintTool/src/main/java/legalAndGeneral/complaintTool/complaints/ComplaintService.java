@@ -17,6 +17,7 @@ public interface ComplaintService {
     void updateComplaint(Complaint complaint);
     List<CustomerComplaint> getCustomersComplaints(String customerUserName);
     List<CustomerComplaint> getCustomersComplaintsByReference(String customerUserName, Long findingReference);
-    public List<User> getAllCustomersByComplaintReference(Long complaintReference);
-    public String postUserNameToUser_Complaints(String userName, Long complaintReference);
+    List<User> getAllCustomersByComplaintReference(Long complaintReference);
+    String postUserNameToUser_Complaints(String userName, Long complaintReference);
+    void deleteUserFromComplaints(String userName);
 }

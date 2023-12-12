@@ -163,5 +163,9 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
     public String postUserNameToUser_Complaints(String userName, Long complaintReference){
         return userComplaintsRepository.postUserNameToUser_Complaints(userName, complaintReference);
     }
+
+    public void deleteUserFromComplaints(String userName) {
+        userComplaintsRepository.deleteUserFromComplaints(userName);
+    }
 }
 

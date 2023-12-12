@@ -84,4 +84,9 @@ public class UserComplaintsRepoImpl implements UserComplaintsRepository{
         return "Success";
     }
 
+    public void deleteUserFromComplaints(String userName){
+        String sql = "delete from user_complaints where username = ?";
+        jdbc.update(sql, userName);
+    }
+
 }

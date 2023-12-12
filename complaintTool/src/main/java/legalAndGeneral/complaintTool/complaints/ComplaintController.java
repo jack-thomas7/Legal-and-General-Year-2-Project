@@ -5,6 +5,7 @@ import com.structurizr.annotation.UsedByPerson;
 import jakarta.servlet.http.HttpSession;
 import legalAndGeneral.complaintTool.users.CustomerComplaint;
 import legalAndGeneral.complaintTool.users.User;
+import org.springframework.security.core.parameters.P;
 import org.springframework.stereotype.Controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -290,12 +291,23 @@ public class ComplaintController {
         return modelAndView;
     }
 
+    // Post mapping for adding a user to a complaint
     @PostMapping("/complaints/{reference}/users/addUser")
     public ModelAndView addUserToComplaint(@PathVariable Long reference, @ModelAttribute("newUser") String newUser, HttpSession session){
 
         session.setAttribute("addUserReturnStatement", complaintService.postUserNameToUser_Complaints(newUser, reference));
 
         System.out.println(session.getAttribute("addUserReturnStatement") + "on post mapping");
+        ModelAndView modelAndView = new ModelAndView("redirect:/complaints/{reference}/users");
+        return modelAndView;
+    }
+
+    // Post mapping for deleting a user from a complaint
+    @PostMapping("/complaints/{reference}/users/delete/{userName}")
+    public ModelAndView deleteUserFromComplaint(@PathVariable Long reference, @PathVariable String userName){
+
+        complaintService.deleteUserFromComplaints(userName);
+
         ModelAndView modelAndView = new ModelAndView("redirect:/complaints/{reference}/users");
         return modelAndView;
     }
