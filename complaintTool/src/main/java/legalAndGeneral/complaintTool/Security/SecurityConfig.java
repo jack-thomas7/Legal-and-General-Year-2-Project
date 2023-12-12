@@ -37,7 +37,7 @@ public class SecurityConfig {
                         .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
                         .requestMatchers("/complaints").hasAnyRole( "Admin", "AssessorT2", "AssessorT1", "Customer")
                         .requestMatchers("/complaint").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
-                        .requestMatchers("/complaints/{id}").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
+                        .requestMatchers("/complaints/{id}").hasAnyRole( "Admin", "AssessorT2", "AssessorT1", "Customer")
                         .requestMatchers("/complaints/edit{id}").hasAnyRole("Admin", "AssessorT2")
                         .requestMatchers("/home").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
                         .requestMatchers("/search").hasAnyRole("Admin", "AssessorT2", "AssessorT1")

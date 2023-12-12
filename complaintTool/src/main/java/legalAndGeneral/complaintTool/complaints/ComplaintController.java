@@ -2,7 +2,7 @@ package legalAndGeneral.complaintTool.complaints;
 
 
 import com.structurizr.annotation.UsedByPerson;
-import org.springframework.beans.factory.annotation.Autowired;
+import legalAndGeneral.complaintTool.users.User;
 import org.springframework.stereotype.Controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -53,8 +53,9 @@ public class ComplaintController {
     @GetMapping("/complaints")
     public ModelAndView viewComplaint(){
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        ModelAndView modelAndView = new ModelAndView("/complaint/complaints");
+        ModelAndView modelAndView = new ModelAndView("/complaint/complaint-list");
 
+        // If the user is an internal employee
         if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Admin")) ||
                 auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT2")) ||
                 auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT1"))){
@@ -71,7 +72,12 @@ public class ComplaintController {
 
             return modelAndView;
 
+            // If the user is an external user
         } else if (auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Customer"))){
+            List<CustomerComplaint> cusComplaints = complaintService.getCustomersComplaints(auth.getName());
+            System.out.println(cusComplaints + " at controller");
+            System.out.println(auth.getName() + " is logged in.");
+            modelAndView.addObject("customerComplaints", cusComplaints);
             modelAndView.addObject("customerTableShow", true);
         }
 
@@ -149,6 +155,17 @@ public class ComplaintController {
             System.out.println("T1");
             return modelAndView;
 
+        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Customer"))){
+            // We need to SELECT * FROM user_complaints_view WHERE username = auth.getName()
+            // if there is a match with this id and the complaint id then we can display the page.
+            List<CustomerComplaint> cusComplaints = complaintService.getCustomersComplaintsByReference(auth.getName(), reference);
+
+            if (cusComplaints.size() == 0){
+                ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/complaints");
+                return modelAndViewRedirect;
+            } else{
+                return modelAndView;
+            }
         }
         // This should theoretically never be reached as the security should prevent it.
         System.out.println("403 Redirect");
@@ -250,6 +267,26 @@ public class ComplaintController {
         complaintService.closeComplaint(reference);
 
         ModelAndView modelAndView = new ModelAndView("redirect:/complaints/{reference}");
+        return modelAndView;
+    }
+
+    // Mapping for the page that shows all users connected to a certain complaint.
+    @GetMapping("complaints/{reference}/users")
+    public ModelAndView getUsers(@PathVariable Long reference){
+        ModelAndView modelAndView = new ModelAndView("complaint/complaint-users-list");
+
+        List<User> complaintUsers = complaintService.getAllCustomersByComplaintReference(reference);
+        modelAndView.addObject("complaintUsers", complaintUsers);
+
+        return modelAndView;
+    }
+
+    @PostMapping("/complaints/{reference}/users/addUser")
+    public ModelAndView addUserToComplaint(@PathVariable Long reference, @ModelAttribute("newUser") String newUser, Model model){
+
+        System.out.println(complaintService.postUserNameToUser_Complaints(newUser, reference));
+
+        ModelAndView modelAndView = new ModelAndView("redirect:/complaints/{reference}/users");
         return modelAndView;
     }
 }

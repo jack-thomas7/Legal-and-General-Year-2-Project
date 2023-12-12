@@ -1,6 +1,6 @@
 package legalAndGeneral.complaintTool.complaints;
 
-import com.structurizr.annotation.UsedByPerson;
+import legalAndGeneral.complaintTool.users.User;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -14,4 +14,8 @@ public interface ComplaintService {
     void deleteComplaint(Long reference);
     void closeComplaint(Long reference);
     void updateComplaint(Complaint complaint);
+    List<CustomerComplaint> getCustomersComplaints(String customerUserName);
+    List<CustomerComplaint> getCustomersComplaintsByReference(String customerUserName, Long findingReference);
+    public List<User> getAllCustomersByComplaintReference(Long complaintReference);
+    public String postUserNameToUser_Complaints(String userName, Long complaintReference);
 }

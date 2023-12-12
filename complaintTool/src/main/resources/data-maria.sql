@@ -70,7 +70,7 @@ insert into users (username, realName, password, enabled) values ('GantoriStreen
 
 insert into users (username, realName, password, enabled) values ('NOTThe_One_Below', 'Matthew MurDER', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
 insert into users (username, realName, password, enabled) values ('NOTJacenSolo_9ABY', 'Heather Glenn', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
-insert into users (username, realName, password, enabled) values ('NOTGantoriStreen', 'SMelvin Potter', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('420BlazeItSmelvin', 'SMelvin Potter', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
 
 -- Sample data just for authority testing purposes.
 insert into users (username, realName, password, enabled) values ('Admin', 'Test Admin Name', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
@@ -102,6 +102,10 @@ insert into user_authorities values ('The_One_Below', 4);
 insert into user_authorities values ('JacenSolo_9ABY', 4);
 insert into user_authorities values ('GantoriStreen', 4);
 
+insert into user_authorities values ('NOTThe_One_Below', 4);
+insert into user_authorities values ('NOTJacenSolo_9ABY', 4);
+insert into user_authorities values ('420BlazeItSmelvin', 4);
+
 insert into user_authorities values ('Admin', 1);
 insert into user_authorities values ('AssessorT2', 2);
 insert into user_authorities values ('AssessorT1', 3);
@@ -114,6 +118,6 @@ insert into user_complaints values ('GantoriStreen', 3);
 
 insert into user_complaints values ('NOTThe_One_Below', 4);
 insert into user_complaints values ('NOTJacenSolo_9ABY', 5);
-insert into user_complaints values ('NOTGantoriStreen', 6);
+insert into user_complaints values ('420BlazeItSmelvin', 6);
 
 insert into user_complaints values ('Customer', 1);

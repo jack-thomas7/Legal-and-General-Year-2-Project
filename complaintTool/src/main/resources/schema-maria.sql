@@ -73,9 +73,28 @@ create table if not exists user_complaints(
     foreign key (complaintReference) references complaints(complaintReference)
 ) engine=InnoDB;
 
+-- Used for the users view of all their complaints, just takes what is needed from the complaints table and slaps on the username associated with it.
+CREATE VIEW if not exists user_complaints_view as
+SELECT user_complaints.username, c.complaintReference, c.complainantName, c.distress, c.inconvenience,
+       c.financialLoss, c.dissatisfaction, c.isOpen, c.dateLogged
+FROM complaints c INNER JOIN user_complaints ON user_complaints.complaintReference= c.complaintReference;
+
 -- Taken from Carl Jones' tutorial project. Shows the user's username and their authority.
 CREATE VIEW if not exists user_roles as
 select u.username as username, CONCAT('ROLE_', r.authorityName) as authority
 from users u
         inner join user_authorities ur on u.username = ur.username
         inner join authorities r on ur.authorityID = r.authorityID;
+
+
+# -- Set user authorities whenever a new complaint is created so they can access the appropriate url
+# DELIMITER $$
+# CREATE TRIGGER new_complaint_authority
+#     BEFORE INSERT on complaints
+#     FOR EACH ROW
+# BEGIN
+#     -- NOT COMPLETE
+#     INSERT INTO user_complaints (username, complaintReference) VALUES ( NEEDS TO BE THE MF GEEZERS USERNAME PULLED FROM MY ASS, NEW.complaintReference);
+#
+# END$$
+# DELIMITER ;
