@@ -18,21 +18,23 @@
   <thead>
   <td>Username</td>
   <td>Real Name</td>
+  <td></td>
   </thead>
   <tbody>
   <tr th:each="complaintUser : ${complaintUsers}">
     <td th:text="${complaintUser.userName}"></td>
     <td th:text="${complaintUser.realName}"></td>
-    <td><a href="complaints/{id}/relatedUsers/delete">Remove</a></td>
+<!--    <td><a href="complaints/{id}/relatedUsers/delete">Remove</a></td>-->
   </tbody>
 </table>
 
-<form id="newComplaintUser" th:method="POST" th:action="@{users/addUser}"}>
+<form id="newComplaintUser" th:method="POST" th:action="@{users/addUser}">
 
   <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
 
   <input type="text" name="newUser" placeholder="New Username" required>
   <input type="submit" value="Add User">
+  <p th:text="${returnStatement}"></p>
 </form>
 
 </div>

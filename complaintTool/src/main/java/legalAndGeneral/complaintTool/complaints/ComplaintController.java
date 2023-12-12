@@ -2,6 +2,8 @@ package legalAndGeneral.complaintTool.complaints;
 
 
 import com.structurizr.annotation.UsedByPerson;
+import jakarta.servlet.http.HttpSession;
+import legalAndGeneral.complaintTool.users.CustomerComplaint;
 import legalAndGeneral.complaintTool.users.User;
 import org.springframework.stereotype.Controller;
 
@@ -272,20 +274,28 @@ public class ComplaintController {
 
     // Mapping for the page that shows all users connected to a certain complaint.
     @GetMapping("complaints/{reference}/users")
-    public ModelAndView getUsers(@PathVariable Long reference){
+    public ModelAndView getUsers(@PathVariable Long reference, HttpSession session){
         ModelAndView modelAndView = new ModelAndView("complaint/complaint-users-list");
 
+        if(session.getAttribute("addUserReturnStatement") == null){
+            session.setAttribute("addUserReturnStatement", "");
+            session.removeAttribute("addUserReturnStatement");
+        }
         List<User> complaintUsers = complaintService.getAllCustomersByComplaintReference(reference);
         modelAndView.addObject("complaintUsers", complaintUsers);
+        modelAndView.addObject("returnStatement", session.getAttribute("addUserReturnStatement"));
+        session.removeAttribute("addUserReturnStatement");
+        System.out.println(session.getAttribute("addUserReturnStatement") + "on get mapping");
 
         return modelAndView;
     }
 
     @PostMapping("/complaints/{reference}/users/addUser")
-    public ModelAndView addUserToComplaint(@PathVariable Long reference, @ModelAttribute("newUser") String newUser, Model model){
+    public ModelAndView addUserToComplaint(@PathVariable Long reference, @ModelAttribute("newUser") String newUser, HttpSession session){
 
-        System.out.println(complaintService.postUserNameToUser_Complaints(newUser, reference));
+        session.setAttribute("addUserReturnStatement", complaintService.postUserNameToUser_Complaints(newUser, reference));
 
+        System.out.println(session.getAttribute("addUserReturnStatement") + "on post mapping");
         ModelAndView modelAndView = new ModelAndView("redirect:/complaints/{reference}/users");
         return modelAndView;
     }

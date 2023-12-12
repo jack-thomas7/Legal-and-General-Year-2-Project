@@ -1,4 +1,4 @@
-package legalAndGeneral.complaintTool.complaints;
+package legalAndGeneral.complaintTool.users;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

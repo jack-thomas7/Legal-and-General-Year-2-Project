@@ -1,6 +1,8 @@
 package legalAndGeneral.complaintTool.complaints;
 
+import legalAndGeneral.complaintTool.users.CustomerComplaint;
 import legalAndGeneral.complaintTool.users.User;
+import legalAndGeneral.complaintTool.users.UserComplaintsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -13,8 +15,12 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
     @Autowired
     private ComplaintRepository complaintRepository;
 
-    public ComplaintCreatorListImpl(ComplaintRepository aComplaintRepository) {
+    @Autowired
+    private UserComplaintsRepository userComplaintsRepository;
+
+    public ComplaintCreatorListImpl(ComplaintRepository aComplaintRepository, UserComplaintsRepository aUserComplaintsRepository) {
         this.complaintRepository = aComplaintRepository;
+        this.userComplaintsRepository = aUserComplaintsRepository;
     }
 
     private List<Complaint> complaints;
@@ -143,19 +149,19 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
     }
 
     public List<CustomerComplaint> getCustomersComplaints(String customerUserName) {
-        return complaintRepository.getCustomersComplaints(customerUserName);
+        return userComplaintsRepository.getCustomersComplaints(customerUserName);
     }
 
     public List<CustomerComplaint> getCustomersComplaintsByReference(String customerUserName, Long findingReference ) {
-        return complaintRepository.getCustomersComplaintsByReference(customerUserName, findingReference);
+        return userComplaintsRepository.getCustomersComplaintsByReference(customerUserName, findingReference);
     }
 
     public List<User> getAllCustomersByComplaintReference(Long complaintReference) {
-        return complaintRepository.getAllCustomersByComplaintReference(complaintReference);
+        return userComplaintsRepository.getAllCustomersByComplaintReference(complaintReference);
     }
 
     public String postUserNameToUser_Complaints(String userName, Long complaintReference){
-        return complaintRepository.postUserNameToUser_Complaints(userName, complaintReference);
+        return userComplaintsRepository.postUserNameToUser_Complaints(userName, complaintReference);
     }
 }
 

@@ -1,5 +1,6 @@
 package legalAndGeneral.complaintTool.complaints;
 
+import legalAndGeneral.complaintTool.users.CustomerComplaint;
 import legalAndGeneral.complaintTool.users.User;
 import org.springframework.stereotype.Service;
 
