@@ -14,4 +14,5 @@ public interface ComplaintService {
     void deleteComplaint(Long reference);
     void closeComplaint(Long reference);
     void updateComplaint(Complaint complaint);
+    void linkComplaints(Long reference, String policyNumber);
 }

@@ -138,4 +138,9 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
             submitComplaint(existingComplaint);
         }
     }
+
+    public void linkComplaints(Long reference, String policyNumber){
+        String sql = "UPDATE complaints SET policyNumber = ? WHERE complaintReference = ?";
+        jdbc.update(sql, policyNumber, reference);
+    }
 }

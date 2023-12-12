@@ -198,4 +198,37 @@ public class RepositoryTests {
         assertTrue(content2.contains("<th>Open?</th><td>true</td>"));
         assertTrue(content2.contains("<th>Date Resolved</th><td>Unresolved.</td>"));
     }
+
+    @Test
+    @WithMockUser(username = "admin", roles = "Admin")
+    public void shouldLinkComplaint() throws Exception {
+        // Given the complaint with the reference 1 has the policy number 16665-ABP-001...
+        MvcResult given = mvc
+                .perform(get("/complaints/1"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andReturn();
+        String content1 = given.getResponse().getContentAsString();
+        assertTrue(content1.contains("<th>Policy Number</th><td>16665-ABP-001</td>"));
+        // And the complaint with the reference 2 has the policy number 12745-DDF-002...
+        MvcResult and = mvc
+                .perform(get("/complaints/2"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andReturn();
+        String content2 = and.getResponse().getContentAsString();
+        assertTrue(content2.contains("<th>Policy Number</th><td>12745-DDF-002</td>"));
+
+        // When we link the first complaint with the second...
+        complaintService.linkComplaints(2L, "16665-ABP-001");
+
+        // Then the second complaint's policy number should be 16665-ABP-001.
+        MvcResult then = mvc
+                .perform(get("/complaints/2"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andReturn();
+        String content3 = then.getResponse().getContentAsString();
+        assertTrue(content3.contains("<th>Policy Number</th><td>16665-ABP-001</td>"));
+    }
 }
