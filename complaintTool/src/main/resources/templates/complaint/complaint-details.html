@@ -97,18 +97,24 @@
 <!--Delete button - will be deleted using JS if the user is not an admin
  This is done instead of creating the button using JS as with update button
  because JS is not capable of creating the CSRF token needed for POST requests-->
-<form id="delete-button" th:method="POST", th:action="@{/complaints/__${complaint.complaintReference}__/delete}">
 
-    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+    <div sec:authorize="hasRole('Admin')">
+        <div th:replace="~{fragments/complaintButtonFragments :: deleteButton}"></div>
+<!--<form id="delete-button" th:method="POST", th:action="@{/complaints/__${complaint.complaintReference}__/delete}">-->
 
-    <input type="submit" class="btn btn-primary" value="Delete"></input>
-</form>
+<!--    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>-->
 
+<!--    <input type="submit" class="btn btn-primary" value="Delete"></input>-->
+<!--</form>-->
+    </div>
 <br>
 <a class="btn btn-primary" href="/complaints">Back</a>
 
-<script th:src="${updateButton}"></script>
-<script th:src="${deleteButton}"></script>
+    <div sec:authorize="hasAnyRole('Admin', 'AssessorT2')">
+        <div th:replace="~{fragments/complaintButtonFragments :: updateButton}"></div>
+    </div>
+<!--<script th:src="${updateButton}"></script>-->
+<!--<script th:src="${deleteButton}"></script>-->
 
 </div>
 <div th:replace="fragments/headerFooterFragments :: footer"></div>

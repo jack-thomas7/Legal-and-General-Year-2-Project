@@ -107,8 +107,10 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
     }
 
     public void deleteComplaint(Long reference) {
+        String deleteUserComplaintsSQL = "delete from user_complaints where complaintReference = ?";
         String sql1 = "delete from comments where complaintReference = ?"; // Must be deleted from comments table first due to foreign key issue.
         String sql2 = "delete from complaints where complaintReference = ?";
+        jdbc.update(deleteUserComplaintsSQL, reference);
         jdbc.update(sql1, reference);
         jdbc.update(sql2, reference);
     }

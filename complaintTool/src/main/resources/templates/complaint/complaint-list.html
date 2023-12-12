@@ -13,7 +13,7 @@
 <div class="container">
 
     <div sec:authorize="hasRole('ROLE_Customer')">
-        <div th:replace="~{fragments/complaint-details-tables :: customer-complaints-table}">
+        <div th:replace="~{fragments/complaint-details-tables :: customer-complaints-table}"></div>
     </div>
 
     <div sec:authorize="hasAnyRole('ROLE_Admin','ROLE_AssessorT2','ROLE_AssessorT1')">
