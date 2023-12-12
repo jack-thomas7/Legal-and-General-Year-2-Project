@@ -7,7 +7,7 @@
 
 <!--Fragment for the customer table-->
 <div th:fragment="customer-complaints-table">
-    <h1>My Complaints</h1>
+    <h1 th:text="${#authentication.name} + '\'s Complaints'"></h1>
     <br>
     <!--Table shows a summary of the customer's complaints.-->
     <table class="table table-bordered">
