@@ -2,6 +2,8 @@ package legalAndGeneral.complaintTool.complaints;
 
 
 import com.structurizr.annotation.UsedByPerson;
+import legalAndGeneral.complaintTool.comments.Comment;
+import legalAndGeneral.complaintTool.comments.CommentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
@@ -15,27 +17,34 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
+import java.time.format.DateTimeFormatter;
+
 
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
 @Controller
-@UsedByPerson(name = "Administrator", description = "Has unrestricted access to the entire site.",technology = "http(s)")
-@UsedByPerson(name = "Assessor | Tier 2", description = "Can use the form to submit a new complaint, can update and view existing complaints.",technology = "http(s)")
-@UsedByPerson(name = "Assessor | Tier 1", description = "Can use the form to submit a new complaint, can view existing complaints.",technology = "http(s)")
+@UsedByPerson(name = "Administrator", description = "Has unrestricted access to the entire site.", technology = "http(s)")
+@UsedByPerson(name = "Assessor | Tier 2", description = "Can use the form to submit a new complaint, can update and view existing complaints.", technology = "http(s)")
+@UsedByPerson(name = "Assessor | Tier 1", description = "Can use the form to submit a new complaint, can view existing complaints.", technology = "http(s)")
 public class ComplaintController {
+
     private ComplaintService complaintService;
     private ComplaintProcessor complaintProcessor;
     private dateRegSorter dateRegSorter;
+    private CommentService commentService;  // Inject the CommentService
 
-    // Variable stores newly submitted complaint object to be used across methods.
+    // Variable stores a newly submitted complaint object to be used across methods.
     private Complaint passedComplaint;
 
-    public ComplaintController(ComplaintService aComplaintService, ComplaintProcessor aComplaintProcessor, dateRegSorter aDateRegSorter){
-
+    @Autowired  // Inject the CommentService through the constructor
+    public ComplaintController(ComplaintService aComplaintService, CommentService aCommentService,
+                               ComplaintProcessor aComplaintProcessor, dateRegSorter aDateRegSorter) {
         this.complaintService = aComplaintService;
+        this.commentService = aCommentService;  // Initialize the CommentService field
         this.complaintProcessor = aComplaintProcessor;
         this.dateRegSorter = aDateRegSorter;
     }
@@ -101,7 +110,7 @@ public class ComplaintController {
 
     // Displays the details of a specific complaint based on the reference number in the URL.
     @GetMapping("/complaints/{reference}")
-    public ModelAndView getComplaint(@PathVariable Long reference){
+    public ModelAndView getComplaint(@PathVariable Long reference) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 
         ModelAndView modelAndView = new ModelAndView("complaint/complaint-details");
@@ -114,28 +123,28 @@ public class ComplaintController {
         }
         modelAndView.addObject("complaint", complaint);
 
+        // Fetch comments for the given complaint reference
+        List<Comment> comments = commentService.getComments(reference); // Use commentService here
+        modelAndView.addObject("comments", comments);
+
         // This checks the user authorities and adds the relevant javascript to the page.
         if (auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Admin"))) {
-
             modelAndView.addObject("updateButton", "/js/complaintUpdateButton.js");
             System.out.println("Admin");
             return modelAndView;
 
-        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT2"))){
-
+        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT2"))) {
             modelAndView.addObject("updateButton", "/js/complaintUpdateButton.js");
             // This removes the delete button from the page.
             modelAndView.addObject("deleteButton", "/js/complaintDeleteButton.js");
             System.out.println("T2");
             return modelAndView;
 
-        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT1"))){
-
+        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT1"))) {
             // This removes the delete button from the page.
             modelAndView.addObject("deleteButton", "/js/complaintDeleteButton.js");
             System.out.println("T1");
             return modelAndView;
-
         }
         // This should theoretically never be reached as the security should prevent it.
         System.out.println("403 Redirect");
@@ -153,7 +162,7 @@ public class ComplaintController {
         return modelAndView;
     }
 
-    // Where form data is submitted and complaint object created. Will need updating when database is established.
+    // Where form data is submitted and complaint object created. Will need updating when the database is established.
     @PostMapping("/complaint")
     public ModelAndView submitComplaint(@Valid @ModelAttribute("complaint") Complaint complaint, BindingResult bindingResult, Model model){
         if (bindingResult.hasErrors()){
@@ -193,7 +202,7 @@ public class ComplaintController {
             // Stores new complaint so that its details can be displayed on the complaint-confirmation page.
             passedComplaint = newComplaint;
 
-            // Redirects user to the success page, telling them their input worked.
+            // Redirects the user to the success page, telling them their input worked.
             ModelAndView modelAndView = new ModelAndView("redirect:complaint/confirmation");
             return modelAndView;
         }
@@ -211,9 +220,9 @@ public class ComplaintController {
 
     @PostMapping("/updateComplaint")
     public String updateComplaint(@Valid @ModelAttribute("complaint") Complaint complaint, BindingResult bindingResult, Model model) {
-            complaintService.updateComplaint(complaint);
-            // Redirect to the updated complaint details page
-            return "redirect:/complaints/" + complaint.getComplaintReference();
+        complaintService.updateComplaint(complaint);
+        // Redirect to the updated complaint details page
+        return "redirect:/complaints/" + complaint.getComplaintReference();
     }
 
 
@@ -232,4 +241,62 @@ public class ComplaintController {
         ModelAndView modelAndView = new ModelAndView("redirect:/complaints/{reference}");
         return modelAndView;
     }
+    @PostMapping("/complaint/add")
+    public ModelAndView addComplaint(@Valid @ModelAttribute("complaint") Complaint complaint,
+                                     BindingResult bindingResult, Model model) {
+        if (bindingResult.hasErrors()) {
+            ModelAndView modelAndView = new ModelAndView("complaint/home-page", model.asMap());
+            // Handle validation errors as needed
+            return modelAndView;
+        } else {
+            // Assuming you have a method in ComplaintService to add a new complaint to the database
+            complaintService.submitComplaint(complaint);
+
+            // Fetch the updated list of complaints from the database
+            List<Complaint> updatedComplaints = complaintService.getComplaints();
+            Map<String, List<Complaint>> sortedComplaints = dateRegSorter.sortBothLists(updatedComplaints);
+
+            // Prepare the model for the updated complaint list
+            ModelAndView modelAndView = new ModelAndView("/complaint/complaint-list");
+            modelAndView.addObject("nonRegTableShow", true);
+            modelAndView.addObject("regTableShow", true);
+            modelAndView.addObject("regComplaints", sortedComplaints.get("regList"));
+            modelAndView.addObject("nonRegComplaints", sortedComplaints.get("nonRegList"));
+
+            return modelAndView;
+        }
+    }
+    // Updated method to create a Comment object and call the CommentService
+    @PostMapping("/comment/add/{reference}")
+    public ModelAndView addComment(@PathVariable Long reference,
+                                   @RequestParam String commentText,
+                                   Model model) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+
+        String username;
+        if (auth != null) {
+            username = auth.getName();
+        } else {
+            // Set a default user if auth is null
+            username = "Default User";
+        }
+        LocalDateTime dateCommented = LocalDateTime.now();
+        String formattedDate = dateCommented.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+        Comment newComment = new Comment();
+        newComment.setComplaintReference(reference);
+        newComment.setUsername(username);
+        newComment.setComplaintComment(commentText);
+        newComment.setDateCommented(formattedDate);
+
+        System.out.println(newComment);
+
+        // Call the CommentService to submit the comment
+        commentService.submitComment(newComment);
+
+        // Redirect to the complaint details page after adding the comment
+        ModelAndView modelAndView = new ModelAndView("redirect:/complaints/{reference}");
+        return modelAndView;
+    }
+
 }
+

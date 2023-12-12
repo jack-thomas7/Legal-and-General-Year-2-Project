@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <link rel="icon" type="image/png" href="/images/legalAndGeneralFavicon.png" sizes="192x192">
     <title>L&G | Complaint Details</title>
+    <!--Validation for comments-->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="/js/commentValidation.js"></script>
 </head>
 <body>
 
@@ -111,7 +114,27 @@
 <script th:src="${deleteButton}"></script>
 
 </div>
-<div th:replace="fragments/headerFooterFragments :: footer"></div>
 
+<div class="container">
+    <hr/>
+<!-- displays comments -->
+<h3>Comments</h3>
+<div th:each="comment : ${comments}">
+    <div class="" th:if="${comment.complaintReference == complaint.complaintReference}">
+        <p class="form-control" th:text="${comment.username + ': ' + comment.complaintComment}"></p>
+    </div>
+</div>
+
+
+<!-- form to submit a new comment -->
+    <form th:action="@{'/comment/add/' + ${complaint.complaintReference}}" method="post" id = "newComment" onsubmit="return commentValidation()">    <input type="hidden" name="complaintReference" th:value="${complaint.complaintReference}" />
+        <textarea class="form-control" name="commentText" placeholder="Add a comment" id="commentText"></textarea>
+        <br/>
+        <button type="submit" class="btn btn-primary">Send</button>
+    </form>
+
+
+</div>
+<div th:replace="fragments/headerFooterFragments :: footer"></div>
 </body>
 </html>

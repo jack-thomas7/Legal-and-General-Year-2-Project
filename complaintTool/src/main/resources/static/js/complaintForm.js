@@ -173,4 +173,6 @@ function complaintValidator() {
     }else{
         continueToPage = true; // If validation is passed, the user can continue.
     }
+
+
 }

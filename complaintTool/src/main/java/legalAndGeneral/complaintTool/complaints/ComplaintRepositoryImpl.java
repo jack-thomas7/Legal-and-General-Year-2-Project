@@ -121,5 +121,8 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
         }
     }
 
+    @Override
+    public void closeComplaint(Long reference) {
 
+    }
 }
