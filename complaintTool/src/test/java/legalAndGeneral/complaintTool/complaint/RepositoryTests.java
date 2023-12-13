@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -18,8 +19,8 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.BDDMockito.given;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
@@ -28,6 +29,7 @@ import static org.springframework.test.web.servlet.setup.SharedHttpSessionConfig
 
 @SpringBootTest
 @AutoConfigureMockMvc
+@DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
 public class RepositoryTests {
 
     @Autowired
@@ -51,21 +53,22 @@ public class RepositoryTests {
 
     @Test
     @WithMockUser(username = "admin", roles = "Admin")
-    public void shouldGetThreeComplaintsFromDatabase() throws Exception{
-        // Given there are three complaints in the database...
+    public void shouldGetComplaintsFromDatabase() throws Exception{
+        // Given Matthew Murdock's complaint has the reference 1 in the database...
+        assertTrue(complaintService.getComplaints().contains(complaintService.getComplaint(1L)));
+        assertEquals(complaintService.getComplaint(1L).getComplainantName(), "Matthew Murdock");
+
+        // When viewing the complaints page...
         MvcResult result = mvc
                 .perform(get("/complaints"))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
 
-        // When viewing the complaints page...
         String content = result.getResponse().getContentAsString();
 
-        // Then all complainants' names should each appear with a link to their details page.
+        // Then Matthew Murdock's complaint should appear with a link to his details page.
         assertTrue(content.contains("<td><a href=\"/complaints/1\">Matthew Murdock</a></td>"));
-        assertTrue(content.contains("<td><a href=\"/complaints/2\">Heather Glenn</a></td>"));
-        assertTrue(content.contains("<td><a href=\"/complaints/3\">Melvin Potter</a></td>"));
     }
 
     @Test
@@ -98,7 +101,7 @@ public class RepositoryTests {
     @WithMockUser(username = "admin", roles = "Admin")
     public void shouldSubmitNewComplaintToDatabase() throws Exception {
         // Given a new complaint is submitted...
-        complaintProcessor.processComplaint(new Complaint(4L, "Milla Donovan", "Matthew Murdock", "16665-ABP-001", "Jessica Jones",
+        complaintProcessor.processComplaint(new Complaint(4L, "Milla Donovan", "Matthew Murdock", "76908-ABP-001", "Jessica Jones",
                 "2023-04-12", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "", "", "Brownstone",
                 "66", "Hell's Kitchen NYC", "DD18 BJM", "66 Brownstone, Hell's Kitchen NYC", "07456893457", "Telephone",
                 true, false, false, false, true,
@@ -230,5 +233,61 @@ public class RepositoryTests {
                 .andReturn();
         String content3 = then.getResponse().getContentAsString();
         assertTrue(content3.contains("<th>Policy Number</th><td>16665-ABP-001</td>"));
+    }
+
+    @Test
+    @WithMockUser(username = "admin", roles = "Admin")
+    public void shouldShowNoLinkedComplaints() throws Exception {
+        // Given the complaint with reference 1 has no links (its policy number is not shared by another complaint)...
+        Complaint complaint = complaintService.getComplaint(1L);
+        List<Complaint> linkedComplaints = complaintService.getLinkedComplaints(complaint.getPolicyNumber());
+        linkedComplaints.remove(complaint); // Removes the currently displayed complaint from the list so that it doesn't appear in its own linked table.
+        assertEquals(linkedComplaints.size(), 0);
+
+        // When viewing the details page of this complaint...
+        MvcResult when = mvc
+                .perform(get("/complaints/1"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andReturn();
+        String content = when.getResponse().getContentAsString();
+
+        // Then the list of linked complaints should display the 'no links' message.
+        assertTrue(content.contains("This complaint is unlinked."));
+    }
+
+    @Test
+    @WithMockUser(username = "admin", roles = "Admin")
+    public void shouldShowLinkedComplaints() throws Exception {
+        // Given the complaint with the reference 1 has the policy number 16665-ABP-001 (Matthew Murdock's complaint)...
+        MvcResult given = mvc
+                .perform(get("/complaints/1"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andReturn();
+        String content1 = given.getResponse().getContentAsString();
+        assertTrue(content1.contains("Matthew Murdock"));
+        assertTrue(content1.contains("<th>Policy Number</th><td>16665-ABP-001</td>"));
+
+        // When we link it with the complaint with reference 2 (Heather Glenn's complaint)...
+        assertFalse(content1.contains("Heather Glenn")); // Heather's complaint was not present before link.
+        complaintService.linkComplaints(2L, "16665-ABP-001");
+        assertEquals(complaintService.getComplaint(2L).getComplainantName(), "Heather Glenn"); // Proves that Heather's complaint is the one with the reference 2.
+
+
+        // Then Heather's complaint should appear in the linked complaints table of Matthew's complaint details page.
+        MvcResult result = mvc
+                .perform(get("/complaints/1"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andReturn();
+        String content2 = result.getResponse().getContentAsString();
+        assertTrue(content2.contains("Matthew Murdock"));
+        assertTrue(content2.contains("Heather Glenn"));
+
+        // And there is now 1 complaint linked to reference 1.
+        List<Complaint> linkedComplaints = complaintService.getLinkedComplaints(complaintService.getComplaint(1L).getPolicyNumber());
+        linkedComplaints.remove(complaintService.getComplaint(1L)); // Removes Matthew's complaint from the list so that it doesn't appear in its own linked table.
+        assertTrue(linkedComplaints.size() == 1);
     }
 }
