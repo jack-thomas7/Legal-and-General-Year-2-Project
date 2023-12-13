@@ -29,6 +29,8 @@
   </tbody>
 </table>
 
+  <a th:href="@{/complaints/__${reference}__}">Go back to the complaint</a><br><br>
+
   <div sec:authorize="hasAnyRole('Admin', 'AssessorT2', 'AssessorT1')">
 <form id="newComplaintUser" th:method="POST" th:action="@{users/addUser}">
 

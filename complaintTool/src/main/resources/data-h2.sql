@@ -107,7 +107,7 @@ insert into user_authorities values ('NOTSMelvinP', 4);
 
 insert into user_authorities values ('LesterM', 1);
 insert into user_authorities values ('HuntM', 2);
-insert into user_authorities values ('Ben Dover', 3);
+insert into user_authorities values ('DoverB', 3);
 
 -- Sample data for user_complaints table.
 delete from user_complaints;

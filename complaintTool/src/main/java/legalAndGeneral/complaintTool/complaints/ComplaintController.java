@@ -301,6 +301,8 @@ public class ComplaintController {
         modelAndView.addObject("complaintUsers", complaintUsers);
         // If a user is added and we are sent back here then the return statement will be displayed (success, user already is connected, user does not exist)
         modelAndView.addObject("returnStatement", session.getAttribute("addUserReturnStatement"));
+        // Needed for back button functionality
+        modelAndView.addObject("referenceNumber", reference);
         session.removeAttribute("addUserReturnStatement");
 
         return modelAndView;
