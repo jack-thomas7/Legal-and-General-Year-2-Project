@@ -140,7 +140,7 @@
                     <td><a th:href="@{/complaints/{complaintReference} (complaintReference=${complaint.complaintReference})}" th:text="${complaint.complainantName}"/></td>
                     <td th:text="${complaint.isRegulatory}"></td>
                     <td th:text="${complaint.isOpen}"></td>
-                    <td class="text text-center"><a class="btn btn-default">❌</a></td>
+                    <td class="text text-center"><a th:href="@{/complaint/unlink/{reference} (reference = ${complaint.complaintReference})}" class="btn btn-default">❌</a></td>
                 </tbody>
             </table>
         </div>

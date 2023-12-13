@@ -190,6 +190,16 @@ public class ComplaintController {
         }
     }
 
+    // Unlinks a complaint by setting its policy number back to what it was before being linked.
+    @GetMapping("/complaint/unlink/{reference}")
+    public ModelAndView unlinkComplaint(@PathVariable Long reference){
+        complaintService.unlinkComplaint(reference);
+
+        // Redirects user to the  complaint details page of the unlinked complaint.
+        ModelAndView modelAndView = new ModelAndView("redirect:/complaints/" + reference);
+        return modelAndView;
+    }
+
     // Post to remove from the complaint object
     // Needs to be updated when the database is established
     @PostMapping("/complaints/{id}/delete")

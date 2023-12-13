@@ -1,5 +1,6 @@
 use complaintsystem;
 
+drop table if exists originalPolicyNumbers;
 drop table if exists comments;
 drop table if exists user_authorities;
 drop view if exists user_roles;
@@ -34,6 +35,12 @@ create table if not exists complaints(
     FCA_Comment varchar(250),
     additionalComments varchar(250),
     isOpen boolean
+) engine=InnoDB;
+
+create table if not exists originalPolicyNumbers(
+    complaintReference bigint primary key,
+    originalPolicyNumber varchar(13),
+    foreign key (complaintReference) references complaints(complaintReference)
 ) engine=InnoDB;
 
 create table if not exists users(

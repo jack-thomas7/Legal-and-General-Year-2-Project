@@ -101,6 +101,8 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
                 complaint.getAdditionalComments(),
                 complaint.getIsOpen()
         );
+
+        storeOriginalPolicyNumber(complaint.getComplaintReference()); // Inserts the policy number into the database so that it can be unlinked.
     }
 
     public void deleteComplaint(Long reference) {
@@ -139,17 +141,38 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
         }
     }
 
-    public void linkComplaints(Long reference, String policyNumber){
-        String sql = "UPDATE complaints SET policyNumber = ? WHERE complaintReference = ?";
+    // Saves the old policy number so the complaint can be unlinked (deletes any previous entries first to avoid duplicates.
+    public void storeOriginalPolicyNumber(Long reference){
         String storeOldPolicyNumber = "INSERT INTO originalPolicyNumbers (complaintReference, originalPolicyNumber) values = (?,?)";
+        String removePreviousPolicyNumber = "IF EXISTS(DELETE FROM originalPolicyNumbers WHERE complaintReference = ?)";
+
         String originalPolicyNumber = getComplaint(reference).getPolicyNumber();
         System.out.println("Stored original policy number for Reference #" + reference + ": " + originalPolicyNumber);
-        jdbc.update(sql, policyNumber, reference);
+
+        jdbc.update(removePreviousPolicyNumber, reference);
         jdbc.update(storeOldPolicyNumber, reference, originalPolicyNumber);
+    }
+
+    public void linkComplaints(Long reference, String policyNumber){
+        String sql = "UPDATE complaints SET policyNumber = ? WHERE complaintReference = ?";
+
+        jdbc.update(sql, policyNumber, reference);
+        storeOriginalPolicyNumber(reference);
     }
 
     public List<Complaint> getLinkedComplaints(String policyNumber){
         String sql ="select * from complaints where policyNumber = ?";
         return jdbc.query(sql, complaintMapper, policyNumber);
+    }
+
+    public String getOriginalPolicyNumber(Long reference){
+        String sql =  "SELECT originalPolicyNumber FROM originalPolicyNumbers WHERE complaintReference = ?";
+        return jdbc.queryForObject(sql, String.class, reference);
+    }
+
+    public void unlinkComplaint(Long reference){
+        String originalPolicyNumber = getOriginalPolicyNumber(reference);
+        String sql = "UPDATE complaints SET  policyNumber = ? WHERE complaintReference = ?";
+        jdbc.update(sql, originalPolicyNumber, reference);
     }
 }

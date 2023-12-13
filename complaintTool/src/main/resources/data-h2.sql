@@ -61,6 +61,14 @@ values ('SMelvin Potter', 'Betsy Beatty', '73689-GTE-150', 'Becky Blake', '2023-
         false, false, false, true, false,
         'I am being prosecuted for someone else''s crimes!', 'They all think I''m still bad.', true);
 
+-- Sample data for originalPolicyNumbers table.
+insert into originalPolicyNumbers (complaintReference, originalPolicyNumber) values (1, '16665-ABP-001');
+insert into originalPolicyNumbers (complaintReference, originalPolicyNumber) values (2, '12745-DDF-002');
+insert into originalPolicyNumbers (complaintReference, originalPolicyNumber) values (3, '34523-RGL-171');
+insert into originalPolicyNumbers (complaintReference, originalPolicyNumber) values (4, '15674-AFD-045');
+insert into originalPolicyNumbers (complaintReference, originalPolicyNumber) values (5, '34956-FDW-138');
+insert into originalPolicyNumbers (complaintReference, originalPolicyNumber) values (6, '73689-GTE-150');
+
 -- Sample data for users table.
 delete from users;
 insert into users (username, password, enabled) values ('JacenSolo_9ABY', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
