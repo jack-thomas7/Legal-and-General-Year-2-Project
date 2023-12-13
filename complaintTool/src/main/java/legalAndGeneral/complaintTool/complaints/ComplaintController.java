@@ -118,6 +118,11 @@ public class ComplaintController {
 
         Complaint complaint = complaintService.getComplaint(reference);
 
+        // Adds list of complaints with the same policy number as this complaint to the model and view.
+        List<Complaint> linkedComplaints = complaintService.getLinkedComplaints(complaint.getPolicyNumber());
+        linkedComplaints.remove(complaint); // Removes the currently displayed complaint from the list so that it doesn't appear in its own linked table.
+        modelAndView.addObject("linkedComplaints", linkedComplaints);
+
         // If the complaint doesn't exist, redirect to the complaints list.
         if (complaint == null) {
             ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/complaints");
@@ -160,15 +165,18 @@ public class ComplaintController {
         try{
             if (referenceInput == reference) {
                 errorAlert = "You cannot link a complaint to itself!";
+            }else if (complaintService.getLinkedComplaints(complaintService.getComplaint(reference).getPolicyNumber())
+                    .contains(complaintService.getComplaint(referenceInput)))
+            {
+                // Runs if linked complaint list already contains the complaint with the inputted reference.
+                errorAlert = "These complaints are already linked!";
             }else{
-                // Will catch error if the reference does not exist.
-                complaintService.getComplaint(referenceInput);
-
+                complaintService.getComplaint(referenceInput); // Will catch error if the reference does not exist.
                 complaintService.linkComplaints(referenceInput, complaintService.getComplaint(reference).getPolicyNumber());
             }
 
-            // Redirects user to the details page of the complaint they just linked.
-            ModelAndView modelAndView = new ModelAndView("redirect:/complaints/" + referenceInput);
+            // Redirects user back to the same complaint details page.
+            ModelAndView modelAndView = new ModelAndView("redirect:/complaints/" + reference);
             return modelAndView;
         }catch (Exception e){
             if (referenceInput == null){
