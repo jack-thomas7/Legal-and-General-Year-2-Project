@@ -46,7 +46,7 @@ public class SecurityConfig {
 )
                 .formLogin(form -> form.loginPage("/login")
                         .permitAll()
-                        .defaultSuccessUrl("/home", false))
+                        .defaultSuccessUrl("/correctLogin", false))
                 .logout((l) -> l.permitAll()
                         .logoutSuccessUrl("/login"))
                 .exceptionHandling(exceptionHandling -> exceptionHandling
