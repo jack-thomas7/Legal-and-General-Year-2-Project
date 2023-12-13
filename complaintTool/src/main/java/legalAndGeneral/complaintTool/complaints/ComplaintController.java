@@ -158,17 +158,21 @@ public class ComplaintController {
     @PostMapping("/complaints/{reference}")
     public ModelAndView linkComplaints(@PathVariable Long reference, Long referenceInput){
         try{
-            // Will catch error if the reference does not exist.
-            complaintService.getComplaint(referenceInput);
+            if (referenceInput == reference) {
+                errorAlert = "You cannot link a complaint to itself!";
+            }else{
+                // Will catch error if the reference does not exist.
+                complaintService.getComplaint(referenceInput);
 
-            complaintService.linkComplaints(referenceInput, complaintService.getComplaint(reference).getPolicyNumber());
+                complaintService.linkComplaints(referenceInput, complaintService.getComplaint(reference).getPolicyNumber());
+            }
 
             // Redirects user to the details page of the complaint they just linked.
             ModelAndView modelAndView = new ModelAndView("redirect:/complaints/" + referenceInput);
             return modelAndView;
         }catch (Exception e){
             if (referenceInput == null){
-                errorAlert = "Please input a reference number.";
+                errorAlert = "Please input a reference number!";
             }else {
                 errorAlert = "Reference number " + referenceInput + " does not exist!";
             }
