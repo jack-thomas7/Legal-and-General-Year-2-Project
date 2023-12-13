@@ -15,7 +15,7 @@ insert into complaints (complainantName, policyHolder, policyNumber, handlerName
                         fourWeekDue, eightWeekDue, dateSubmitted, dateResolved, street, houseNumber, city,
                         postcode, complainantAddress, telephoneNumber, methodLogged, distress, inconvenience,
                         financialLoss, dissatisfaction, isRegulatory, FCA_Comment, additionalComments, isOpen)
-values ('Heather Glenn', 'Maxwell Glenn', '12745-DDF-002', 'Karen Page', '2023-07-22',
+values ('Heather Glenn', 'Maxwell Glenn', '16665-ABP-001', 'Karen Page', '2023-07-22',
         '2023-07-27', '2023-08-22', '2023-09-22', '2023-07-02 11:27', 'Unresolved.', 'High Balcony', '12',
         'Central Park West NYC', 'GI60 FGN', '12 High Balcony, Central Park West NYC', '07432343457', 'Letter',
         false, true, false, false, true,
