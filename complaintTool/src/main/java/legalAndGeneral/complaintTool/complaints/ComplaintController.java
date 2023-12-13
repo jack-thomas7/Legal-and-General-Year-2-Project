@@ -157,7 +157,7 @@ public class ComplaintController {
         }
     }
 
-    @GetMapping("/complaints/edit/{reference}")
+    @GetMapping("/complaint/edit/{reference}")
     public ModelAndView showEditForm(@PathVariable Long reference, Model model) {
         ModelAndView modelAndView = new ModelAndView("/complaint/editComplaint");
 
