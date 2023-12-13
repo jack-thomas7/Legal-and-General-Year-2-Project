@@ -138,4 +138,8 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
             submitComplaint(existingComplaint);
         }
     }
+
+    public List<Complaint> getLinkedComplaints(String policyNumber){
+        return complaintRepository.getLinkedComplaints(policyNumber);
+    }
 }

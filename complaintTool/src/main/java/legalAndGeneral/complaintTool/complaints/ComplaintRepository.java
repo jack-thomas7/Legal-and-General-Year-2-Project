@@ -12,4 +12,5 @@ public interface ComplaintRepository {
     Integer getHighestReference();
     void closeComplaint(Long reference);
     void linkComplaints(Long reference, String policyNumber);
+    List<Complaint> getLinkedComplaints(String policyNumber);
 }

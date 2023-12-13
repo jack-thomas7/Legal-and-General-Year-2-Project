@@ -118,6 +118,11 @@ public class ComplaintController {
 
         Complaint complaint = complaintService.getComplaint(reference);
 
+        // Adds list of complaints with the same policy number as this complaint to the model and view.
+        List<Complaint> linkedComplaints = complaintService.getLinkedComplaints(complaint.getPolicyNumber());
+        linkedComplaints.remove(complaint); // Removes the currently displayed complaint from the list so that it doesn't appear in its own linked table.
+        modelAndView.addObject("linkedComplaints", linkedComplaints);
+
         // If the complaint doesn't exist, redirect to the complaints list.
         if (complaint == null) {
             ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/complaints");

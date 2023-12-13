@@ -113,7 +113,38 @@
     <input type="submit" class="btn btn-primary" value="Delete"></input>
 </form>
 
-<br>
+    <br><br>
+
+    <!--Beginning of Linked Complaints section.-->
+    <h1>Linked Complaints</h1><hr>
+
+    <!--If there are no linked complaints, message displayed. Else, linked complaints table displayed.-->
+    <div th:switch="${#lists.size(linkedComplaints)}">
+        <div th:case="'0'" class="text text-center text-muted">
+            <br>
+            This complaint is unlinked.
+            <br>
+        </div>
+        <div th:case="*">
+            <table class="table table-bordered">
+                <thead>
+                <td>ID</td>
+                <td>Complainant Name</td>
+                <td>Regulatory?</td>
+                <td>Open Status</td>
+                </thead>
+                <tbody>
+                <tr th:each="complaint : ${linkedComplaints}">
+                    <td th:text="${complaint.complaintReference}"></td>
+                    <td><a th:href="@{/complaints/{complaintReference} (complaintReference=${complaint.complaintReference})}" th:text="${complaint.complainantName}"/></td>
+                    <td th:text="${complaint.isRegulatory}"></td>
+                    <td th:text="${complaint.isOpen}"></td>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <br>
 <a class="btn btn-primary" href="/complaints">Back</a>
 
 <script src="http://localhost:8080/js/complaintDetails.js"></script>
