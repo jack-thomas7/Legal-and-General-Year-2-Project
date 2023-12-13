@@ -165,15 +165,18 @@ public class ComplaintController {
         try{
             if (referenceInput == reference) {
                 errorAlert = "You cannot link a complaint to itself!";
+            }else if (complaintService.getLinkedComplaints(complaintService.getComplaint(reference).getPolicyNumber())
+                    .contains(complaintService.getComplaint(referenceInput)))
+            {
+                // Runs if linked complaint list already contains the complaint with the inputted reference.
+                errorAlert = "These complaints are already linked!";
             }else{
-                // Will catch error if the reference does not exist.
-                complaintService.getComplaint(referenceInput);
-
+                complaintService.getComplaint(referenceInput); // Will catch error if the reference does not exist.
                 complaintService.linkComplaints(referenceInput, complaintService.getComplaint(reference).getPolicyNumber());
             }
 
-            // Redirects user to the details page of the complaint they just linked.
-            ModelAndView modelAndView = new ModelAndView("redirect:/complaints/" + referenceInput);
+            // Redirects user back to the same complaint details page.
+            ModelAndView modelAndView = new ModelAndView("redirect:/complaints/" + reference);
             return modelAndView;
         }catch (Exception e){
             if (referenceInput == null){
