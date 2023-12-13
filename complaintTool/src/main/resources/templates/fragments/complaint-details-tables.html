@@ -14,15 +14,15 @@
         <thead>
         <td>Reference Number</td>
         <td>Complainant Name</td>
-        <td>Distress Type</td>
+        <td>Complaint Type</td>
         <td>Open Status</td>
         <td>Date Logged</td>
         </thead>
         <tbody>
-        <tr th:each="customerComplaint : ${customerComplaints}">
+        <tr th:each="customerComplaint, i : ${customerComplaints}">
             <td th:text="${customerComplaint.complaintReference}"></td>
             <td><a th:href="@{/complaints/{reference} (reference=${customerComplaint.complaintReference})}" th:text="${customerComplaint.complainantName}"/></td>
-            <td th:text="${distressType}"></td>
+            <td th:text="${distressType[i.index]}"></td>
             <td th:text="${customerComplaint.isOpen}"></td>
             <td th:text="${customerComplaint.dateLogged}"></td>
         </tbody>

@@ -39,7 +39,7 @@ public class SecurityConfig {
                         .requestMatchers("/complaint").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
                         .requestMatchers("/complaints/{id}").hasAnyRole( "Admin", "AssessorT2", "AssessorT1", "Customer")
                         .requestMatchers("/complaints/edit{id}").hasAnyRole("Admin", "AssessorT2")
-                        .requestMatchers("/home").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
+                        .requestMatchers("/home").hasAnyRole("Admin", "AssessorT2", "AssessorT1", "Customer")
                         .requestMatchers("/search").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
                         .requestMatchers("/complaints/close/{reference}").hasAnyRole( "Admin", "AssessorT2")
                         .anyRequest().hasRole("Admin")

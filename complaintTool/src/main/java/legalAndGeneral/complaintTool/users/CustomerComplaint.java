@@ -10,7 +10,7 @@ public class CustomerComplaint {
     private String userName;
     private long complaintReference;
     private String complainantName;
-    private boolean distress;
+    private Boolean distress;
     private Boolean inconvenience;
     private Boolean financialLoss;
     private Boolean dissatisfaction;

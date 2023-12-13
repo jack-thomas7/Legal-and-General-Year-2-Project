@@ -18,6 +18,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -46,6 +47,13 @@ public class ComplaintController {
     // The home page where the form to submit a complaint is displayed.
     @GetMapping("/home")
     public ModelAndView submitComplaint(){
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+
+        // Just for a cleaner log in for the customer, redirect them to the complaints page since they will want that as a landing.
+        if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Customer"))){
+            ModelAndView modelAndView = new ModelAndView("redirect:/complaints");
+            return modelAndView;
+        }
         ModelAndView modelAndView = new ModelAndView("/complaint/home-page");
         Complaint emptyComplaint = new Complaint();
         modelAndView.addObject("complaint", emptyComplaint);
@@ -82,6 +90,24 @@ public class ComplaintController {
             System.out.println(auth.getName() + " is logged in.");
             modelAndView.addObject("customerComplaints", cusComplaints);
             modelAndView.addObject("customerTableShow", true);
+
+            // Done in the controller because it's a small bit of code, and it's not worth making a service for it.
+            List<String> distressTypes = new ArrayList<>();
+            for(int i=0; i<cusComplaints.size(); i++){
+                if(cusComplaints.get(i).getDistress()){
+                    distressTypes.add("Distress");
+                } else if(cusComplaints.get(i).getInconvenience()){
+                    distressTypes.add("Inconvenience");
+                } else if(cusComplaints.get(i).getFinancialLoss()){
+                    distressTypes.add("Financial Loss");
+                } else if(cusComplaints.get(i).getDissatisfaction()){
+                    distressTypes.add("Dissatisfaction");
+                }
+            }
+            modelAndView.addObject("distressType", distressTypes);
+
+            System.out.println(distressTypes + " distress types");
+            return modelAndView;
         }
 
         // No one should reach this point so just in case redirect to 403 page.
@@ -134,33 +160,12 @@ public class ComplaintController {
             ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/complaints");
             return modelAndViewRedirect;
         }
+
         modelAndView.addObject("complaint", complaint);
 
-        // This checks the user authorities and adds the relevant javascript to the page.
-        if (auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Admin"))) {
+        // If the role is of customer then show their complaints page
+        if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Customer"))){
 
-            modelAndView.addObject("updateButton", "/js/complaintUpdateButton.js");
-            System.out.println("Admin");
-            return modelAndView;
-
-        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT2"))){
-
-            modelAndView.addObject("updateButton", "/js/complaintUpdateButton.js");
-            // This removes the delete button from the page.
-            modelAndView.addObject("deleteButton", "/js/complaintDeleteButton.js");
-            System.out.println("T2");
-            return modelAndView;
-
-        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT1"))){
-
-            // This removes the delete button from the page.
-            modelAndView.addObject("deleteButton", "/js/complaintDeleteButton.js");
-            System.out.println("T1");
-            return modelAndView;
-
-        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Customer"))){
-            // We need to SELECT * FROM user_complaints_view WHERE username = auth.getName()
-            // if there is a match with this id and the complaint id then we can display the page.
             List<CustomerComplaint> cusComplaints = complaintService.getCustomersComplaintsByReference(auth.getName(), reference);
 
             if (cusComplaints.size() == 0){
@@ -170,10 +175,8 @@ public class ComplaintController {
                 return modelAndView;
             }
         }
-        // This should theoretically never be reached as the security should prevent it.
-        System.out.println("403 Redirect");
-        ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/403");
-        return modelAndViewRedirect;
+        // This will be reached for any other authorised users
+        return modelAndView;
     }
 
     // Post to remove from the complaint object
@@ -278,6 +281,7 @@ public class ComplaintController {
     public ModelAndView getUsers(@PathVariable Long reference, HttpSession session){
         ModelAndView modelAndView = new ModelAndView("complaint/complaint-users-list");
 
+        // The session attribute is just the return for if adding a user to a complaint was successful or not.
         if(session.getAttribute("addUserReturnStatement") == null){
             session.setAttribute("addUserReturnStatement", "");
             session.removeAttribute("addUserReturnStatement");
@@ -286,7 +290,6 @@ public class ComplaintController {
         modelAndView.addObject("complaintUsers", complaintUsers);
         modelAndView.addObject("returnStatement", session.getAttribute("addUserReturnStatement"));
         session.removeAttribute("addUserReturnStatement");
-        System.out.println(session.getAttribute("addUserReturnStatement") + "on get mapping");
 
         return modelAndView;
     }
@@ -297,7 +300,6 @@ public class ComplaintController {
 
         session.setAttribute("addUserReturnStatement", complaintService.postUserNameToUser_Complaints(newUser, reference));
 
-        System.out.println(session.getAttribute("addUserReturnStatement") + "on post mapping");
         ModelAndView modelAndView = new ModelAndView("redirect:/complaints/{reference}/users");
         return modelAndView;
     }
