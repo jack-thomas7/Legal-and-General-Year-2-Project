@@ -141,7 +141,11 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
 
     public void linkComplaints(Long reference, String policyNumber){
         String sql = "UPDATE complaints SET policyNumber = ? WHERE complaintReference = ?";
+        String storeOldPolicyNumber = "INSERT INTO originalPolicyNumbers (complaintReference, originalPolicyNumber) values = (?,?)";
+        String originalPolicyNumber = getComplaint(reference).getPolicyNumber();
+        System.out.println("Stored original policy number for Reference #" + reference + ": " + originalPolicyNumber);
         jdbc.update(sql, policyNumber, reference);
+        jdbc.update(storeOldPolicyNumber, reference, originalPolicyNumber);
     }
 
     public List<Complaint> getLinkedComplaints(String policyNumber){
