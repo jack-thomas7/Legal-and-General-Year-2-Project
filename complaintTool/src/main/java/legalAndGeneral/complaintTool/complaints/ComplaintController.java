@@ -163,7 +163,7 @@ public class ComplaintController {
 
         modelAndView.addObject("complaint", complaint);
 
-        // If the role is of customer then show their complaints page
+        // If the role is of customer and they dont have access then redirect to the complaints list.
         if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Customer"))){
 
             List<CustomerComplaint> cusComplaints = complaintService.getCustomersComplaintsByReference(auth.getName(), reference);
@@ -279,8 +279,19 @@ public class ComplaintController {
     // Mapping for the page that shows all users connected to a certain complaint.
     @GetMapping("complaints/{reference}/users")
     public ModelAndView getUsers(@PathVariable Long reference, HttpSession session){
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         ModelAndView modelAndView = new ModelAndView("complaint/complaint-users-list");
 
+        // If the role is of customer then show their complaints page
+        if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Customer"))){
+
+            List<CustomerComplaint> cusComplaints = complaintService.getCustomersComplaintsByReference(auth.getName(), reference);
+
+            if (cusComplaints.size() == 0){
+                ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/complaints");
+                return modelAndViewRedirect;
+            }
+        }
         // The session attribute is just the return for if adding a user to a complaint was successful or not.
         if(session.getAttribute("addUserReturnStatement") == null){
             session.setAttribute("addUserReturnStatement", "");
