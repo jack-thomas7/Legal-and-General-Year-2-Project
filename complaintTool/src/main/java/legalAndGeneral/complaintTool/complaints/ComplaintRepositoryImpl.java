@@ -102,7 +102,7 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
                 complaint.getIsOpen()
         );
 
-        storeOriginalPolicyNumber(complaint.getComplaintReference()); // Inserts the policy number into the database so that it can be unlinked.
+//        storeOriginalPolicyNumber(complaint.getComplaintReference()); // Inserts the policy number into the database so that it can be unlinked.
     }
 
     public void deleteComplaint(Long reference) {
@@ -143,8 +143,8 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
 
     // Saves the old policy number so the complaint can be unlinked (deletes any previous entries first to avoid duplicates.
     public void storeOriginalPolicyNumber(Long reference){
-        String storeOldPolicyNumber = "INSERT INTO originalPolicyNumbers (complaintReference, originalPolicyNumber) values = (?,?)";
-        String removePreviousPolicyNumber = "IF EXISTS(DELETE FROM originalPolicyNumbers WHERE complaintReference = ?)";
+        String removePreviousPolicyNumber = "DELETE FROM originalPolicyNumbers WHERE complaintReference = ?";
+        String storeOldPolicyNumber = "INSERT INTO originalPolicyNumbers (complaintReference, originalPolicyNumber) values (?,?)";
 
         String originalPolicyNumber = getComplaint(reference).getPolicyNumber();
         System.out.println("Stored original policy number for Reference #" + reference + ": " + originalPolicyNumber);
@@ -155,9 +155,8 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
 
     public void linkComplaints(Long reference, String policyNumber){
         String sql = "UPDATE complaints SET policyNumber = ? WHERE complaintReference = ?";
-
-        jdbc.update(sql, policyNumber, reference);
         storeOriginalPolicyNumber(reference);
+        jdbc.update(sql, policyNumber, reference);
     }
 
     public List<Complaint> getLinkedComplaints(String policyNumber){
