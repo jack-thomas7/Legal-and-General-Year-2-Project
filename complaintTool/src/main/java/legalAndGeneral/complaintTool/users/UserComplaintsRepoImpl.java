@@ -9,6 +9,9 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class UserComplaintsRepoImpl implements UserComplaintsRepository{
 
+
+    // Repository used for grabbing all complaints associated with a user and showing it to them on /complaints
+    // and other similar tasks
     private JdbcTemplate jdbc;
     private RowMapper<CustomerComplaint> userComplaintMapper;
     private RowMapper<User> usersByComplaintComplaintMapper;
@@ -21,6 +24,7 @@ public class UserComplaintsRepoImpl implements UserComplaintsRepository{
         setUserIsAlreadyAssignedMapper();
     }
 
+    // Used to map to the CustomerComplaint object, used for grabbing all complaints associated with a user and showing it to them on /complaints
     private void setUserComplaintMapper(){
         userComplaintMapper = (rs, i) -> new CustomerComplaint(
                 rs.getString("userName"),
@@ -35,6 +39,7 @@ public class UserComplaintsRepoImpl implements UserComplaintsRepository{
         );
     }
 
+    // Used for grabbing all users associated with a complaint
     private void setUsersByComplaintComplaintMapper(){
         usersByComplaintComplaintMapper = (rs, i) -> new User(
                 rs.getString("userName"),
@@ -42,6 +47,7 @@ public class UserComplaintsRepoImpl implements UserComplaintsRepository{
         );
     }
 
+    // Used to check if a user is already assigned to a complaint
     private void setUserIsAlreadyAssignedMapper(){
         userIsAlreadyAssignedMapper = (rs, i) -> new UserComplaints(
                 rs.getString("userName"),
@@ -61,15 +67,14 @@ public class UserComplaintsRepoImpl implements UserComplaintsRepository{
         return jdbc.query(sql, userComplaintMapper, customerUserName, findingReference);
     }
 
+    // Gets all customers that are attached to a complaint reference
     public List<User> getAllCustomersByComplaintReference(Long complaintReference){
-        // need the sql to grab the user name and real name from the user_complaints_view
-//        String sql ="select username, realName from users where username = (select username from user_complaints_view where complaintReference = ?)";
-
         String sql = "SELECT users.username, users.realName FROM users INNER JOIN user_complaints_view ON users.username = user_complaints_view.username WHERE complaintReference = ?";
         // String sql = "select * from user_complaints_view where complaintReference = ?";
         return jdbc.query(sql, usersByComplaintComplaintMapper, complaintReference);
     }
 
+    // Used for adding a new user to a complaint, checks if the user is already in the complaint, if the user exists, and if all passes then it adds them to the db
     public String postUserNameToUser_Complaints(String userName, Long complaintReference){
         String userIsAlreadyInComplaintsQuery = "select * from user_complaints where username = ? AND complaintReference = ?";
         String userExistsQuery = "select username, realName from users where username = ?";
@@ -84,6 +89,7 @@ public class UserComplaintsRepoImpl implements UserComplaintsRepository{
         return "Success";
     }
 
+    // Remove a user from a complaint
     public void deleteUserFromComplaints(String userName){
         String sql = "delete from user_complaints where username = ?";
         jdbc.update(sql, userName);

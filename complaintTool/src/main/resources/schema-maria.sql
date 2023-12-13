@@ -85,16 +85,3 @@ select u.username as username, CONCAT('ROLE_', r.authorityName) as authority
 from users u
         inner join user_authorities ur on u.username = ur.username
         inner join authorities r on ur.authorityID = r.authorityID;
-
-
-# -- Set user authorities whenever a new complaint is created so they can access the appropriate url
-# DELIMITER $$
-# CREATE TRIGGER new_complaint_authority
-#     BEFORE INSERT on complaints
-#     FOR EACH ROW
-# BEGIN
-#     -- NOT COMPLETE
-#     INSERT INTO user_complaints (username, complaintReference) VALUES ( NEEDS TO BE THE MF GEEZERS USERNAME PULLED FROM MY ASS, NEW.complaintReference);
-#
-# END$$
-# DELIMITER ;
