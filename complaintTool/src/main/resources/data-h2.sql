@@ -64,28 +64,27 @@ values ('SMelvin Potter', 'Betsy Beatty', '34523-RGL-171', 'Becky Blake', '2023-
 -- Sample data for users table.
 delete from users;
 
-insert into users (username, realName, password, enabled) values ('The_One_Below', 'Matthew Murdock', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
-insert into users (username, realName, password, enabled) values ('JacenSolo_9ABY', 'Heather Glenn', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
-insert into users (username, realName, password, enabled) values ('GantoriStreen', 'Melvin Potter', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('MurdockM', 'Matthew Murdock', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('GlennH', 'Heather Glenn', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('PotterM', 'Melvin Potter', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
 
-insert into users (username, realName, password, enabled) values ('NOTThe_One_Below', 'Matthew MurDER', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
-insert into users (username, realName, password, enabled) values ('NOTJacenSolo_9ABY', 'Heather Glenn', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
-insert into users (username, realName, password, enabled) values ('420BlazeItSmelvin', 'SMelvin Potter', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('NOTMurdockM', 'Matthew MurDER', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('NOTGlennH', 'Weather Wlenn', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('NOTSMelvinP', 'SMelvin Potter', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
 
 -- Sample data just for authority testing purposes.
-insert into users (username, realName, password, enabled) values ('Admin', 'Test Admin Name', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
-insert into users (username, realName, password, enabled) values ('AssessorT2', 'Test AssessorT2 Name', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
-insert into users (username, realName, password, enabled) values ('AssessorT1', 'Test AssessorT1 Name', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
-insert into users (username, realName, password, enabled) values ('Customer', 'Test Customer Name', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('LesterM', 'Moe Lester', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('HuntM', 'Mike Hunt', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('DoverB', 'Ben Dover', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
 
 
 
 -- Sample data for comments table (With customer comments if we add customer level of access in the future).
 delete from comments;
-insert into comments (complaintReference, username, complaintComment, dateCommented) values (1, 'The_One_Below', 'Hi Matthew, we''re sorry to hear about your problem. Our team is working on a solution', '13-04-2023 10:00:00');
+insert into comments (complaintReference, username, complaintComment, dateCommented) values (1, 'MurdockM', 'Hi Matthew, we''re sorry to hear about your problem. Our team is working on a solution', '13-04-2023 10:00:00');
 -- insert into comments (complaintReference, username, complaintComment, dateCommented) values (1, 'I can't read your comment. I am blind.', '14-04-2023 09:15:00');
-insert into comments (complaintReference, username, complaintComment, dateCommented) values (2, 'JacenSolo_9ABY', 'Hello Heather, we''re sorry to hear about your problem. Can you please give us more information about your specific issue?', '23-07-2023 11:27:33');
-insert into comments (complaintReference, username, complaintComment, dateCommented) values (3, 'GantoriStreen', 'Hey Melvin, we''re sorry to hear about your problem. Can you please tell us more about your specific issue so we can get to work helping you?', '01-11-2023 10:03:47');
+insert into comments (complaintReference, username, complaintComment, dateCommented) values (2, 'GlennH', 'Hello Heather, we''re sorry to hear about your problem. Can you please give us more information about your specific issue?', '23-07-2023 11:27:33');
+insert into comments (complaintReference, username, complaintComment, dateCommented) values (3, 'PotterM', 'Hey Melvin, we''re sorry to hear about your problem. Can you please tell us more about your specific issue so we can get to work helping you?', '01-11-2023 10:03:47');
 -- insert into comments (complaintReference, username, complaintComment, dateCommented) values (3, 'Hello. There's a man going around beating up women and people think it's me but it isn't. He looks like me though.', '01-11-2023 13:08:47');
 -- insert into comments (complaintReference, username, complaintComment, dateCommented) values (3, 'Damn.', '02-11-2023 12:32:47');
 
@@ -98,26 +97,24 @@ insert into authorities (authorityName) values ('Customer');
 
 -- Sample data for user_authorities table.
 delete from user_authorities;
-insert into user_authorities values ('The_One_Below', 4);
-insert into user_authorities values ('JacenSolo_9ABY', 4);
-insert into user_authorities values ('GantoriStreen', 4);
+insert into user_authorities values ('MurdockM', 4);
+insert into user_authorities values ('GlennH', 4);
+insert into user_authorities values ('PotterM', 4);
 
-insert into user_authorities values ('NOTThe_One_Below', 4);
-insert into user_authorities values ('NOTJacenSolo_9ABY', 4);
-insert into user_authorities values ('420BlazeItSmelvin', 4);
+insert into user_authorities values ('NOTMurdockM', 4);
+insert into user_authorities values ('NOTGlennH', 4);
+insert into user_authorities values ('NOTSMelvinP', 4);
 
-insert into user_authorities values ('Admin', 1);
-insert into user_authorities values ('AssessorT2', 2);
-insert into user_authorities values ('AssessorT1', 3);
+insert into user_authorities values ('LesterM', 1);
+insert into user_authorities values ('HuntM', 2);
+insert into user_authorities values ('Ben Dover', 3);
 
 -- Sample data for user_complaints table.
 delete from user_complaints;
-insert into user_complaints values ('The_One_Below', 1);
-insert into user_complaints values ('JacenSolo_9ABY', 2);
-insert into user_complaints values ('GantoriStreen', 3);
+insert into user_complaints values ('MurdockM', 1);
+insert into user_complaints values ('GlennH', 2);
+insert into user_complaints values ('PotterM', 3);
 
-insert into user_complaints values ('NOTThe_One_Below', 4);
-insert into user_complaints values ('NOTJacenSolo_9ABY', 5);
-insert into user_complaints values ('420BlazeItSmelvin', 6);
-
-insert into user_complaints values ('Customer', 1);
+insert into user_complaints values ('NOTMurdockM', 4);
+insert into user_complaints values ('NOTGlennH', 5);
+insert into user_complaints values ('NOTSMelvinP', 6);
