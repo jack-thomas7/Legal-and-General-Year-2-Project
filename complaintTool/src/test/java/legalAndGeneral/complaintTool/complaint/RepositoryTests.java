@@ -138,7 +138,7 @@ public class RepositoryTests {
 
         // Then the information for the first complaint should be displayed.
         assertTrue(content.contains("<td>Matthew Murdock</td>"));
-        assertTrue(content.contains("<td>DD18 BJM</td>"));
+        assertTrue(content.contains("<td>DD18 6JM</td>"));
         assertTrue(content.contains("<td>Kingpin blew my house up.</td>"));
     }
 
