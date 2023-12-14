@@ -23,7 +23,6 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-// ... (imports and annotations)
 
 public class commentTests {
 
@@ -34,7 +33,7 @@ public class commentTests {
     private ComplaintController complaintController;
 
     @Test
-    public void testAddComment() {
+    public void ShouldAddComment() {
         // Mocks the objects
         Comment newComment = new Comment();
         newComment.setComplaintReference(1L);
