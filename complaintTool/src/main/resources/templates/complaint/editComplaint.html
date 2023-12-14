@@ -13,6 +13,7 @@
 <br>
 
 <form action="/updateComplaint" method="post" th:object="${complaint}" onsubmit="return complaintEditValidation()">
+  <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
 
   <div>
     <label for="complaintReference">Complaint Reference:</label>
