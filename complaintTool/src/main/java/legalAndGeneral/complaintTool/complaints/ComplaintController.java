@@ -50,7 +50,7 @@ public class ComplaintController {
     // Stores the error message to be outputted under different conditions.
     String errorAlert = "";
 
-    public ComplaintController(ComplaintService aComplaintService, ComplaintProcessor aComplaintProcessor, dateRegSorter aDateRegSorter){
+//    public ComplaintController(ComplaintService aComplaintService, ComplaintProcessor aComplaintProcessor, dateRegSorter aDateRegSorter){
 
     @Autowired  // Inject the CommentService through the constructor
     public ComplaintController(ComplaintService aComplaintService, CommentService aCommentService,
@@ -165,7 +165,7 @@ public class ComplaintController {
 
     // Displays the details of a specific complaint based on the reference number in the URL.
     @GetMapping("/complaints/{reference}")
-    public ModelAndView getComplaint(@PathVariable Long reference, Model model){
+    public ModelAndView getComplaint(@PathVariable Long reference, Model model) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 
         ModelAndView modelAndView = new ModelAndView("complaint/complaint-details");
@@ -189,41 +189,29 @@ public class ComplaintController {
             ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/complaints");
             return modelAndViewRedirect;
         }
-
-        modelAndView.addObject("complaint", complaint);
-
-        // If the role is of customer and they dont have access then redirect to the complaints list.
-        if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Customer"))){
-
-            List<CustomerComplaint> cusComplaints = complaintService.getCustomersComplaintsByReference(auth.getName(), reference);
-            // If the customer doesn't have access (0 returned items) to the complaint then redirect to the complaints list.
-            if (cusComplaints.size() == 0){
-                ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/complaints");
-                return modelAndViewRedirect;
-            } else{
-                return modelAndView;
-            }
-        }
-        // This will be reached for any other authorised users
-        return modelAndView;
-    }
         // Fetch comments for the given complaint reference
         List<Comment> comments = commentService.getComments(reference); // Use commentService here
         modelAndView.addObject("comments", comments);
 
-        // This checks the user authorities and adds the relevant javascript to the page.
-        if (auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Admin"))) {
-            modelAndView.addObject("updateButton", "/js/complaintUpdateButton.js");
-            System.out.println("Admin");
-            return modelAndView;
+        modelAndView.addObject("complaint", complaint);
 
-        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT2"))) {
-            modelAndView.addObject("updateButton", "/js/complaintUpdateButton.js");
-            // This removes the delete button from the page.
-            modelAndView.addObject("deleteButton", "/js/complaintDeleteButton.js");
-            System.out.println("T2");
-            return modelAndView;
+        // If the role is of customer and they dont have access then redirect to the complaints list.
+        if (auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Customer"))) {
 
+            List<CustomerComplaint> cusComplaints = complaintService.getCustomersComplaintsByReference(auth.getName(), reference);
+            // If the customer doesn't have access (0 returned items) to the complaint then redirect to the complaints list.
+            if (cusComplaints.size() == 0) {
+                ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/complaints");
+                return modelAndViewRedirect;
+            } else {
+                return modelAndView;
+            }
+
+
+        }
+        // This will be reached for any other authorised users
+        return modelAndView;
+    }
     // Links complaints by setting them to have the same policy number.
     @PostMapping("/complaints/{reference}")
     public ModelAndView linkComplaints(@PathVariable Long reference, Long referenceInput){
@@ -242,12 +230,8 @@ public class ComplaintController {
 
             // Redirects user back to the same complaint details page.
             ModelAndView modelAndView = new ModelAndView("redirect:/complaints/" + reference);
-        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT1"))) {
-            // This removes the delete button from the page.
-            modelAndView.addObject("deleteButton", "/js/complaintDeleteButton.js");
-            System.out.println("T1");
-            return modelAndView;
-        }
+
+
         // This should theoretically never be reached as the security should prevent it.
         System.out.println("403 Redirect");
         ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/403");

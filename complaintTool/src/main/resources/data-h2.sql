@@ -95,11 +95,6 @@ insert into users (username, realName, password, enabled) values ('MelvinS', 'Sa
 
 -- Sample data for comments table (With customer comments if we add customer level of access in the future).
 delete from comments;
-insert into comments (complaintReference, username, complaintComment, dateCommented) values (1, 'The_One_Below', 'Hi Matthew, we''re sorry to hear about your problem. Our team is working on a solution', '13-04-2023 10:00:00');
-insert into comments (complaintReference, username, complaintComment, dateCommented) values (1, 'JacenSolo_9ABY', 'hi im also here', '14-04-2023 09:15:00');
-insert into comments (complaintReference, username, complaintComment, dateCommented) values (2, 'JacenSolo_9ABY', 'Hello Heather, we''re sorry to hear about your problem. Can you please give us more information about your specific issue?', '23-07-2023 11:27:33');
-insert into comments (complaintReference, username, complaintComment, dateCommented) values (3, 'GantoriStreen', 'Hey Melvin, we''re sorry to hear about your problem. Can you please tell us more about your specific issue so we can get to work helping you?', '01-11-2023 10:03:47');
--- insert into comments (complaintReference, username, complaintComment, dateCommented) values (3, 'Hello. There''s a man going around beating up women and people think it''s me but it isn''t. He looks like me though.', '01-11-2023 13:08:47');
 insert into comments (complaintReference, username, complaintComment, dateCommented) values (1, 'MurdockM', 'Hi Matthew, we''re sorry to hear about your problem. Our team is working on a solution', '13-04-2023 10:00:00');
 -- insert into comments (complaintReference, username, complaintComment, dateCommented) values (1, 'I can't read your comment. I am blind.', '14-04-2023 09:15:00');
 insert into comments (complaintReference, username, complaintComment, dateCommented) values (2, 'GlennH', 'Hello Heather, we''re sorry to hear about your problem. Can you please give us more information about your specific issue?', '23-07-2023 11:27:33');
@@ -112,6 +107,7 @@ delete from authorities;
 insert into authorities (authorityName) values ('Admin');
 insert into authorities (authorityName) values ('AssessorT2');
 insert into authorities (authorityName) values ('AssessorT1');
+insert into authorities (authorityName) values ('Customer');
 
 -- Sample data for user_authorities table.
 delete from user_authorities;
