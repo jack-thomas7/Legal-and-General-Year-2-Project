@@ -144,4 +144,13 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
         }
     }
 
+    public void linkComplaints(Long reference, String policyNumber){
+        String sql = "UPDATE complaints SET policyNumber = ? WHERE complaintReference = ?";
+        jdbc.update(sql, policyNumber, reference);
+    }
+
+    public List<Complaint> getLinkedComplaints(String policyNumber){
+        String sql ="select * from complaints where policyNumber = ?";
+        return jdbc.query(sql, complaintMapper, policyNumber);
+    }
 }

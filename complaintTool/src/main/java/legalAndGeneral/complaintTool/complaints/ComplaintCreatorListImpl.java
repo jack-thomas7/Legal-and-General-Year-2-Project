@@ -134,6 +134,7 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
     public void closeComplaint(Long reference) {
         complaintRepository.closeComplaint(reference);
     }
+    public void linkComplaints(Long reference, String policyNumber){complaintRepository.linkComplaints(reference, policyNumber);}
 
     public void updateComplaint(Complaint complaint) {
         // Find the existing complaint
@@ -166,6 +167,10 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
 
     public void deleteUserFromComplaints(String userName, Long complaintReference) {
         userComplaintsRepository.deleteUserFromComplaints(userName, complaintReference);
+
+    public List<Complaint> getLinkedComplaints(String policyNumber){
+        return complaintRepository.getLinkedComplaints(policyNumber);
+
     }
 }
 

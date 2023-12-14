@@ -53,6 +53,12 @@ public class SecurityConfig {
                 .exceptionHandling(exceptionHandling -> exceptionHandling
                         .accessDeniedPage("/403"));
 
+        // Cross-site scripting countermeasure.
+        http.headers()
+                .xssProtection()
+                .and()
+                .contentSecurityPolicy("script-src-elem 'self'");
+
         return http.build();
     }
 

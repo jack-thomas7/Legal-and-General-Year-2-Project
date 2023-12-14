@@ -20,4 +20,6 @@ public interface ComplaintService {
     List<User> getAllCustomersByComplaintReference(Long complaintReference);
     String postUserNameToUser_Complaints(String userName, Long complaintReference);
     void deleteUserFromComplaints(String userName, Long complaintReference);
+    void linkComplaints(Long reference, String policyNumber);
+    List<Complaint> getLinkedComplaints(String policyNumber);
 }

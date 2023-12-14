@@ -25,6 +25,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class ViewComplaintsTest {
     @Autowired
     private MockMvc mvc;
+
     @MockBean
     private ComplaintService complaintService;
 
@@ -37,7 +38,7 @@ public class ViewComplaintsTest {
     public void shouldGetOneComplaintWithSampleData() throws Exception{
         // Sample complaint.
         Complaint complaint = new Complaint(1L, "Matthew Murdock", "Matthew Murdock", "16665-ABP-001", "Franklin Nelson",
-                "12/04/2023 15:45:54", "17/04/2023 15:45:54", "12/05/2023 15:45:54", "12/06/2023 15:45:54", "", "", "Brownstone",
+                "2023-04-12 15:45", "2023-04-17", "", "", "", "", "Brownstone",
                 "66", "Hell's Kitchen NYC", "DD18 BJM", "66 Brownstone, Hell's Kitchen NYC", "07456893457", "Telephone", false, true, true, false, true,
                 "You'd think accessibility for the blind would be a bare minimum these days.", "Kingpin blew my house up.", true);
 
@@ -60,3 +61,4 @@ public class ViewComplaintsTest {
     }
 
 }
+
