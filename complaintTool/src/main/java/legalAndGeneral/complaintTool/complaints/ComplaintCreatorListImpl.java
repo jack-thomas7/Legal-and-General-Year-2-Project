@@ -167,6 +167,7 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
 
     public void deleteUserFromComplaints(String userName, Long complaintReference) {
         userComplaintsRepository.deleteUserFromComplaints(userName, complaintReference);
+    }
 
     public List<Complaint> getLinkedComplaints(String policyNumber){
         return complaintRepository.getLinkedComplaints(policyNumber);

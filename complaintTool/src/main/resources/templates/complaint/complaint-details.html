@@ -104,17 +104,16 @@
         <td th:text="${complaint.additionalComments}"></td>
     </tr>
 </table>
+    <a th:href="@{/complaints/{reference}/users (reference=${complaint.complaintReference})}">See all linked users</a>
+<br><br>
 
-<br>
-    <br>
     <div sec:authorize="hasAnyRole('Admin', 'AssessorT2')">
         <div th:replace="~{fragments/complaintButtonFragments :: updateButton}"></div>
     </div>
     <div sec:authorize="hasRole('Admin')">
         <div th:replace="~{fragments/complaintButtonFragments :: deleteButton}"></div>
     </div>
-
-    <a th:href="@{/complaints/{reference}/users (reference=${complaint.complaintReference})}">See all linked users</a><br><br>
+    <a class="btn btn-primary" href="/complaints">Back</a>
     <br><br>
 
     <!--Beginning of Linked Complaints section.-->
@@ -147,7 +146,6 @@
     </div>
 
     <br>
-    <a class="btn btn-primary" href="/complaints">Back</a>
 <script src="http://localhost:8080/js/complaintDetails.js"></script>
 
 </div>
