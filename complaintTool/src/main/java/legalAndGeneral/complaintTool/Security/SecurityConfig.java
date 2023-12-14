@@ -33,27 +33,32 @@ public class SecurityConfig {
     public static final String[] ENDPOINTS_WHITELIST = {"/","/403", "/complaint/confirmation", "/js/**", "/css/**", "/images/**", "/emailForm", "/submit-email"};
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(request -> request
+        http
+                .authorizeHttpRequests(request -> request
                         .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
                         .requestMatchers("/complaints").hasAnyRole( "Admin", "AssessorT2", "AssessorT1", "Customer")
                         .requestMatchers("/complaint").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
                         .requestMatchers("/complaints/{id}").hasAnyRole( "Admin", "AssessorT2", "AssessorT1", "Customer")
                         .requestMatchers("/complaints/{id}/users").hasAnyRole( "Admin", "AssessorT2", "AssessorT1", "Customer")
-                        .requestMatchers("/complaints/edit/{id}").hasAnyRole("Admin", "AssessorT2")
+                        .requestMatchers("/complaint/edit/{id}").hasAnyRole("Admin", "AssessorT2")
                         .requestMatchers("/home").hasAnyRole("Admin", "AssessorT2", "AssessorT1", "Customer")
                         .requestMatchers("/search").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
+                        .requestMatchers("/updateComplaint").hasAnyRole("Admin", "AssessorT2")
                         .requestMatchers("/complaints/close/{reference}").hasAnyRole( "Admin", "AssessorT2")
                         .requestMatchers("/complaint/unlink/{reference}").hasAnyRole( "Admin", "AssessorT2")
                         .requestMatchers("/complaints/{id}/users/addUser").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
                         .anyRequest().hasRole("Admin")
                 )
-                .formLogin(form -> form.loginPage("/login")
+                .formLogin(form -> form
+                        .loginPage("/login")
                         .permitAll()
                         .defaultSuccessUrl("/home", false))
-                .logout((l) -> l.permitAll()
+                .logout(logout -> logout
+                        .permitAll()
                         .logoutSuccessUrl("/login"))
                 .exceptionHandling(exceptionHandling -> exceptionHandling
-                        .accessDeniedPage("/403"));
+                        .accessDeniedPage("/403"))
+                .csrf().disable(); // Disable CSRF for now, you may enable it later with proper configuration
 
         // Cross-site scripting countermeasure.
         http.headers()
@@ -76,6 +81,7 @@ public class SecurityConfig {
 
         provider.setPasswordEncoder(passwordEncoder());
         provider.setUserDetailsService(userDetailsService());
+
 
         return provider;
     }

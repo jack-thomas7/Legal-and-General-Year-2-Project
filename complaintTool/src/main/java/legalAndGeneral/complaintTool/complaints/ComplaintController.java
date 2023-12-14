@@ -293,7 +293,7 @@ public class ComplaintController {
         }
     }
 
-    @GetMapping("/complaints/edit/{reference}")
+    @GetMapping("/complaint/edit/{reference}")
     public ModelAndView showEditForm(@PathVariable Long reference, Model model) {
         ModelAndView modelAndView = new ModelAndView("/complaint/editComplaint");
 
@@ -305,16 +305,9 @@ public class ComplaintController {
 
     @PostMapping("/updateComplaint")
     public String updateComplaint(@Valid @ModelAttribute("complaint") Complaint complaint, BindingResult bindingResult, Model model) {
-        if (bindingResult.hasErrors()) {
-            // Handle validation errors
-            return "complaint/editComplaint";
-        } else {
-            // Update the complaint
             complaintService.updateComplaint(complaint);
-
             // Redirect to the updated complaint details page
             return "redirect:/complaints/" + complaint.getComplaintReference();
-        }
     }
 
 

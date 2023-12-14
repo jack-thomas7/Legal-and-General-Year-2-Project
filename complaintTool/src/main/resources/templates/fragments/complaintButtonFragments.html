@@ -7,7 +7,7 @@
 <body>
 
 <!-- Update button - data will only be provided with T2 or higher role-->
-<td th:fragment="updateButton"><form th:action="@{/complaints/edit/__${complaint.complaintReference}__}">
+<td th:fragment="updateButton"><form th:action="@{/complaint/edit/__${complaint.complaintReference}__}">
     <input type="submit" class="btn btn-primary" value="Update"></input>
 </form></td>
 

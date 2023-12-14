@@ -1,5 +1,6 @@
 package legalAndGeneral.complaintTool.complaints;
 
+
 import legalAndGeneral.complaintTool.users.CustomerComplaint;
 import legalAndGeneral.complaintTool.users.User;
 import legalAndGeneral.complaintTool.users.UserComplaintsRepository;
@@ -138,14 +139,37 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
 
     public void updateComplaint(Complaint complaint) {
         // Find the existing complaint
-        Complaint existingComplaint = getComplaint(complaint.getComplaintReference());
+        Complaint existingComplaint = complaint;
+        System.out.print(existingComplaint);
+        LocalDate dateLogged = LocalDate.parse(complaint.getDateLogged());
+        boolean Regulatory = false;
+        if(complaint.getDissatisfaction() == false){Regulatory = true;};
 
         if (existingComplaint != null) {
+            existingComplaint.setComplaintReference(complaint.getComplaintReference());
             existingComplaint.setComplainantName(complaint.getComplainantName());
             existingComplaint.setPolicyHolder(complaint.getPolicyHolder());
-
+            existingComplaint.setPolicyNumber(complaint.getPolicyNumber());
+            existingComplaint.setHandlerName(complaint.getHandlerName());
+            existingComplaint.setDateLogged(complaint.getDateLogged());
+            existingComplaint.setFiveDayDue(dateLogged.plusDays(5).toString());
+            existingComplaint.setFourWeekDue(dateLogged.plusDays(28).toString());
+            existingComplaint.setEightWeekDue(dateLogged.plusDays(56).toString());
+            existingComplaint.setDateResolved(complaint.getDateResolved());
+            existingComplaint.setPostcode(complaint.getPostcode());
+            existingComplaint.setComplainantAddress(complaint.getComplainantAddress());
+            existingComplaint.setTelephoneNumber(complaint.getTelephoneNumber());
+            existingComplaint.setMethodLogged(complaint.getMethodLogged());
+            existingComplaint.setDistress(complaint.getDistress());
+            existingComplaint.setInconvenience(complaint.getInconvenience());
+            existingComplaint.setFinancialLoss(complaint.getFinancialLoss());
+            existingComplaint.setDissatisfaction(complaint.getDissatisfaction());
+            existingComplaint.setIsRegulatory(Regulatory);
+            existingComplaint.setFCA_Comment(complaint.getFCA_Comment());
+            existingComplaint.setAdditionalComments(complaint.getAdditionalComments());
+            existingComplaint.setIsOpen(complaint.getIsOpen());
             // Save the updated complaint
-            submitComplaint(existingComplaint);
+            complaintRepository.submitExistingComplaint(existingComplaint);
         }
     }
 
