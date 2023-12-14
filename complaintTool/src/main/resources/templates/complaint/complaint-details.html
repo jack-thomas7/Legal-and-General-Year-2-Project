@@ -156,6 +156,27 @@
     <br>
 
 <script src="http://localhost:8080/js/complaintDetails.js"></script>
+    <script src="/js/commentValidation.js"></script>
+
+</div>
+
+<div class="container">
+    <hr/>
+    <!-- displays comments -->
+    <h3>Comments</h3>
+    <div th:each="comment : ${comments}">
+        <div class="" th:if="${comment.complaintReference == complaint.complaintReference}">
+            <p class="form-control" th:text="${comment.username + ': ' + comment.complaintComment}"></p>
+        </div>
+    </div>
+
+
+    <!-- form to submit a new comment -->
+    <form th:action="@{'/comment/add/' + ${complaint.complaintReference}}" method="post" id = "newComment" onsubmit="return commentValidation()">    <input type="hidden" name="complaintReference" th:value="${complaint.complaintReference}" />
+        <textarea class="form-control" name="commentText" placeholder="Add a comment" id="commentText"></textarea>
+        <br/>
+        <button type="submit" class="btn btn-primary">Send</button>
+    </form>
 
 </div>
 <div th:replace="fragments/headerFooterFragments :: footer"></div>
