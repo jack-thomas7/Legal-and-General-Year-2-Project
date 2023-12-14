@@ -30,8 +30,7 @@ public class SecurityConfig {
     @Autowired
     private DataSource dataSource;
 
-    public static final String[] ENDPOINTS_WHITELIST = {"/","/403", "/complaint/confirmation", "/js/**", "/css/**", "/images/**"};
-
+    public static final String[] ENDPOINTS_WHITELIST = {"/","/403", "/complaint/confirmation", "/js/**", "/css/**", "/images/**", "/emailForm", "/submit-email"};
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http

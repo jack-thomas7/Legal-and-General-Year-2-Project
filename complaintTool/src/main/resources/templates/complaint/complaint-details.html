@@ -13,6 +13,12 @@
 <h1>Complaint Details</h1>
 <span th:text="${errorAlert}" style="float: right; color: firebrick;"></span>
 <br>
+
+<!--Shows the customer a button that links to a form where they can input their email to receive updates.-->
+<!--    <div style="float: right;" sec:authorize="hasRole('Customer')">-->
+    <a class="btn btn-primary" href="/emailForm" role="button">Receive Updates?</a>
+<!--    </div>-->
+
     <!--Div contains link and close complaint buttons. Only available to Admin & AssessorT2.-->
     <div style="float: right;" sec:authorize="hasAnyRole('Admin', 'AssessorT2')">
         <!--Closes/Opens a complaint when clicked.-->
@@ -128,10 +134,11 @@
         <div th:case="*">
             <table class="table table-bordered">
                 <thead>
-                <td>ID</td>
-                <td>Complainant Name</td>
-                <td>Regulatory?</td>
-                <td>Open Status</td>
+                <th>ID</th>
+                <th>Complainant Name</th>
+                <th>Regulatory?</th>
+                <th>Open Status</th>
+                <th class="text text-center">Unlink</th>
                 </thead>
                 <tbody>
                 <tr th:each="complaint : ${linkedComplaints}">
@@ -139,11 +146,13 @@
                     <td><a th:href="@{/complaints/{complaintReference} (complaintReference=${complaint.complaintReference})}" th:text="${complaint.complainantName}"/></td>
                     <td th:text="${complaint.isRegulatory}"></td>
                     <td th:text="${complaint.isOpen}"></td>
+                    <td class="text text-center"><a th:href="@{/complaint/unlink/{reference} (reference = ${complaint.complaintReference})}" class="btn btn-default">❌</a></td>
                 </tbody>
             </table>
         </div>
     </div>
 
+    <br>
     <br>
 <a class="btn btn-primary" href="/complaints">Back</a>
 

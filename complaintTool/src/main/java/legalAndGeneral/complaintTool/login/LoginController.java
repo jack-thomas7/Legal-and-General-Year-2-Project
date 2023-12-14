@@ -1,19 +1,23 @@
 package legalAndGeneral.complaintTool.login;
 
+import com.structurizr.annotation.UsedByPerson;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.ModelAndView;
 
 @Controller
+@UsedByPerson(name = "Administrator")
+@UsedByPerson(name = "Assessor | Tier 2")
+@UsedByPerson(name = "Assessor | Tier 1")
+@UsedByPerson(name = "Customer")
 public class LoginController {
 
     @GetMapping("/login")
     public ModelAndView showLoginForm() {
-        ModelAndView login = new ModelAndView("/complaint/login"); //Opens up this page
-        return login;
+        return new ModelAndView("/complaint/login");
     }
 
+// Test code to make sure it logs in to the website
 //    @PostMapping("/login")
 //    public String login(String username, String password) {
 //        String notFinalUsername = "username"; //for the time being this is the username amd password

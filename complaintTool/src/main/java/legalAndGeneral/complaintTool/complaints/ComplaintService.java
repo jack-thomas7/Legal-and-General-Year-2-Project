@@ -16,4 +16,7 @@ public interface ComplaintService {
     void updateComplaint(Complaint complaint);
     void linkComplaints(Long reference, String policyNumber);
     List<Complaint> getLinkedComplaints(String policyNumber);
+    void storeOriginalPolicyNumber(Long reference);
+    String getOriginalPolicyNumber(Long reference);
+    void unlinkComplaint(Long reference);
 }
