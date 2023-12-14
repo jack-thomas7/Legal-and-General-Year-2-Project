@@ -17,20 +17,26 @@ import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    public static final String[] ENDPOINTS_WHITELIST = {"/","/403", "/complaint/confirmation", "/js/**", "/css/**", "/images/**"};
+    @Autowired
+    private DataSource dataSource;
+
+    public static final String[] ENDPOINTS_WHITELIST = {"/","/403", "/complaint/confirmation", "/js/**", "/css/**", "/images/**", "/emailForm", "/submit-email"};
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(request -> request
                         .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
-                        .requestMatchers("/complaints").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
+                        .requestMatchers("/complaints").hasAnyRole( "Admin", "AssessorT2", "AssessorT1", "Customer")
                         .requestMatchers("/complaint").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
-                        .requestMatchers("/complaints/{id}").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
-                        .requestMatchers("/complaints/edit{id}").hasAnyRole("Admin", "AssessorT2")
-                        .requestMatchers("/home").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
+                        .requestMatchers("/complaints/{id}").hasAnyRole( "Admin", "AssessorT2", "AssessorT1", "Customer")
+                        .requestMatchers("/complaints/{id}/users").hasAnyRole( "Admin", "AssessorT2", "AssessorT1", "Customer")
+                        .requestMatchers("/complaints/edit/{id}").hasAnyRole("Admin", "AssessorT2")
+                        .requestMatchers("/home").hasAnyRole("Admin", "AssessorT2", "AssessorT1", "Customer")
                         .requestMatchers("/search").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
-                        .requestMatchers("/").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
+                        .requestMatchers("/complaints/close/{reference}").hasAnyRole( "Admin", "AssessorT2")
+                        .requestMatchers("/complaint/unlink/{reference}").hasAnyRole( "Admin", "AssessorT2")
+                        .requestMatchers("/complaints/{id}/users/addUser").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
                         .anyRequest().hasRole("Admin")
-)
+                )
                 .formLogin(form -> form.loginPage("/login")
                         .permitAll()
                         .defaultSuccessUrl("/home", false))
@@ -38,6 +44,12 @@ public class SecurityConfig {
                         .logoutSuccessUrl("/login"))
                 .exceptionHandling(exceptionHandling -> exceptionHandling
                         .accessDeniedPage("/403"));
+
+        // Cross-site scripting countermeasure.
+        http.headers()
+                .xssProtection()
+                .and()
+                .contentSecurityPolicy("script-src-elem 'self'");
 
         return http.build();
     }
