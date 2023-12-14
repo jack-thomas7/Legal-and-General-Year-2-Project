@@ -1,10 +1,12 @@
 package legalAndGeneral.complaintTool.Email;
 
+import com.structurizr.annotation.UsedByPerson;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
 @RestController
+@UsedByPerson(name = "Customer", description = "The customer inputs their complaint so they can receive updates.",technology = "http(s)")
 public class EmailController {
 
     @Autowired private EmailService emailService;

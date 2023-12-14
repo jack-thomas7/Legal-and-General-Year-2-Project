@@ -13,6 +13,12 @@
 <h1>Complaint Details</h1>
 <span th:text="${errorAlert}" style="float: right; color: firebrick;"></span>
 <br>
+
+<!--Shows the customer a button that links to a form where they can input their email to receive updates.-->
+<!--    <div style="float: right;" sec:authorize="hasRole('Customer')">-->
+    <a class="btn btn-primary" href="/emailForm" role="button">Receive Updates?</a>
+<!--    </div>-->
+
     <!--Div contains link and close complaint buttons. Only available to Admin & AssessorT2.-->
     <div style="float: right;" sec:authorize="hasAnyRole('Admin', 'AssessorT2')">
         <!--Closes/Opens a complaint when clicked.-->

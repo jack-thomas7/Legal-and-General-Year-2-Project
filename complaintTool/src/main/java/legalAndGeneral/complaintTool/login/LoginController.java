@@ -1,10 +1,15 @@
 package legalAndGeneral.complaintTool.login;
 
+import com.structurizr.annotation.UsedByPerson;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.servlet.ModelAndView;
 
 @Controller
+@UsedByPerson(name = "Administrator")
+@UsedByPerson(name = "Assessor | Tier 2")
+@UsedByPerson(name = "Assessor | Tier 1")
+@UsedByPerson(name = "Customer")
 public class LoginController {
 
     @GetMapping("/login")

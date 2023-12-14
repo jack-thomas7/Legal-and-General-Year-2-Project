@@ -24,7 +24,9 @@ import org.springframework.security.core.context.SecurityContextHolder;
 @Controller
 @UsedByPerson(name = "Administrator", description = "Has unrestricted access to the entire site.",technology = "http(s)")
 @UsedByPerson(name = "Assessor | Tier 2", description = "Can use the form to submit a new complaint, can update and view existing complaints.",technology = "http(s)")
-@UsedByPerson(name = "Assessor | Tier 1", description = "Can use the form to submit a new complaint, can view existing complaints.",technology = "http(s)")
+@UsedByPerson(name = "Assessor | Tier 1", description = "Can use the form to submit a new complaint, can only view existing complaints.",technology = "http(s)")
+@UsedByPerson(name = "Customer", description = "Can only view details related to their complaint.",technology = "http(s)")
+
 public class ComplaintController {
     private ComplaintService complaintService;
     private ComplaintProcessor complaintProcessor;
