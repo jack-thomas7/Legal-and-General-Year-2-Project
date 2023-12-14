@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.stream.Collectors;
 
+import com.structurizr.annotation.UsedByPerson;
 import legalAndGeneral.complaintTool.complaints.Complaint;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -19,6 +20,9 @@ import legalAndGeneral.complaintTool.complaints.ComplaintCreatorListImpl;
 import legalAndGeneral.complaintTool.searchApp.searchForm;
 
 @Controller
+@UsedByPerson(name = "Administrator")
+@UsedByPerson(name = "Assessor | Tier 2")
+@UsedByPerson(name = "Assessor | Tier 1")
 public class searchController {
 
     private final ComplaintService complaintService;

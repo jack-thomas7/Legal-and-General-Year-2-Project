@@ -1,8 +1,15 @@
 use complaintsystem;
 
+
+drop view if exists user_complaints_view;
+drop table if exists originalPolicyNumbers;
 drop table if exists comments;
 drop table if exists user_authorities;
 drop view if exists user_roles;
+
+drop table if exists user_authorities;
+drop table if exists user_complaints;
+drop table if exists comments;
 drop table if exists complaints;
 drop table if exists users;
 drop table if exists authorities;
@@ -36,9 +43,16 @@ create table if not exists complaints(
     isOpen boolean
 ) engine=InnoDB;
 
+create table if not exists originalPolicyNumbers(
+    complaintReference bigint primary key,
+    originalPolicyNumber varchar(13),
+    foreign key (complaintReference) references complaints(complaintReference)
+) engine=InnoDB;
+
 create table if not exists users(
     username varchar(50) not null primary key,
     password varchar(500) not null,
+    realName varchar(50) not null,
     enabled boolean not null
 ) engine=InnoDB;
 
@@ -63,6 +77,19 @@ create table if not exists user_authorities(
     foreign key (username) references users(username),
     foreign key (authorityID) references authorities(authorityID)
 ) engine=InnoDB;
+
+create table if not exists user_complaints(
+    username varchar(50),
+    complaintReference bigint,
+    foreign key (username) references users(username),
+    foreign key (complaintReference) references complaints(complaintReference)
+) engine=InnoDB;
+
+-- Used for the users view of all their complaints, just takes what is needed from the complaints table and slaps on the username associated with it.
+CREATE VIEW if not exists user_complaints_view as
+SELECT user_complaints.username, c.complaintReference, c.complainantName, c.distress, c.inconvenience,
+       c.financialLoss, c.dissatisfaction, c.isOpen, c.dateLogged
+FROM complaints c INNER JOIN user_complaints ON user_complaints.complaintReference= c.complaintReference;
 
 -- Taken from Carl Jones' tutorial project. Shows the user's username and their authority.
 CREATE VIEW if not exists user_roles as
