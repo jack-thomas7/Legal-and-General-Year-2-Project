@@ -33,12 +33,13 @@
 <div th:fragment="regulatory-complaints-table">
 <!--    Will provide a link to the regulatory complaints only page if both tables are shown-->
     <th:block th:if="${regTableShow == true && nonRegTableShow == true}">
-       <h1><a href="/complaints/regulatory">Regulatory Complaints</a></h1>
+        <br>
+       <h3><a href="/complaints/regulatory">Regulatory Complaints</a></h3>
     </th:block>
     <th:block th:if="${regTableShow == true && nonRegTableShow == null}">
         <h1>Regulatory Complaints</h1>
     </th:block>
-<br>
+
 <!--Table shows a summary of the regulatory complaints.-->
 <table class="table table-bordered">
     <thead>
@@ -56,17 +57,18 @@
     </tbody>
 </table>
 </div>
-
+<br>
 <!--Fragment for the non-regulatory table-->
 <div th:fragment="non-regulatory-complaints-table">
 
     <th:block th:if="${regTableShow == true && nonRegTableShow == true}">
-        <h1><a href="/complaints/nonRegulatory">Non-Regulatory Complaints</a></h1>
+        <br>
+        <h3><a href="/complaints/nonRegulatory">Non-Regulatory Complaints</a></h3>
     </th:block>
     <th:block th:if="${nonRegTableShow == true && regTableShow == null}">
         <h1>Non-Regulatory Complaints</h1>
     </th:block>
-<br>
+
 <!--Table shows a summary of the non-regulatory complaints.-->
 <table class="table table-bordered">
     <thead>
