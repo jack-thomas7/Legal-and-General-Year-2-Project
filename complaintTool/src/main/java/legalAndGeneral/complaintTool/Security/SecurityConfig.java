@@ -36,14 +36,17 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(request -> request
                         .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
-                        .requestMatchers("/complaints").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
-                        .requestMatchers("/complaint").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
-                        .requestMatchers("/complaints/{id}").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
+                        .requestMatchers("/complaints").hasAnyRole( "Admin", "AssessorT2", "AssessorT1", "Customer")
+                        .requestMatchers("/complaint").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
+                        .requestMatchers("/complaints/{id}").hasAnyRole( "Admin", "AssessorT2", "AssessorT1", "Customer")
+                        .requestMatchers("/complaints/{id}/users").hasAnyRole( "Admin", "AssessorT2", "AssessorT1", "Customer")
                         .requestMatchers("/complaint/edit/{id}").hasAnyRole("Admin", "AssessorT2")
-                        .requestMatchers("/home").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
+                        .requestMatchers("/home").hasAnyRole("Admin", "AssessorT2", "AssessorT1", "Customer")
                         .requestMatchers("/search").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
                         .requestMatchers("/updateComplaint").permitAll()
                         .requestMatchers("/complaints/close/{reference}").hasAnyRole( "Admin", "AssessorT2")
+                        .requestMatchers("/complaint/unlink/{reference}").hasAnyRole( "Admin", "AssessorT2")
+                        .requestMatchers("/complaints/{id}/users/addUser").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
                         .anyRequest().hasRole("Admin")
                 )
                 .formLogin(form -> form

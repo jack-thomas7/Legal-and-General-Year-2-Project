@@ -113,10 +113,12 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
         String deleteUserComplaintsSQL = "delete from user_complaints where complaintReference = ?";
         String sql1 = "delete from comments where complaintReference = ?"; // Must be deleted from comments table first due to foreign key issue.
         String sql2 = "delete from originalPolicyNumbers where complaintReference = ?";
-        String sql3 = "delete from complaints where complaintReference = ?";
+        String sql3 = "delete from user_complaints where complaintReference = ?";
+        String sql4 = "delete from complaints where complaintReference = ?";
         jdbc.update(sql1, reference);
         jdbc.update(sql2, reference);
         jdbc.update(sql3, reference);
+        jdbc.update(sql4, reference);
     }
 
     public void submitExistingComplaint(Complaint existingComplaint){
