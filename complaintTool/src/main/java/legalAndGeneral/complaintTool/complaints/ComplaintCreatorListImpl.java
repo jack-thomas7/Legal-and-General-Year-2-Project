@@ -129,6 +129,7 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
         // Find the existing complaint
         Complaint existingComplaint = complaint;
         System.out.print(existingComplaint);
+        LocalDate dateLogged = LocalDate.parse(complaint.getDateLogged());
         if (existingComplaint != null) {
             existingComplaint.setComplaintReference(complaint.getComplaintReference());
             existingComplaint.setComplainantName(complaint.getComplainantName());
@@ -136,10 +137,9 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
             existingComplaint.setPolicyNumber(complaint.getPolicyNumber());
             existingComplaint.setHandlerName(complaint.getHandlerName());
             existingComplaint.setDateLogged(complaint.getDateLogged());
-            existingComplaint.setFiveDayDue(complaint.getFiveDayDue());
-            existingComplaint.setFourWeekDue(complaint.getFourWeekDue());
-            existingComplaint.setEightWeekDue(complaint.getEightWeekDue());
-            existingComplaint.setDateSubmitted(complaint.getDateSubmitted());
+            existingComplaint.setFiveDayDue(dateLogged.plusDays(5).toString());
+            existingComplaint.setFourWeekDue(dateLogged.plusDays(28).toString());
+            existingComplaint.setEightWeekDue(dateLogged.plusDays(56).toString());
             existingComplaint.setDateResolved(complaint.getDateResolved());
             existingComplaint.setPostcode(complaint.getPostcode());
             existingComplaint.setComplainantAddress(complaint.getComplainantAddress());
