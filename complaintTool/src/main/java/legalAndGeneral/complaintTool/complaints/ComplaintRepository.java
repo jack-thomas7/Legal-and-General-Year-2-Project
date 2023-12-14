@@ -13,4 +13,7 @@ public interface ComplaintRepository {
     void closeComplaint(Long reference);
     void linkComplaints(Long reference, String policyNumber);
     List<Complaint> getLinkedComplaints(String policyNumber);
+    void storeOriginalPolicyNumber(Long reference);
+    String getOriginalPolicyNumber(Long reference);
+    void unlinkComplaint(Long reference);
 }

@@ -142,4 +142,8 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
     public List<Complaint> getLinkedComplaints(String policyNumber){
         return complaintRepository.getLinkedComplaints(policyNumber);
     }
+
+    public String getOriginalPolicyNumber(Long reference){return complaintRepository.getOriginalPolicyNumber(reference);}
+    public void unlinkComplaint(Long reference){complaintRepository.unlinkComplaint(reference);}
+    public void storeOriginalPolicyNumber(Long reference){complaintRepository.storeOriginalPolicyNumber(reference);}
 }
