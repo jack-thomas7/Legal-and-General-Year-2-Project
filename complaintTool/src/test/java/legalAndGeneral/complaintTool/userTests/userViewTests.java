@@ -24,7 +24,7 @@ public class userViewTests {
     @Autowired
     private MockMvc mvc;
     @Autowired
-    private ComplaintService complaintService;;
+    private ComplaintService complaintService;
 
     @Test
     @WithMockUser(username = "Admin", password = "password", roles = "Admin")
