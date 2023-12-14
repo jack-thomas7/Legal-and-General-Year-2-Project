@@ -1,44 +1,34 @@
 package legalAndGeneral.complaintTool.Email;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.ModelAndView;
 
 @RestController
 public class EmailController {
 
     @Autowired private EmailService emailService;
 
-    @GetMapping("/email")
-    public String testMail() {
+    @GetMapping("/emailForm")
+    public ModelAndView showEmailForm() {
+        ModelAndView modelAndView = new ModelAndView("/complaint/emailForm");
+        EmailAddress emailAddress = new EmailAddress();
+        modelAndView.addObject("emailAddress",  emailAddress);
+        return modelAndView;
+    }
+
+    @PostMapping("/submit-email")
+    public ModelAndView sendMail(@ModelAttribute EmailAddress email) {
+        ModelAndView modelAndView = new ModelAndView("redirect:/home");
         EmailDetails emailDetails = new EmailDetails();
-        emailDetails.setRecipient("");
-        emailDetails.setMsgBody("");
-        emailDetails.setSubject("");
-        emailService.sendSimpleMail(emailDetails);
+        emailDetails.setRecipient(email.getVerificationEmail());
+        emailDetails.setSubject("Complaint Received");
+        emailDetails.setMsgBody("Thank you for submitting a complaint we will be back with you as soon as we can. Thank you for your patience.");
 
-        return "Done something";
+        String status = emailService.sendSimpleMail(emailDetails);
+        return modelAndView;
     }
 
-    @PostMapping("/sendMail")
-    public String
-    sendMail(@RequestBody EmailDetails details)
-    {
-        String status
-                = emailService.sendSimpleMail(details);
 
-        return status;
-    }
-
-    @PostMapping("/sendMailWithAttachment")
-    public String sendMailWithAttachment(
-            @RequestBody EmailDetails details)
-    {
-        String status
-                = emailService.sendMailWithAttachment(details);
-
-        return status;
-    }
 }
+

@@ -6,12 +6,13 @@ import lombok.NoArgsConstructor;
 
 @Data
 @AllArgsConstructor
-@NoArgsConstructor
+
 
 public class EmailDetails {
+
+    public EmailDetails() {}
 
     private String recipient;
     private String msgBody;
     private String subject;
-    private String attachment;
 }

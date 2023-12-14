@@ -59,21 +59,14 @@ public class EmailServiceImpl implements EmailService {
             mimeMessageHelper.setSubject(
                     details.getSubject());
 
-            // Adding the attachment
-            FileSystemResource file
-                    = new FileSystemResource(
-                    new File(details.getAttachment()));
-
-            mimeMessageHelper.addAttachment(
-                    file.getFilename(), file);
 
             javaMailSender.send(mimeMessage);
             return "Mail sent Successfully";
         }
 
         catch (MessagingException e) {
-
-            return "Error while sending mail!!!";
+            e.printStackTrace();
+            return "Error while sending mail!!!"+ e.getMessage();
         }
     }
 }
