@@ -323,7 +323,7 @@ public class ComplaintController {
     @PostMapping("/complaints/{reference}/users/delete/{userName}")
     public ModelAndView deleteUserFromComplaint(@PathVariable Long reference, @PathVariable String userName){
 
-        complaintService.deleteUserFromComplaints(userName);
+        complaintService.deleteUserFromComplaints(userName, reference);
 
         ModelAndView modelAndView = new ModelAndView("redirect:/complaints/{reference}/users");
         return modelAndView;

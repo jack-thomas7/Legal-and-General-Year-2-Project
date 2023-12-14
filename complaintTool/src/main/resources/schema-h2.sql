@@ -1,10 +1,12 @@
 SET MODE MYSQL;
 SET IGNORECASE = TRUE;
 
-drop table if exists comments;
-drop table if exists user_authorities;
+drop view if exists user_complaints_view;
 drop view if exists user_roles;
+
+drop table if exists user_authorities;
 drop table if exists user_complaints;
+drop table if exists comments;
 drop table if exists complaints;
 drop table if exists users;
 drop table if exists authorities;

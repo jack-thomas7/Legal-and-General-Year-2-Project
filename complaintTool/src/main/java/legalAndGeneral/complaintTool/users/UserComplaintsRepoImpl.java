@@ -78,7 +78,7 @@ public class UserComplaintsRepoImpl implements UserComplaintsRepository{
     public String postUserNameToUser_Complaints(String userName, Long complaintReference){
         String userIsAlreadyInComplaintsQuery = "select * from user_complaints where username = ? AND complaintReference = ?";
         String userExistsQuery = "select username, realName from users where username = ?";
-        System.out.println("User name: " + userName + " Complaint Reference: " + complaintReference);
+
         if(!(jdbc.query(userIsAlreadyInComplaintsQuery, userIsAlreadyAssignedMapper, userName, complaintReference).isEmpty())){
             return "User is already linked to the complaint";
         } else if(jdbc.query(userExistsQuery, usersByComplaintComplaintMapper, userName).isEmpty()){
@@ -90,9 +90,9 @@ public class UserComplaintsRepoImpl implements UserComplaintsRepository{
     }
 
     // Remove a user from a complaint
-    public void deleteUserFromComplaints(String userName){
-        String sql = "delete from user_complaints where username = ?";
-        jdbc.update(sql, userName);
+    public void deleteUserFromComplaints(String userName, Long complaintReference){
+        String sql = "delete from user_complaints where username = ? AND complaintReference = ?";
+        jdbc.update(sql, userName, complaintReference);
     }
 
 }

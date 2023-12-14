@@ -7,6 +7,6 @@ public interface UserComplaintsRepository {
     List<CustomerComplaint> getCustomersComplaintsByReference(String customerUserName, Long findingReference);
     List<User> getAllCustomersByComplaintReference(Long complaintReference);
     String postUserNameToUser_Complaints(String userName, Long complaintReference);
-    void deleteUserFromComplaints(String userName);
+    void deleteUserFromComplaints(String userName, Long complaintReference);
 
 }
