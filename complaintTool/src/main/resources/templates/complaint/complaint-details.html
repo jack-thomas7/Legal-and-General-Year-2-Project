@@ -32,8 +32,7 @@
     </div>
 
     <!--Table displays the customer's complaint details.-->
-
-<h2 th:text="${complaint.complainantName}"></h2>
+    <h2 th:text="${complaint.complainantName}"></h2>
 
 <hr>
 <table id="details-table" class="table table-bordered">
@@ -110,16 +109,16 @@
         <td th:text="${complaint.additionalComments}"></td>
     </tr>
 </table>
-    <a th:href="@{/complaints/{reference}/users (reference=${complaint.complaintReference})}">See all linked users</a>
-<br><br>
+<!--Delete button - will be deleted using JS if the user is not an admin
+ This is done instead of creating the button using JS as with update button
+ because JS is not capable of creating the CSRF token needed for POST requests-->
+<form id="delete-button" th:method="POST", th:action="@{/complaints/__${complaint.complaintReference}__/delete}">
 
-    <div sec:authorize="hasAnyRole('Admin', 'AssessorT2')">
-        <div th:replace="~{fragments/complaintButtonFragments :: updateButton}"></div>
-    </div>
-    <div sec:authorize="hasRole('Admin')">
-        <div th:replace="~{fragments/complaintButtonFragments :: deleteButton}"></div>
-    </div>
-    <a class="btn btn-primary" href="/complaints">Back</a>
+    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+
+    <input type="submit" class="btn btn-primary" value="Delete"></input>
+</form>
+
     <br><br>
 
     <!--Beginning of Linked Complaints section.-->
@@ -154,8 +153,12 @@
     </div>
 
     <br>
+    <br>
+<a class="btn btn-primary" href="/complaints">Back</a>
 
 <script src="http://localhost:8080/js/complaintDetails.js"></script>
+<script th:src="${updateButton}"></script>
+<script th:src="${deleteButton}"></script>
 
 </div>
 <div th:replace="fragments/headerFooterFragments :: footer"></div>

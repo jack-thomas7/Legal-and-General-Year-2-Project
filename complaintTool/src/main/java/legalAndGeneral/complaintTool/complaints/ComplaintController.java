@@ -2,10 +2,7 @@ package legalAndGeneral.complaintTool.complaints;
 
 
 import com.structurizr.annotation.UsedByPerson;
-import jakarta.servlet.http.HttpSession;
-import legalAndGeneral.complaintTool.users.CustomerComplaint;
-import legalAndGeneral.complaintTool.users.User;
-import org.springframework.security.core.parameters.P;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,7 +15,6 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -52,13 +48,6 @@ public class ComplaintController {
     // The home page where the form to submit a complaint is displayed.
     @GetMapping("/home")
     public ModelAndView submitComplaint(){
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-
-        // Just for a cleaner log in for the customer, redirect them to the complaints page since they will want that as a landing.
-        if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Customer"))){
-            ModelAndView modelAndView = new ModelAndView("redirect:/complaints");
-            return modelAndView;
-        }
         ModelAndView modelAndView = new ModelAndView("/complaint/home-page");
         Complaint emptyComplaint = new Complaint();
         modelAndView.addObject("complaint", emptyComplaint);
@@ -68,54 +57,18 @@ public class ComplaintController {
     // Displays table showing all complaints.
     @GetMapping("/complaints")
     public ModelAndView viewComplaint(){
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         ModelAndView modelAndView = new ModelAndView("/complaint/complaint-list");
 
-        // If the user is an internal employee
-        if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Admin")) ||
-                auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT2")) ||
-                auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT1"))){
+        // Get all complaints from the database.
+        List<Complaint> complaints = complaintService.getComplaints();
+        // Sort the list of complaints into two by regulatory status and then by date.
+        Map<String,List<Complaint>> sortedComplaints = dateRegSorter.sortBothLists(complaints);
 
-            // Get all complaints from the database.
-            List<Complaint> complaints = complaintService.getComplaints();
-            // Sort the list of complaints into two by regulatory status and then by date.
-            Map<String,List<Complaint>> sortedComplaints = dateRegSorter.sortBothLists(complaints);
+        modelAndView.addObject("nonRegTableShow", true);
+        modelAndView.addObject("regTableShow", true);
+        modelAndView.addObject("regComplaints", sortedComplaints.get("regList"));
+        modelAndView.addObject("nonRegComplaints", sortedComplaints.get("nonRegList"));
 
-            modelAndView.addObject("nonRegTableShow", true);
-            modelAndView.addObject("regTableShow", true);
-            modelAndView.addObject("regComplaints", sortedComplaints.get("regList"));
-            modelAndView.addObject("nonRegComplaints", sortedComplaints.get("nonRegList"));
-
-            return modelAndView;
-
-            // If the user is an external user
-        } else if (auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Customer"))){
-            List<CustomerComplaint> cusComplaints = complaintService.getCustomersComplaints(auth.getName());
-            modelAndView.addObject("customerComplaints", cusComplaints);
-            modelAndView.addObject("customerTableShow", true);
-
-            // Done in the controller because it's a small bit of code, and it's not worth making a service for it.
-            // Just gets which boolean is true (only one can be true) and adds it to a list.
-            // Realistically this should just be a distressType ID thing but I'm not going to change it now and the code works.
-            List<String> distressTypes = new ArrayList<>();
-            for(int i=0; i<cusComplaints.size(); i++){
-                if(cusComplaints.get(i).getDistress()){
-                    distressTypes.add("Distress");
-                } else if(cusComplaints.get(i).getInconvenience()){
-                    distressTypes.add("Inconvenience");
-                } else if(cusComplaints.get(i).getFinancialLoss()){
-                    distressTypes.add("Financial Loss");
-                } else if(cusComplaints.get(i).getDissatisfaction()){
-                    distressTypes.add("Dissatisfaction");
-                }
-            }
-            modelAndView.addObject("distressType", distressTypes);
-
-            return modelAndView;
-        }
-
-        // No one should reach this point so just in case redirect to 403 page.
-        ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/403");
         return modelAndView;
     }
 
@@ -177,23 +130,35 @@ public class ComplaintController {
             ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/complaints");
             return modelAndViewRedirect;
         }
-
         modelAndView.addObject("complaint", complaint);
 
-        // If the role is of customer and they dont have access then redirect to the complaints list.
-        if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Customer"))){
+        // This checks the user authorities and adds the relevant javascript to the page.
+        if (auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Admin"))) {
 
-            List<CustomerComplaint> cusComplaints = complaintService.getCustomersComplaintsByReference(auth.getName(), reference);
-            // If the customer doesn't have access (0 returned items) to the complaint then redirect to the complaints list.
-            if (cusComplaints.size() == 0){
-                ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/complaints");
-                return modelAndViewRedirect;
-            } else{
-                return modelAndView;
-            }
+            modelAndView.addObject("updateButton", "/js/complaintUpdateButton.js");
+            System.out.println("Admin");
+            return modelAndView;
+
+        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT2"))){
+
+            modelAndView.addObject("updateButton", "/js/complaintUpdateButton.js");
+            // This removes the delete button from the page.
+            modelAndView.addObject("deleteButton", "/js/complaintDeleteButton.js");
+            System.out.println("T2");
+            return modelAndView;
+
+        } else if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_AssessorT1"))){
+
+            // This removes the delete button from the page.
+            modelAndView.addObject("deleteButton", "/js/complaintDeleteButton.js");
+            System.out.println("T1");
+            return modelAndView;
+
         }
-        // This will be reached for any other authorised users
-        return modelAndView;
+        // This should theoretically never be reached as the security should prevent it.
+        System.out.println("403 Redirect");
+        ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/403");
+        return modelAndViewRedirect;
     }
 
     // Links complaints by setting them to have the same policy number.
@@ -331,74 +296,6 @@ public class ComplaintController {
         complaintService.closeComplaint(reference);
 
         ModelAndView modelAndView = new ModelAndView("redirect:/complaints/{reference}");
-        return modelAndView;
-    }
-
-    // Mapping for the page that shows all users connected to a certain complaint.
-    @GetMapping("complaints/{reference}/users")
-    public ModelAndView getUsers(@PathVariable Long reference, HttpSession session){
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        ModelAndView modelAndView = new ModelAndView("complaint/complaint-users-list");
-
-        // If the role is of customer then check if the user is connected to the complaint.
-        if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Customer"))){
-
-            List<CustomerComplaint> cusComplaints = complaintService.getCustomersComplaintsByReference(auth.getName(), reference);
-            // If the size = 0 then the user must not be connected to the complaint so redirect to the complaints list.
-            if (cusComplaints.size() == 0){
-                ModelAndView modelAndViewRedirect = new ModelAndView("redirect:/complaints");
-                return modelAndViewRedirect;
-            }
-        }
-        // The session attribute is just the return for if adding a user to a complaint was successful or not.
-        if(session.getAttribute("addUserReturnStatement") == null){
-            session.setAttribute("addUserReturnStatement", "");
-            session.removeAttribute("addUserReturnStatement");
-        }
-        // Gets all users connected to a complaint
-        List<User> complaintUsers = complaintService.getAllCustomersByComplaintReference(reference);
-
-        // Used to get the role of the user and make it look a bit nicer than ROLE_Admin etc.
-        List<String> userType = new ArrayList<>();
-        for(int i=0; i<complaintUsers.size(); i++){
-            String authority = complaintUsers.get(i).getAuthority();
-            if(authority.equals("ROLE_Admin")){
-                userType.add("Administrator");
-            } else if(authority.equals("ROLE_AssessorT2") || authority.equals("ROLE_AssessorT1")){
-                userType.add("Employee");
-            }else if(authority.equals("ROLE_Customer")){
-                userType.add("Customer");
-            }
-        }
-        modelAndView.addObject("complaintUsers", complaintUsers);
-        modelAndView.addObject("userType", userType);
-        // If a user is added and we are sent back here then the return statement will be displayed (success, user already is connected, user does not exist)
-        modelAndView.addObject("returnStatement", session.getAttribute("addUserReturnStatement"));
-        // Needed for back button functionality
-        modelAndView.addObject("referenceNumber", reference);
-        session.removeAttribute("addUserReturnStatement");
-
-        return modelAndView;
-    }
-
-    // Post mapping for adding a user to a complaint
-    @PostMapping("/complaints/{reference}/users/addUser")
-    public ModelAndView addUserToComplaint(@PathVariable Long reference, @ModelAttribute("newUser") String newUser, HttpSession session){
-
-        // This both runs the DB stuff but also has the string error / success statement added as a session object to be displayed on the page.
-        session.setAttribute("addUserReturnStatement", complaintService.postUserNameToUser_Complaints(newUser, reference));
-
-        ModelAndView modelAndView = new ModelAndView("redirect:/complaints/{reference}/users");
-        return modelAndView;
-    }
-
-    // Post mapping for deleting a user from a complaint
-    @PostMapping("/complaints/{reference}/users/delete/{userName}")
-    public ModelAndView deleteUserFromComplaint(@PathVariable Long reference, @PathVariable String userName){
-
-        complaintService.deleteUserFromComplaints(userName, reference);
-
-        ModelAndView modelAndView = new ModelAndView("redirect:/complaints/{reference}/users");
         return modelAndView;
     }
 }

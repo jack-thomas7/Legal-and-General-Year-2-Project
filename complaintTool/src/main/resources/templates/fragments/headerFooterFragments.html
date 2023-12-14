@@ -8,7 +8,7 @@
 <nav class="py-2 bg-primary border-bottom">
     <div class="container d-flex flex-wrap">
         <ul class="nav me-auto">
-            <li sec:authorize="hasAnyRole('Admin','AssessorT2','AssessorT1')" class="nav-item"><a href="/home" class="nav-link link-body-emphasis px-2 active text-warning" aria-current="page">Home</a></li>
+            <li class="nav-item"><a href="/home" class="nav-link link-body-emphasis px-2 active text-warning" aria-current="page">Home</a></li>
             <li class="nav-item"><a href="/complaints" class="nav-link link-body-emphasis px-2 active text-warning">Complaints</a></li>
 <!--            <li class="nav-item"><a href="#" class="nav-link link-body-emphasis px-2">Pricing</a></li>-->
 <!--            <li class="nav-item"><a href="#" class="nav-link link-body-emphasis px-2">FAQs</a></li>-->
@@ -27,7 +27,7 @@
 <!--            <span class="fs-4">Legal And General</span>-->
             <img src="/images/legalAndGeneralLogoLong.png" alt="Legal and General logo" width="190" height="62">
         </a>
-        <form sec:authorize="hasAnyRole('Admin','AssessorT2','AssessorT1')" class="col-12 col-lg-auto mb-3 mb-lg-0" role="search" action="/search">
+        <form class="col-12 col-lg-auto mb-3 mb-lg-0" role="search" action="/search">
             <input type="submit" class="form-control" value="Search" aria-label="Search">
         </form>
     </div>

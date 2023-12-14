@@ -5,30 +5,6 @@
 </head>
 <body>
 
-<!--Fragment for the customer table-->
-<div th:fragment="customer-complaints-table">
-    <h1 th:text="${#authentication.name} + '\'s Complaints'"></h1>
-    <br>
-    <!--Table shows a summary of the customer's complaints.-->
-    <table class="table table-bordered">
-        <thead>
-        <td>Reference Number</td>
-        <td>Complainant Name</td>
-        <td>Complaint Type</td>
-        <td>Open Status</td>
-        <td>Date Logged</td>
-        </thead>
-        <tbody>
-        <tr th:each="customerComplaint, i : ${customerComplaints}">
-            <td th:text="${customerComplaint.complaintReference}"></td>
-            <td><a th:href="@{/complaints/{reference} (reference=${customerComplaint.complaintReference})}" th:text="${customerComplaint.complainantName}"/></td>
-            <td th:text="${distressType[i.index]}"></td>
-            <td th:text="${customerComplaint.isOpen}"></td>
-            <td th:text="${customerComplaint.dateLogged}"></td>
-        </tbody>
-    </table>
-</div>
-
 <!--Fragment for the regulatory table-->
 <div th:fragment="regulatory-complaints-table">
 <!--    Will provide a link to the regulatory complaints only page if both tables are shown-->
