@@ -3,6 +3,8 @@ package legalAndGeneral.complaintTool.complaints;
 
 import com.structurizr.annotation.UsedByPerson;
 import jakarta.servlet.http.HttpSession;
+import legalAndGeneral.complaintTool.comments.Comment;
+import legalAndGeneral.complaintTool.comments.CommentService;
 import legalAndGeneral.complaintTool.users.CustomerComplaint;
 import legalAndGeneral.complaintTool.users.User;
 import org.springframework.security.core.parameters.P;
@@ -18,6 +20,8 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -35,6 +39,7 @@ public class ComplaintController {
     private ComplaintService complaintService;
     private ComplaintProcessor complaintProcessor;
     private dateRegSorter dateRegSorter;
+    private CommentService commentService;
 
     // Variable stores newly submitted complaint object to be used across methods.
     private Complaint passedComplaint;
@@ -42,11 +47,13 @@ public class ComplaintController {
     // Stores the error message to be outputted under different conditions.
     String errorAlert = "";
 
-    public ComplaintController(ComplaintService aComplaintService, ComplaintProcessor aComplaintProcessor, dateRegSorter aDateRegSorter){
+    public ComplaintController(ComplaintService aComplaintService, ComplaintProcessor aComplaintProcessor,
+                               dateRegSorter aDateRegSorter, CommentService aCommentService){
 
         this.complaintService = aComplaintService;
         this.complaintProcessor = aComplaintProcessor;
         this.dateRegSorter = aDateRegSorter;
+        this.commentService = aCommentService;
     }
 
     // The home page where the form to submit a complaint is displayed.
@@ -157,6 +164,10 @@ public class ComplaintController {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 
         ModelAndView modelAndView = new ModelAndView("complaint/complaint-details");
+
+        // Fetch comments for the given complaint reference
+        List<Comment> comments = commentService.getComments(reference); // Use commentService here
+        modelAndView.addObject("comments", comments);
 
         // Use to store the input for linking complaints.
         model.addAttribute("referenceInput", 0L);
@@ -392,6 +403,38 @@ public class ComplaintController {
         complaintService.deleteUserFromComplaints(userName, reference);
 
         ModelAndView modelAndView = new ModelAndView("redirect:/complaints/{reference}/users");
+        return modelAndView;
+    }
+
+    // Updated method to create a Comment object and call the CommentService
+    @PostMapping("/comment/add/{reference}")
+    public ModelAndView addComment(@PathVariable Long reference,
+                                   @RequestParam String commentText,
+                                   Model model) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+
+        String username;
+        if (auth != null) {
+            username = auth.getName();
+        } else {
+            // Set a default user if auth is null
+            username = "Default User";
+        }
+        LocalDateTime dateCommented = LocalDateTime.now();
+        String formattedDate = dateCommented.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+        Comment newComment = new Comment();
+        newComment.setComplaintReference(reference);
+        newComment.setUsername(username);
+        newComment.setComplaintComment(commentText);
+        newComment.setDateCommented(formattedDate);
+
+        System.out.println(newComment);
+
+        // Call the CommentService to submit the comment
+        commentService.submitComment(newComment);
+
+        // Redirect to the complaint details page after adding the comment
+        ModelAndView modelAndView = new ModelAndView("redirect:/complaints/{reference}");
         return modelAndView;
     }
 }

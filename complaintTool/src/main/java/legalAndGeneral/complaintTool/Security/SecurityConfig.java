@@ -47,6 +47,7 @@ public class SecurityConfig {
                         .requestMatchers("/complaints/close/{reference}").hasAnyRole( "Admin", "AssessorT2")
                         .requestMatchers("/complaint/unlink/{reference}").hasAnyRole( "Admin", "AssessorT2")
                         .requestMatchers("/complaints/{id}/users/addUser").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
+                        .requestMatchers("/comment/add/{reference}").hasAnyRole( "Admin", "AssessorT2", "AssessorT1", "Customer")
                         .anyRequest().hasRole("Admin")
                 )
                 .formLogin(form -> form
