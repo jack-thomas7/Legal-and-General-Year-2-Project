@@ -12,6 +12,7 @@
     <h1>Search Page</h1>
 
     <form th:action="@{/search}" th:object="${searchForm}" method="post">
+        <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
         <table class="table">
             <tbody>
             <tr>

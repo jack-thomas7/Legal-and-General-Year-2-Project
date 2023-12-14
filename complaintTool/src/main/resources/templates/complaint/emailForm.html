@@ -41,6 +41,8 @@
 <div class="container">
     <br>
     <form name ="emailForm" th:action="@{/submit-email}" th:method="post" th:object="${emailAddress}">
+        <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+
         <div class="mb-3">
 
             <h1>Email Form</h1>
