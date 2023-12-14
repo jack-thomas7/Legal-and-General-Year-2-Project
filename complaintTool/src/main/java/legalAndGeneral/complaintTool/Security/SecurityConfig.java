@@ -30,25 +30,26 @@ public class SecurityConfig {
     @Autowired
     private DataSource dataSource;
 
-    public static final String[] ENDPOINTS_WHITELIST = {"/","/403", "/complaint/confirmation", "/js/**", "/css/**", "/images/**"};
+    public static final String[] ENDPOINTS_WHITELIST = {"/","/403", "/complaint/confirmation", "/js/**", "/css/**", "/images/**", "/emailForm", "/submit-email"};
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(request -> request
                         .requestMatchers(ENDPOINTS_WHITELIST).permitAll()
-                        .requestMatchers("/complaints").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
-                        .requestMatchers("/complaint").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
-                        .requestMatchers("/complaints/{id}").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
-                        .requestMatchers("/complaints/edit/{id}").hasAnyRole("Admin", "AssessorT2")
-                        .requestMatchers("/home").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
+                        .requestMatchers("/complaints").hasAnyRole( "Admin", "AssessorT2", "AssessorT1", "Customer")
+                        .requestMatchers("/complaint").hasAnyRole( "Admin", "AssessorT2", "AssessorT1")
+                        .requestMatchers("/complaints/{id}").hasAnyRole( "Admin", "AssessorT2", "AssessorT1", "Customer")
+                        .requestMatchers("/complaints/{id}/users").hasAnyRole( "Admin", "AssessorT2", "AssessorT1", "Customer")
+                        .requestMatchers("/complaints/edit{id}").hasAnyRole("Admin", "AssessorT2")
+                        .requestMatchers("/home").hasAnyRole("Admin", "AssessorT2", "AssessorT1", "Customer")
                         .requestMatchers("/search").hasAnyRole("Admin", "AssessorT2", "AssessorT1")
                         .requestMatchers("/updateComplaint").permitAll()
                         .requestMatchers("/complaints/close/{reference}").hasAnyRole( "Admin", "AssessorT2")
                         .anyRequest().hasRole("Admin")
                 )
-                .formLogin(form -> form
-                        .loginPage("/login")
+
+                .formLogin(form -> form.loginPage("/login")
                         .permitAll()
                         .defaultSuccessUrl("/home", false))
                 .logout(logout -> logout

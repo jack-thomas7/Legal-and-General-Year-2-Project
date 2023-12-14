@@ -1,5 +1,8 @@
 package legalAndGeneral.complaintTool.complaints;
 
+import legalAndGeneral.complaintTool.users.CustomerComplaint;
+import legalAndGeneral.complaintTool.users.User;
+import legalAndGeneral.complaintTool.users.UserComplaints;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
@@ -102,13 +105,18 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
                 complaint.getAdditionalComments(),
                 complaint.getIsOpen()
         );
+
+        storeOriginalPolicyNumber(complaint.getComplaintReference()); // Inserts the policy number into the database so that it can be unlinked.
     }
 
     public void deleteComplaint(Long reference) {
+        String deleteUserComplaintsSQL = "delete from user_complaints where complaintReference = ?";
         String sql1 = "delete from comments where complaintReference = ?"; // Must be deleted from comments table first due to foreign key issue.
-        String sql2 = "delete from complaints where complaintReference = ?";
+        String sql2 = "delete from originalPolicyNumbers where complaintReference = ?";
+        String sql3 = "delete from complaints where complaintReference = ?";
         jdbc.update(sql1, reference);
         jdbc.update(sql2, reference);
+        jdbc.update(sql3, reference);
     }
 
     public void submitExistingComplaint(Complaint existingComplaint){
@@ -208,13 +216,37 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
         }
     }
 
+    // Saves the old policy number so the complaint can be unlinked (deletes any previous entries first to avoid duplicates.
+    public void storeOriginalPolicyNumber(Long reference){
+        String removePreviousPolicyNumber = "DELETE FROM originalPolicyNumbers WHERE complaintReference = ?";
+        String storeOldPolicyNumber = "INSERT INTO originalPolicyNumbers (complaintReference, originalPolicyNumber) values (?,?)";
+
+        String originalPolicyNumber = getComplaint(reference).getPolicyNumber();
+        System.out.println("Stored original policy number for Reference #" + reference + ": " + originalPolicyNumber);
+
+        jdbc.update(removePreviousPolicyNumber, reference);
+        jdbc.update(storeOldPolicyNumber, reference, originalPolicyNumber);
+    }
+
     public void linkComplaints(Long reference, String policyNumber){
         String sql = "UPDATE complaints SET policyNumber = ? WHERE complaintReference = ?";
+        storeOriginalPolicyNumber(reference);
         jdbc.update(sql, policyNumber, reference);
     }
 
     public List<Complaint> getLinkedComplaints(String policyNumber){
         String sql ="select * from complaints where policyNumber = ?";
         return jdbc.query(sql, complaintMapper, policyNumber);
+    }
+
+    public String getOriginalPolicyNumber(Long reference){
+        String sql =  "SELECT originalPolicyNumber FROM originalPolicyNumbers WHERE complaintReference = ?";
+        return jdbc.queryForObject(sql, String.class, reference);
+    }
+
+    public void unlinkComplaint(Long reference){
+        String originalPolicyNumber = getOriginalPolicyNumber(reference);
+        String sql = "UPDATE complaints SET  policyNumber = ? WHERE complaintReference = ?";
+        jdbc.update(sql, originalPolicyNumber, reference);
     }
 }
