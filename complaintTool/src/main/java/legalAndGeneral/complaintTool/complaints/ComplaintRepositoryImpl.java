@@ -6,6 +6,8 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+>>>>>>> complaintTool/src/main/java/legalAndGeneral/complaintTool/complaints/ComplaintRepositoryImpl.java
 import java.util.List;
 
 @Repository
@@ -109,6 +111,7 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
         jdbc.update(sql1, reference);
         jdbc.update(sql2, reference);
     }
+
     public void submitExistingComplaint(Complaint existingComplaint){
         String complaintUpdateSQL = "UPDATE complaints " +
         "SET " +
@@ -162,6 +165,23 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
                 existingComplaint.getComplaintReference()
         );
     }
+
+    // Closes complaint if it is open and vice versa.
+    public void closeComplaint(Long reference){
+        String currentDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")); // Captures current date.
+        String sqlClose = "UPDATE complaints SET isOpen = false WHERE complaintReference = ?"; // Sets isOpen false.
+        String sqlResolve = "UPDATE complaints SET dateResolved = ? WHERE complaintReference = ?"; // Sets dateResolved to the current date.
+        String sqlOpen = "UPDATE complaints SET isOpen = true WHERE complaintReference = ?"; // Sets isOpen true.
+        String sqlUnresolved = "UPDATE complaints SET dateResolved = 'Unresolved.' WHERE complaintReference = ?"; // Marks dateResolved as unresolved.
+        if(getComplaint(reference).getIsOpen()){
+            jdbc.update(sqlClose, reference);
+            jdbc.update(sqlResolve, currentDate, reference);
+        }else{
+            jdbc.update(sqlOpen, reference);
+            jdbc.update(sqlUnresolved, reference);
+        }
+    }
+
     public void updateComplaint(Complaint complaint) {
         // Find the existing complaint
         Complaint existingComplaint = getComplaint(complaint.getComplaintReference());
@@ -189,5 +209,13 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
         }
     }
 
+    public void linkComplaints(Long reference, String policyNumber){
+        String sql = "UPDATE complaints SET policyNumber = ? WHERE complaintReference = ?";
+        jdbc.update(sql, policyNumber, reference);
+    }
 
+    public List<Complaint> getLinkedComplaints(String policyNumber){
+        String sql ="select * from complaints where policyNumber = ?";
+        return jdbc.query(sql, complaintMapper, policyNumber);
+    }
 }

@@ -7,30 +7,26 @@
 </head>
 <body>
 
-<div th:replace="fragments/headerFooterFragments :: doubleHeader"></div>
-<div class="container">
-<h1>Complaints</h1>
-<br>
+<div th:replace="~{fragments/headerFooterFragments :: doubleHeader}"></div>
 
-<!--Table shows a summary of the complaints.-->
-<table class="table table-bordered">
-    <thead>
-    <td>Reference Number</td>
-    <td>Complainant Name</td>
-    <td>Regulatory?</td>
-    <td>Open Status</td>
-    </thead>
-    <tbody>
-    <tr th:each="complaint : ${complaints}">
-        <td th:text="${complaint.complaintReference}"></td>
-        <td><a th:href="@{/complaints/{reference} (reference=${complaint.complaintReference})}" th:text="${complaint.complainantName}"/></td>
-        <td th:text="${complaint.isRegulatory}"></td>
-        <td th:text="${complaint.isOpen}"></td>
-    </tbody>
-</table>
+<div class="container">
+
+<th:block th:if="${regTableShow == true && nonRegTableShow == true}">
+    <h1>All Complaints</h1>
+</th:block>
+
+<!--Could potentially use parameterised fragments to reduce the amount of code in this file but if it works then it works-->
+<th:block th:if="${regTableShow == true}">
+    <div th:replace="~{fragments/complaint-details-tables :: regulatory-complaints-table}"></div>
+</th:block>
+
+<th:block th:if="${nonRegTableShow == true}">
+    <div th:replace="~{fragments/complaint-details-tables :: non-regulatory-complaints-table}"></div>
+</th:block>
 
 </div>
-<div th:replace="fragments/headerFooterFragments :: footer"></div>
+
+<div th:replace="~{fragments/headerFooterFragments :: footer}"></div>
 
 </body>
 </html>

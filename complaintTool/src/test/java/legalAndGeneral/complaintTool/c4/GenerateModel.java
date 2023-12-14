@@ -30,9 +30,11 @@ public class GenerateModel {
         Person admin = model.addPerson("Administrator", "The highest level of authority on the site. Can submit, view, update and delete complaints.");
         Person assessorT1 = model.addPerson("Assessor | Tier 2", "Employee who can submit new complaints and view and update complaint information.");
         Person assessorT2 = model.addPerson("Assessor | Tier 1", "Employee who can submit new complaints and view complaint details.");
+        Person customer = model.addPerson("Customer", "A non-employee who can only view information related to their complaints.");
         admin.uses(complaintRepository, "Uses");
         assessorT1.uses(complaintRepository, "Uses");
         assessorT2.uses(complaintRepository, "Uses");
+        customer.uses(complaintRepository, "Uses");
 
         Container webApplication = complaintRepository.addContainer("Spring Boot Application", "The Web Application.", "Embedded Web Container. Tomcat 7.0");
         Container relationalDatabase = complaintRepository.addContainer(
@@ -40,11 +42,12 @@ public class GenerateModel {
         admin.uses(webApplication, "Uses", "HTTP");
         assessorT1.uses(webApplication, "Uses", "HTTP");
         assessorT2.uses(webApplication, "Uses", "HTTP");
+        customer.uses(webApplication, "Uses", "HTTP");
         webApplication.uses(relationalDatabase, "Reads from and writes to","JDBC, port 3306");
 
         // and now automatically find all Spring @Controller, @Component, @Service and @Repository components
         ComponentFinder componentFinder = new ComponentFinder(
-                webApplication,"complaintTool",
+                webApplication,"legalAndGeneral.complaintTool",
                 new SpringComponentFinderStrategy(
                         new ReferencedTypesSupportingTypesStrategy()
                 ));
@@ -52,7 +55,7 @@ public class GenerateModel {
 
         // Scans for @UsedByPerson
         ComponentFinder componentFinderByAnnotation = new ComponentFinder(
-            webApplication,"complaintTool",
+            webApplication,"legalAndGeneral.complaintTool",
             new StructurizrAnnotationsComponentFinderStrategy()
         );
         componentFinderByAnnotation.findComponents();

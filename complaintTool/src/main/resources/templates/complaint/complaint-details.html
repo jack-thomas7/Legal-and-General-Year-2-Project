@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html"
+      xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <link rel="icon" type="image/png" href="/images/legalAndGeneralFavicon.png" sizes="192x192">
@@ -10,9 +11,23 @@
 <div th:replace="fragments/headerFooterFragments :: doubleHeader"></div>
 <div class="container">
 <h1>Complaint Details</h1>
+<span th:text="${errorAlert}" style="float: right; color: firebrick;"></span>
 <br>
-<!--Table displays the customer's complaint details.-->
-<h2 th:text="${complaint.complainantName}"></h2>
+    <!--Div contains link and close complaint buttons. Only available to Admin & AssessorT2.-->
+    <div style="float: right;" sec:authorize="hasAnyRole('Admin', 'AssessorT2')">
+        <!--Closes/Opens a complaint when clicked.-->
+        <a class="btn btn-primary" th:href="@{/complaints/close/{reference} (reference=${complaint.complaintReference})}">Close/Open</a>
+        <!--Links complaints based on inputted reference number.-->
+        <a class="btn btn-primary" onclick="return showLinkInput()">🔗</a>
+        <form th:action="@{/complaints/{reference} (reference = ${complaint.complaintReference})}" th:method="post" id="linkInputs" style="display: none;">
+            <input th:name="referenceInput" style="width:40%; border: none; border-bottom: 2px solid royalblue;" placeholder="Reference Number" type="number">
+            <button class="btn btn-success btn-sm" type="submit">Link</button>
+        </form>
+    </div>
+
+    <!--Table displays the customer's complaint details.-->
+    <h2 th:text="${complaint.complainantName}"></h2>
+
 <hr>
 <table id="details-table" class="table table-bordered">
     <tr>
@@ -20,8 +35,8 @@
         <td id="complaint-id" th:text="${complaint.complaintReference}"></td>
     </tr>
     <tr>
-        <th>Open Status?</th>
-        <td th:text="${complaint.isOpen}"></td>
+        <!--These lines are next to each other for the sake of testing-->
+        <th>Open?</th><td th:text="${complaint.isOpen}"></td>
     </tr>
     <tr>
         <th>Regulatory?</th>
@@ -32,8 +47,8 @@
         <td th:text="${complaint.policyHolder}"></td>
     </tr>
     <tr>
-        <th>Policy Number</th>
-        <td th:text="${complaint.policyNumber}"></td>
+        <!--These lines are next to each other for the sake of testing-->
+        <th>Policy Number</th><td th:text="${complaint.policyNumber}"></td>
     </tr>
     <tr>
         <th>Handler</th>
@@ -60,8 +75,8 @@
         <td th:text="${complaint.dateSubmitted}"></td>
     </tr>
     <tr>
-        <th>Date Resolved</th>
-        <td th:text="${complaint.dateResolved}"></td>
+        <!--These lines are next to each other for the sake of testing-->
+        <th>Date Resolved</th><td th:text="${complaint.dateResolved}"></td>
     </tr>
     <tr>
         <th>Complainant Address</th>
@@ -97,16 +112,47 @@
 
     <input type="submit" class="btn btn-primary" value="Delete"></input>
 </form>
+
+    <br><br>
+
+    <!--Beginning of Linked Complaints section.-->
+    <h1>Linked Complaints</h1><hr>
+
+    <!--If there are no linked complaints, message displayed. Else, linked complaints table displayed.-->
+    <div th:switch="${#lists.size(linkedComplaints)}">
+        <div th:case="'0'" class="text text-center text-muted">
+            <br>
+            This complaint is unlinked.
+            <br>
+        </div>
+        <div th:case="*">
+            <table class="table table-bordered">
+                <thead>
+                <td>ID</td>
+                <td>Complainant Name</td>
+                <td>Regulatory?</td>
+                <td>Open Status</td>
+                </thead>
+                <tbody>
+                <tr th:each="complaint : ${linkedComplaints}">
+                    <td th:text="${complaint.complaintReference}"></td>
+                    <td><a th:href="@{/complaints/{complaintReference} (complaintReference=${complaint.complaintReference})}" th:text="${complaint.complainantName}"/></td>
+                    <td th:text="${complaint.isRegulatory}"></td>
+                    <td th:text="${complaint.isOpen}"></td>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <br>
 <a class="btn btn-primary" href="/complaints">Back</a>
 
-
-
+<script src="http://localhost:8080/js/complaintDetails.js"></script>
 <script th:src="${updateButton}"></script>
 <script th:src="${deleteButton}"></script>
 
 </div>
 <div th:replace="fragments/headerFooterFragments :: footer"></div>
-
 
 </body>
 </html>
