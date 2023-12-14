@@ -43,7 +43,8 @@ public class UserComplaintsRepoImpl implements UserComplaintsRepository{
     private void setUsersByComplaintComplaintMapper(){
         usersByComplaintComplaintMapper = (rs, i) -> new User(
                 rs.getString("userName"),
-                rs.getString("realName")
+                rs.getString("realName"),
+                rs.getString("authority")
         );
     }
 
@@ -69,7 +70,7 @@ public class UserComplaintsRepoImpl implements UserComplaintsRepository{
 
     // Gets all customers that are attached to a complaint reference
     public List<User> getAllCustomersByComplaintReference(Long complaintReference){
-        String sql = "SELECT users.username, users.realName FROM users INNER JOIN user_complaints_view ON users.username = user_complaints_view.username WHERE complaintReference = ?";
+        String sql = "SELECT users.username, users.realName, user_roles.authority FROM users INNER JOIN user_complaints_view ON users.username = user_complaints_view.username INNER JOIN user_roles on users.username = user_roles.username WHERE complaintReference = ?";
         // String sql = "select * from user_complaints_view where complaintReference = ?";
         return jdbc.query(sql, usersByComplaintComplaintMapper, complaintReference);
     }
@@ -77,7 +78,7 @@ public class UserComplaintsRepoImpl implements UserComplaintsRepository{
     // Used for adding a new user to a complaint, checks if the user is already in the complaint, if the user exists, and if all passes then it adds them to the db
     public String postUserNameToUser_Complaints(String userName, Long complaintReference){
         String userIsAlreadyInComplaintsQuery = "select * from user_complaints where username = ? AND complaintReference = ?";
-        String userExistsQuery = "select username, realName from users where username = ?";
+        String userExistsQuery = "select users.username, users.realName, user_roles.authority from users INNER JOIN user_roles ON users.username = user_roles.username where users.username = ?";
 
         if(!(jdbc.query(userIsAlreadyInComplaintsQuery, userIsAlreadyAssignedMapper, userName, complaintReference).isEmpty())){
             return "User is already linked to the complaint";

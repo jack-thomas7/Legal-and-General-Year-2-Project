@@ -64,19 +64,22 @@ values ('SMelvin Potter', 'Betsy Beatty', '73689-GTE-150', 'Becky Blake', '2023-
 -- Sample data for users table.
 delete from users;
 
+-- Customer examples
 insert into users (username, realName, password, enabled) values ('MurdockM', 'Matthew Murdock', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
 insert into users (username, realName, password, enabled) values ('GlennH', 'Heather Glenn', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
 insert into users (username, realName, password, enabled) values ('PotterM', 'Melvin Potter', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
 
 insert into users (username, realName, password, enabled) values ('NOTMurdockM', 'Matthew MurDER', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
 insert into users (username, realName, password, enabled) values ('NOTGlennH', 'Weather Wlenn', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
-insert into users (username, realName, password, enabled) values ('NOTSMelvinP', 'SMelvin Potter', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('MelvinS', 'Samuel Melvin', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
 
--- Sample data just for authority testing purposes.
-insert into users (username, realName, password, enabled) values ('LesterM', 'Moe Lester', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
-insert into users (username, realName, password, enabled) values ('HuntM', 'Mike Hunt', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
-insert into users (username, realName, password, enabled) values ('DoverB', 'Ben Dover', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+-- Employee examples (Admin descending)
+insert into users (username, realName, password, enabled) values ('HolmanH', 'Huw Holman', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('MaherA', 'Alexander Maher', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('ColeD', 'David Cole', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
 
+-- User with absolutely NO authority (for testing purposes ofc)
+insert into users (username, realName, password, enabled) values ('ThomasJ', 'Jack Thomas', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
 
 
 -- Sample data for comments table (With customer comments if we add customer level of access in the future).
@@ -103,11 +106,11 @@ insert into user_authorities values ('PotterM', 4);
 
 insert into user_authorities values ('NOTMurdockM', 4);
 insert into user_authorities values ('NOTGlennH', 4);
-insert into user_authorities values ('NOTSMelvinP', 4);
+insert into user_authorities values ('MelvinS', 4);
 
-insert into user_authorities values ('LesterM', 1);
-insert into user_authorities values ('HuntM', 2);
-insert into user_authorities values ('DoverB', 3);
+insert into user_authorities values ('HolmanH', 1);
+insert into user_authorities values ('MaherA', 2);
+insert into user_authorities values ('ColeD', 3);
 
 -- Sample data for user_complaints table.
 delete from user_complaints;
@@ -117,4 +120,4 @@ insert into user_complaints values ('PotterM', 3);
 
 insert into user_complaints values ('NOTMurdockM', 4);
 insert into user_complaints values ('NOTGlennH', 5);
-insert into user_complaints values ('NOTSMelvinP', 6);
+insert into user_complaints values ('MelvinS', 6);

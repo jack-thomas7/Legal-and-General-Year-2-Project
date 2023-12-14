@@ -328,7 +328,7 @@ public class ComplaintController {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         ModelAndView modelAndView = new ModelAndView("complaint/complaint-users-list");
 
-        // If the role is of customer then show their complaints page
+        // If the role is of customer then check if the user is connected to the complaint.
         if(auth != null && auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_Customer"))){
 
             List<CustomerComplaint> cusComplaints = complaintService.getCustomersComplaintsByReference(auth.getName(), reference);
@@ -345,7 +345,21 @@ public class ComplaintController {
         }
         // Gets all users connected to a complaint
         List<User> complaintUsers = complaintService.getAllCustomersByComplaintReference(reference);
+
+        // Used to get the role of the user and make it look a bit nicer than ROLE_Admin etc.
+        List<String> userType = new ArrayList<>();
+        for(int i=0; i<complaintUsers.size(); i++){
+            String authority = complaintUsers.get(i).getAuthority();
+            if(authority.equals("ROLE_Admin")){
+                userType.add("Administrator");
+            } else if(authority.equals("ROLE_AssessorT2") || authority.equals("ROLE_AssessorT1")){
+                userType.add("Employee");
+            }else if(authority.equals("ROLE_Customer")){
+                userType.add("Customer");
+            }
+        }
         modelAndView.addObject("complaintUsers", complaintUsers);
+        modelAndView.addObject("userType", userType);
         // If a user is added and we are sent back here then the return statement will be displayed (success, user already is connected, user does not exist)
         modelAndView.addObject("returnStatement", session.getAttribute("addUserReturnStatement"));
         // Needed for back button functionality

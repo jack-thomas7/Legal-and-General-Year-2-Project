@@ -18,12 +18,14 @@
   <thead>
   <td>Username</td>
   <td>Real Name</td>
+  <td>User Type</td>
   <td sec:authorize="hasAnyRole('Admin', 'AssessorT2', 'AssessorT1')">Remove user from complaint</td>
   </thead>
   <tbody>
-  <tr th:each="complaintUser : ${complaintUsers}">
+  <tr th:each="complaintUser, i : ${complaintUsers}">
     <td th:text="${complaintUser.userName}"></td>
     <td th:text="${complaintUser.realName}"></td>
+    <td th:text="${userType[i.index]}"></td>
     <td sec:authorize="hasAnyRole('Admin', 'AssessorT2', 'AssessorT1')"><form th:method="POST" th:action="@{users/delete/__${complaintUser.userName}__}">
       <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/><input type="submit" value="Unlink User"/></form></td>
   </tbody>
