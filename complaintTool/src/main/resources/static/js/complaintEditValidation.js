@@ -6,6 +6,7 @@ function complaintEditValidation() {
     var dateSubmitted = document.getElementById("dateSubmitted").value;
     var postcode = document.getElementById("postcode").value;
     var telephoneNumber = document.getElementById("telephoneNumber").value;
+    var methodLogged = document.getElementById("methodLoggedInput")
     var fcaComment = document.getElementById("FCA_Comment").value;
     var additionalComments = document.getElementById("additionalComments").value;
 
@@ -48,6 +49,12 @@ function complaintEditValidation() {
     var telephoneNumberRegex = /^(07)[0-9]{9}$/;
     if (telephoneNumber.length > 0 && !telephoneNumber.match(telephoneNumberRegex)) {
         alert("Telephone Number must have at least 11 digits.");
+        return false;
+    }
+
+    // Validation for Method Logged (Must select valid option)
+    if (methodLogged.selectedIndex == 0) {
+        alert("Please select the method the complaint was logged!");
         return false;
     }
 

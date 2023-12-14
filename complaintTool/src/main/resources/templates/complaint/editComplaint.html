@@ -7,8 +7,8 @@
   <script src="/js/complaintEditValidation.js"></script>
 </head>
 <div th:replace="fragments/headerFooterFragments :: doubleHeader"></div>
-<body class="container">
-
+<body>
+<div class="container">
 <h3>Edit Complaint</h3>
 <br>
 
@@ -36,35 +36,35 @@
 
   <div>
     <label for="handlerName">Handler Name:</label>
-    <input type="text" class="form-control" id="handlerName" th:field="*{handlerName}" required>
+    <input type="text" class="form-control" id="handlerName"  th:field="*{handlerName}" required>
   </div>
 
   <div>
     <label for="dateLogged">Date Logged:</label>
-    <input type="text" class="form-control" id="dateLogged" th:field="*{dateLogged}" required>
+    <input type="date" class="form-control" id="dateLogged"  th:field="*{dateLogged}" required>
   </div>
 
   <div>
     <label for="fiveDayDue">5-Day Acknowledgment Due Date:</label>
-    <input type="text" class="form-control" id="fiveDayDue" th:field="*{fiveDayDue}" required>
+    <input type="date" class="form-control" id="fiveDayDue" th:field="*{fiveDayDue}" required>
   </div>
 
   <div>
     <label for="fourWeekDue">4-Week Acknowledgment Due Date:</label>
-    <input type="text" class="form-control" id="fourWeekDue" th:field="*{fourWeekDue}" required>
+    <input type="date" class="form-control" id="fourWeekDue" th:field="*{fourWeekDue}" required>
   </div>
 
   <div>
     <label for="eightWeekDue">8-Week Acknowledgment Due Date:</label>
-    <input type="text" class="form-control" id="eightWeekDue" th:field="*{eightWeekDue}" required>
+    <input type="date" class="form-control" id="eightWeekDue" th:field="*{eightWeekDue}" required>
   </div>
   <div>
     <label for="dateSubmitted">Date Submitted:</label>
-    <input type="text" class="form-control" id="dateSubmitted" th:field="*{dateSubmitted}" required>
+    <input type="date" class="form-control" id="dateSubmitted" th:field="*{dateSubmitted}" required>
   </div>
   <div>
     <label for="DateResolved">Date Resolved:</label>
-    <input type="text" class="form-control" id="dateResolved" th:field="*{dateResolved}" required>
+    <input type="date" class="form-control" id="dateResolved" th:field="*{dateResolved}" required>
   </div>
   <div>
     <label for="postcode">Postcode:</label>
@@ -79,6 +79,17 @@
   <div>
     <label for="telephoneNumber">Telephone Number:</label>
     <input type="text" class="form-control" id="telephoneNumber" th:field="*{telephoneNumber}" required>
+  </div>
+
+  <div>
+    <label class="form-label" th:for="*{methodLogged}">Method Logged:</label>
+    <select id="methodLoggedInput" name="methodLogged" class="form-control" th:field="*{methodLogged}">
+      <option value="- Select Method -">- Select Method -</option>
+      <option value="Telephone">Telephone</option>
+      <option value="Webchat">Webchat</option>
+      <option value="Email">Email</option>
+      <option value="Letter">Letter</option>
+    </select>
   </div>
 
   <div class="container">
@@ -127,8 +138,9 @@
   <button type="submit" class="btn btn-primary">Save Changes</button>
 </form>
 
-<a class="btn btn-primary" th:href="@{'complaints/' + ${complaint.complaintReference}}">Back</a>
+<a class="btn btn-primary" th:href="@{/complaints/{reference} (reference = ${complaint.complaintReference})}">Back</a>
 
+</div>
 </div>
 <div th:replace="fragments/headerFooterFragments :: footer"></div>
 </body>
