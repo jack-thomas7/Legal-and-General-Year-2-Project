@@ -1,7 +1,10 @@
 SET MODE MYSQL;
 SET IGNORECASE = TRUE;
 
+
 drop view if exists user_complaints_view;
+drop table if exists originalPolicyNumbers;
+drop table if exists comments;
 drop view if exists user_roles;
 
 drop table if exists user_authorities;
@@ -39,6 +42,12 @@ create table if not exists complaints(
     additionalComments varchar(250),
     isOpen boolean
     ) engine=InnoDB;
+
+create table if not exists originalPolicyNumbers(
+    complaintReference bigint primary key,
+    originalPolicyNumber varchar(13),
+    foreign key (complaintReference) references complaints(complaintReference)
+) engine=InnoDB;
 
 create table if not exists users(
     username varchar(50) not null primary key,

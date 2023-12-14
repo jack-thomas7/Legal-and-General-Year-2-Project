@@ -28,7 +28,9 @@ import org.springframework.security.core.context.SecurityContextHolder;
 @Controller
 @UsedByPerson(name = "Administrator", description = "Has unrestricted access to the entire site.",technology = "http(s)")
 @UsedByPerson(name = "Assessor | Tier 2", description = "Can use the form to submit a new complaint, can update and view existing complaints.",technology = "http(s)")
-@UsedByPerson(name = "Assessor | Tier 1", description = "Can use the form to submit a new complaint, can view existing complaints.",technology = "http(s)")
+@UsedByPerson(name = "Assessor | Tier 1", description = "Can use the form to submit a new complaint, can only view existing complaints.",technology = "http(s)")
+@UsedByPerson(name = "Customer", description = "Can only view details related to their complaint.",technology = "http(s)")
+
 public class ComplaintController {
     private ComplaintService complaintService;
     private ComplaintProcessor complaintProcessor;
@@ -223,6 +225,16 @@ public class ComplaintController {
             ModelAndView modelAndView = new ModelAndView("redirect:/complaints/{reference}");
             return modelAndView;
         }
+    }
+
+    // Unlinks a complaint by setting its policy number back to what it was before being linked.
+    @GetMapping("/complaint/unlink/{reference}")
+    public ModelAndView unlinkComplaint(@PathVariable Long reference){
+        complaintService.unlinkComplaint(reference);
+
+        // Redirects user to the  complaint details page of the unlinked complaint.
+        ModelAndView modelAndView = new ModelAndView("redirect:/complaints/" + reference);
+        return modelAndView;
     }
 
     // Post to remove from the complaint object

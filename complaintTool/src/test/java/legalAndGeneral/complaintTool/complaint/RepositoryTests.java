@@ -290,4 +290,45 @@ public class RepositoryTests {
         linkedComplaints.remove(complaintService.getComplaint(1L)); // Removes Matthew's complaint from the list so that it doesn't appear in its own linked table.
         assertTrue(linkedComplaints.size() == 1);
     }
+
+    @Test
+    @WithMockUser(username = "admin", roles = "Admin")
+    public void shouldUnlinkComplaints() throws Exception {
+        // Given Matthew Murdock's has the policy number 16665-ABP-001...
+        MvcResult given = mvc
+                .perform(get("/complaints/1"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andReturn();
+        String content1 = given.getResponse().getContentAsString();
+        assertTrue(content1.contains("Matthew Murdock"));
+        assertTrue(content1.contains("<th>Policy Number</th><td>16665-ABP-001</td>"));
+
+        // And it is linked to Heather Glenn's complaint...
+        complaintService.linkComplaints(2L, "16665-ABP-001");
+        MvcResult and = mvc
+                .perform(get("/complaints/1"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andReturn();
+        String content2 = and.getResponse().getContentAsString();
+        assertTrue(content2.contains("Matthew Murdock"));
+        assertTrue(content2.contains("Heather Glenn")); // Heather's name appears in the linked complaint's table.
+        assertEquals(complaintService.getComplaint(2L).getPolicyNumber(), "16665-ABP-001"); // Heather's complaint has the same policy number as Matthew.
+
+        // When we unlink reference 2...
+        complaintService.unlinkComplaint(2L);
+
+        // Then the complaints will no longer be linked.
+        MvcResult then = mvc
+                .perform(get("/complaints/1"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andReturn();
+        String content3 = then.getResponse().getContentAsString();
+        assertNotEquals(complaintService.getComplaint(2L).getPolicyNumber(), "16665-ABP-001"); // Heather's policy number is no longer the same as Matthew's.
+        assertTrue(content3.contains("Matthew Murdock"));
+        assertFalse(content3.contains("Heather Glenn")); // And Heather's name no longer appears in the linked complaint's table.
+
+    }
 }
