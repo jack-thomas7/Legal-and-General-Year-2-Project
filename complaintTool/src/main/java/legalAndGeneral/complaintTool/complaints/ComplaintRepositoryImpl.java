@@ -102,14 +102,16 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
                 complaint.getIsOpen()
         );
 
-//        storeOriginalPolicyNumber(complaint.getComplaintReference()); // Inserts the policy number into the database so that it can be unlinked.
+        storeOriginalPolicyNumber(complaint.getComplaintReference()); // Inserts the policy number into the database so that it can be unlinked.
     }
 
     public void deleteComplaint(Long reference) {
         String sql1 = "delete from comments where complaintReference = ?"; // Must be deleted from comments table first due to foreign key issue.
-        String sql2 = "delete from complaints where complaintReference = ?";
+        String sql2 = "delete from originalPolicyNumbers where complaintReference = ?";
+        String sql3 = "delete from complaints where complaintReference = ?";
         jdbc.update(sql1, reference);
         jdbc.update(sql2, reference);
+        jdbc.update(sql3, reference);
     }
 
     // Closes complaint if it is open and vice versa.
