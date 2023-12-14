@@ -130,6 +130,9 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
         Complaint existingComplaint = complaint;
         System.out.print(existingComplaint);
         LocalDate dateLogged = LocalDate.parse(complaint.getDateLogged());
+        boolean Regulatory = false;
+        if(complaint.getDissatisfaction() == false){Regulatory = true;};
+
         if (existingComplaint != null) {
             existingComplaint.setComplaintReference(complaint.getComplaintReference());
             existingComplaint.setComplainantName(complaint.getComplainantName());
@@ -149,7 +152,7 @@ public class ComplaintCreatorListImpl implements ComplaintService, ComplaintProc
             existingComplaint.setInconvenience(complaint.getInconvenience());
             existingComplaint.setFinancialLoss(complaint.getFinancialLoss());
             existingComplaint.setDissatisfaction(complaint.getDissatisfaction());
-            existingComplaint.setIsRegulatory(complaint.getIsRegulatory());
+            existingComplaint.setIsRegulatory(Regulatory);
             existingComplaint.setFCA_Comment(complaint.getFCA_Comment());
             existingComplaint.setAdditionalComments(complaint.getAdditionalComments());
             existingComplaint.setIsOpen(complaint.getIsOpen());
