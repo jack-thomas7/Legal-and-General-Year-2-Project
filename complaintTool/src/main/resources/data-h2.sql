@@ -88,8 +88,10 @@ insert into users (username, realName, password, enabled) values ('ColeD', 'Davi
 
 -- User with absolutely NO authority (for testing purposes ofc)
 -- What did I do to you Huwbert?
+-- You took everything from me.
 insert into users (username, realName, password, enabled) values ('ThomasJ', 'Jack Thomas', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
 
+insert into users (username, realName, password, enabled) values ('MelvinS', 'Samuel Melvin', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
 
 -- Sample data for comments table (With customer comments if we add customer level of access in the future).
 delete from comments;
@@ -104,7 +106,7 @@ insert into comments (complaintReference, username, complaintComment, dateCommen
 insert into comments (complaintReference, username, complaintComment, dateCommented) values (3, 'PotterM', 'Hey Melvin, we''re sorry to hear about your problem. Can you please tell us more about your specific issue so we can get to work helping you?', '01-11-2023 10:03:47');
 -- insert into comments (complaintReference, username, complaintComment, dateCommented) values (3, 'Hello. There's a man going around beating up women and people think it's me but it isn't. He looks like me though.', '01-11-2023 13:08:47');
 -- insert into comments (complaintReference, username, complaintComment, dateCommented) values (3, 'Damn.', '02-11-2023 12:32:47');
-
+insert into comments (complaintReference, username, complaintComment, dateCommented) values (1, 'MelvinS', 'I am approaching', '14-12-2023 10:05:58');
 -- Sample data for authorities table.
 delete from authorities;
 insert into authorities (authorityName) values ('Admin');
@@ -121,6 +123,7 @@ insert into user_authorities values ('RandD', 4);
 insert into user_authorities values ('CastleF', 4);
 insert into user_authorities values ('HowlettL', 4);
 
+insert into user_authorities values ('MelvinS', 1);
 insert into user_authorities values ('HolmanH', 1);
 insert into user_authorities values ('MaherA', 2);
 insert into user_authorities values ('ColeD', 3);
@@ -134,3 +137,10 @@ insert into user_complaints values ('PotterM', 3);
 insert into user_complaints values ('RandD', 4);
 insert into user_complaints values ('CastleF', 5);
 insert into user_complaints values ('HowlettL', 6);
+
+insert into user_complaints values ('MelvinS', 1);
+insert into user_complaints values ('MelvinS', 2);
+insert into user_complaints values ('MelvinS', 3);
+insert into user_complaints values ('MelvinS', 4);
+insert into user_complaints values ('MelvinS', 5);
+insert into user_complaints values ('MelvinS', 6);
