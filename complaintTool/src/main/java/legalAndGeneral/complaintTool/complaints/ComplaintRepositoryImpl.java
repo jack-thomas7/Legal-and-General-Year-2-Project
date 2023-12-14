@@ -7,7 +7,6 @@ import org.springframework.stereotype.Repository;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
->>>>>>> complaintTool/src/main/java/legalAndGeneral/complaintTool/complaints/ComplaintRepositoryImpl.java
 import java.util.List;
 
 @Repository
@@ -160,7 +159,7 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
                 existingComplaint.getDissatisfaction(),
                 existingComplaint.getIsRegulatory(),
                 existingComplaint.getFCA_Comment(),
-                "|" + LocalDate.now() + "| " + existingComplaint.getAdditionalComments(),
+                existingComplaint.getAdditionalComments(),
                 existingComplaint.getIsOpen(),
                 existingComplaint.getComplaintReference()
         );
