@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/thymelead-extras-springsecurity4">
 <head>
     <meta charset="UTF-8">
     <link rel="icon" type="image/png" href="/images/legalAndGeneralFavicon.png" sizes="192x192">
@@ -11,20 +12,28 @@
 
 <div class="container">
 
-<th:block th:if="${regTableShow == true && nonRegTableShow == true}">
-    <h1>All Complaints</h1>
-</th:block>
+    <div sec:authorize="hasRole('ROLE_Customer')">
+        <div th:replace="~{fragments/complaint-details-tables :: customer-complaints-table}"></div>
+    </div>
 
-<!--Could potentially use parameterised fragments to reduce the amount of code in this file but if it works then it works-->
-<th:block th:if="${regTableShow == true}">
-    <div th:replace="~{fragments/complaint-details-tables :: regulatory-complaints-table}"></div>
-</th:block>
+    <div sec:authorize="hasAnyRole('ROLE_Admin','ROLE_AssessorT2','ROLE_AssessorT1')">
+        <th:block th:if="${regTableShow == true && nonRegTableShow == true}">
+            <h1>All Complaints</h1>
+        </th:block>
+    </div>
 
-<th:block th:if="${nonRegTableShow == true}">
-    <div th:replace="~{fragments/complaint-details-tables :: non-regulatory-complaints-table}"></div>
-</th:block>
+        <!--Could potentially use parameterised fragments to reduce the amount of code in this file but if it works then it works-->
+        <th:block th:if="${regTableShow == true}">
+            <div th:replace="~{fragments/complaint-details-tables :: regulatory-complaints-table}"></div>
+        </th:block>
 
-</div>
+        <th:block th:if="${nonRegTableShow == true}">
+            <div th:replace="~{fragments/complaint-details-tables :: non-regulatory-complaints-table}"></div>
+        </th:block>
+
+    </div>
+    </div>
+
 
 <div th:replace="~{fragments/headerFooterFragments :: footer}"></div>
 

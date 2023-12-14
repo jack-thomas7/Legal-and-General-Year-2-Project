@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymelead-extras-springsecurity4">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="/images/legalAndGeneralFavicon.png" sizes="192x192">
+  <title>L&G | Complaints</title>
+</head>
+</head>
+<body>
+<div th:replace="~{fragments/headerFooterFragments :: doubleHeader}"></div>
+
+<div class="container">
+<h1>Complaint Users</h1>
+<br>
+<!--Table shows all of the users for a complaint -->
+<table class="table table-bordered">
+  <thead>
+  <td>Username</td>
+  <td>Real Name</td>
+  <td>User Type</td>
+  <td sec:authorize="hasAnyRole('Admin', 'AssessorT2', 'AssessorT1')">Remove user from complaint</td>
+  </thead>
+  <tbody>
+  <tr th:each="complaintUser, i : ${complaintUsers}">
+    <td th:text="${complaintUser.userName}"></td>
+    <td th:text="${complaintUser.realName}"></td>
+    <td th:text="${userType[i.index]}"></td>
+    <td sec:authorize="hasAnyRole('Admin', 'AssessorT2', 'AssessorT1')"><form th:method="POST" th:action="@{users/delete/__${complaintUser.userName}__}">
+      <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/><input type="submit" value="Unlink User"/></form></td>
+  </tbody>
+</table>
+
+  <a th:href="@{/complaints/__${reference}__}">Go back to the complaint</a><br><br>
+
+  <div sec:authorize="hasAnyRole('Admin', 'AssessorT2', 'AssessorT1')">
+<form id="newComplaintUser" th:method="POST" th:action="@{users/addUser}">
+
+  <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+
+  <input type="text" name="newUser" placeholder="New Username" required>
+  <input type="submit" value="Add User">
+  <p th:text="${returnStatement}"></p>
+</form>
+  </div>
+</div>
+<div th:replace="~{fragments/headerFooterFragments :: footer}"></div>
+</body>
+</html>

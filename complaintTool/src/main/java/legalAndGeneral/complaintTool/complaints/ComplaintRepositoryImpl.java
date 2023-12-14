@@ -1,5 +1,8 @@
 package legalAndGeneral.complaintTool.complaints;
 
+import legalAndGeneral.complaintTool.users.CustomerComplaint;
+import legalAndGeneral.complaintTool.users.User;
+import legalAndGeneral.complaintTool.users.UserComplaints;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
@@ -106,6 +109,7 @@ public class ComplaintRepositoryImpl implements ComplaintRepository{
     }
 
     public void deleteComplaint(Long reference) {
+        String deleteUserComplaintsSQL = "delete from user_complaints where complaintReference = ?";
         String sql1 = "delete from comments where complaintReference = ?"; // Must be deleted from comments table first due to foreign key issue.
         String sql2 = "delete from originalPolicyNumbers where complaintReference = ?";
         String sql3 = "delete from complaints where complaintReference = ?";

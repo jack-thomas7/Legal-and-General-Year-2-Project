@@ -71,19 +71,31 @@ insert into originalPolicyNumbers (complaintReference, originalPolicyNumber) val
 
 -- Sample data for users table.
 delete from users;
-insert into users (username, password, enabled) values ('JacenSolo_9ABY', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
-insert into users (username, password, enabled) values ('The_One_Below', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
-insert into users (username, password, enabled) values ('GantoriStreen', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
-insert into users (username, password, enabled) values ('Admin', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
-insert into users (username, password, enabled) values ('AssessorT2', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
-insert into users (username, password, enabled) values ('AssessorT1', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+
+-- Customer examples
+insert into users (username, realName, password, enabled) values ('MurdockM', 'Matthew Murdock', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('GlennH', 'Heather Glenn', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('PotterM', 'Melvin Potter', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+
+insert into users (username, realName, password, enabled) values ('NOTMurdockM', 'Matthew MurDER', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('NOTGlennH', 'Weather Wlenn', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('MelvinS', 'Samuel Melvin', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+
+-- Employee examples (Admin descending)
+insert into users (username, realName, password, enabled) values ('HolmanH', 'Huw Holman', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('MaherA', 'Alexander Maher', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+insert into users (username, realName, password, enabled) values ('ColeD', 'David Cole', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+
+-- User with absolutely NO authority (for testing purposes ofc)
+insert into users (username, realName, password, enabled) values ('ThomasJ', 'Jack Thomas', '$2a$12$ATeoKQctZ.xDNdDImKuIheZJ3UiV.GpdsuTl5O2.WjLJmp/E3mnWC', true);
+
 
 -- Sample data for comments table (With customer comments if we add customer level of access in the future).
 delete from comments;
-insert into comments (complaintReference, username, complaintComment, dateCommented) values (1, 'The_One_Below', 'Hi Matthew, we''re sorry to hear about your problem. Our team is working on a solution', '13-04-2023 10:00:00');
+insert into comments (complaintReference, username, complaintComment, dateCommented) values (1, 'MurdockM', 'Hi Matthew, we''re sorry to hear about your problem. Our team is working on a solution', '13-04-2023 10:00:00');
 -- insert into comments (complaintReference, username, complaintComment, dateCommented) values (1, 'I can't read your comment. I am blind.', '14-04-2023 09:15:00');
-insert into comments (complaintReference, username, complaintComment, dateCommented) values (2, 'JacenSolo_9ABY', 'Hello Heather, we''re sorry to hear about your problem. Can you please give us more information about your specific issue?', '23-07-2023 11:27:33');
-insert into comments (complaintReference, username, complaintComment, dateCommented) values (3, 'GantoriStreen', 'Hey Melvin, we''re sorry to hear about your problem. Can you please tell us more about your specific issue so we can get to work helping you?', '01-11-2023 10:03:47');
+insert into comments (complaintReference, username, complaintComment, dateCommented) values (2, 'GlennH', 'Hello Heather, we''re sorry to hear about your problem. Can you please give us more information about your specific issue?', '23-07-2023 11:27:33');
+insert into comments (complaintReference, username, complaintComment, dateCommented) values (3, 'PotterM', 'Hey Melvin, we''re sorry to hear about your problem. Can you please tell us more about your specific issue so we can get to work helping you?', '01-11-2023 10:03:47');
 -- insert into comments (complaintReference, username, complaintComment, dateCommented) values (3, 'Hello. There's a man going around beating up women and people think it's me but it isn't. He looks like me though.', '01-11-2023 13:08:47');
 -- insert into comments (complaintReference, username, complaintComment, dateCommented) values (3, 'Damn.', '02-11-2023 12:32:47');
 
@@ -92,12 +104,28 @@ delete from authorities;
 insert into authorities (authorityName) values ('Admin');
 insert into authorities (authorityName) values ('AssessorT2');
 insert into authorities (authorityName) values ('AssessorT1');
+insert into authorities (authorityName) values ('Customer');
 
 -- Sample data for user_authorities table.
 delete from user_authorities;
-insert into user_authorities values ('The_One_Below', 1);
-insert into user_authorities values ('JacenSolo_9ABY', 2);
-insert into user_authorities values ('GantoriStreen', 3);
-insert into user_authorities values ('Admin', 1);
-insert into user_authorities values ('AssessorT2', 2);
-insert into user_authorities values ('AssessorT1', 3);
+insert into user_authorities values ('MurdockM', 4);
+insert into user_authorities values ('GlennH', 4);
+insert into user_authorities values ('PotterM', 4);
+
+insert into user_authorities values ('NOTMurdockM', 4);
+insert into user_authorities values ('NOTGlennH', 4);
+insert into user_authorities values ('MelvinS', 4);
+
+insert into user_authorities values ('HolmanH', 1);
+insert into user_authorities values ('MaherA', 2);
+insert into user_authorities values ('ColeD', 3);
+
+-- Sample data for user_complaints table.
+delete from user_complaints;
+insert into user_complaints values ('MurdockM', 1);
+insert into user_complaints values ('GlennH', 2);
+insert into user_complaints values ('PotterM', 3);
+
+insert into user_complaints values ('NOTMurdockM', 4);
+insert into user_complaints values ('NOTGlennH', 5);
+insert into user_complaints values ('MelvinS', 6);
